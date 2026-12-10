@@ -1,0 +1,9 @@
+API35 AOSP x86_64, software acceleration. APK install succeeded; WebView renderer crashed, so this is NOT an application runtime pass.
+10-30 22:30:01.079  2033  2057 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+10-30 22:30:13.417  2489  2489 F DEBUG   : Cmdline: app.eva.chrono
+10-30 22:30:13.418  2489  2489 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0000000000000000
+10-30 22:30:13.418  2489  2489 F DEBUG   : Abort message: '[FATAL:crashpad_client_linux.cc(745)] Render process (2033)'s crash wasn't handled by all associated  webviews, triggering application crash.'
+10-30 22:32:37.477  2959  2978 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+10-30 22:32:40.188  3030  3030 F DEBUG   : Cmdline: app.eva.chrono
+10-30 22:32:40.189  3030  3030 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0000000000000000
+10-30 22:32:40.189  3030  3030 F DEBUG   : Abort message: '[FATAL:crashpad_client_linux.cc(745)] Render process (2959)'s crash wasn't handled by all associated  webviews, triggering application crash.'

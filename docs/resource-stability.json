@@ -1,0 +1,26 @@
+{
+  "before": {
+    "documents": 3,
+    "nodes": 3136,
+    "jsEventListeners": 139
+  },
+  "after": {
+    "documents": 3,
+    "nodes": 3136,
+    "jsEventListeners": 139
+  },
+  "heapBefore": {
+    "usedSize": 3290688,
+    "totalSize": 4300800,
+    "embedderHeapUsedSize": 2699072,
+    "backingStorageSize": 333036
+  },
+  "heapAfter": {
+    "usedSize": 3837980,
+    "totalSize": 4562944,
+    "embedderHeapUsedSize": 2667656,
+    "backingStorageSize": 333035
+  },
+  "timersBefore": 2,
+  "timersAfter": 1
+}

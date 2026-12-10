@@ -1,0 +1,45 @@
+{
+  "version": "1.1.0",
+  "release": "1.1.0-b9ee82fcc696",
+  "device": "Android12 API31 AOSP x86_64, Windows WHPX emulator",
+  "webview": "Mozilla/5.0 (Linux; Android 12; Android SDK built for x86_64 Build/SE1A.220826.006.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/91.0.4472.114 Mobile Safari/537.36",
+  "debuggable": true,
+  "networkPermission": false,
+  "fileInputMethod": "real WebView File buffers; OS chooser not automated",
+  "ready": true,
+  "evaLandscape": true,
+  "picturePortrait": true,
+  "nativeTouchMethod": "adb input swipe through Android touch input (24px status bar on fixed 480x800/mdpi test device)",
+  "touchBoxes": {
+    "before": {
+      "x": 62.5,
+      "y": 229.25,
+      "width": 355.203125,
+      "height": 153.03125
+    },
+    "after": {
+      "x": 62.5,
+      "y": 195.015625,
+      "width": 355.203125,
+      "height": 153.03125
+    }
+  },
+  "nativeTouchDragged": true,
+  "sharedCountdown": true,
+  "keepAwakeFlagPresent": true,
+  "keepAwakeEvidence": [
+    "fl=KEEP_SCREEN_ON LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS"
+  ],
+  "fullscreenHeight": {
+    "before": 728,
+    "after": 800
+  },
+  "fullscreenSystemGuideDismissed": false,
+  "reloadRetainsImage": true,
+  "reloadRetainsFont": true,
+  "backReturnsEva": true,
+  "backRestoresLandscape": true,
+  "cssIndividualTranslate": false,
+  "driftTransformFallback": "matrix(1, 0, 0, 1, -2.15926, 0.489747)",
+  "errors": []
+}

@@ -1,0 +1,7 @@
+{
+  "package": "moveable",
+  "version": "0.53.0",
+  "embeddedGesto": "1.19.4",
+  "originalSHA256": "6c6c78751303afd6212398c148dd767d83f1d6bc1858569c140a8f0dafe22f41",
+  "patch": "scripts/prepare-vendor.mjs"
+}

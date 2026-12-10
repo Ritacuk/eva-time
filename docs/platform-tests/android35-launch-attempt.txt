@@ -1,0 +1,6 @@
+Starting: Intent { cmp=app.eva.chrono/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: app.eva.chrono/.MainActivity
+WaitTime: 16230
+Complete

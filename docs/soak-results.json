@@ -1,0 +1,128 @@
+{
+  "date": "2026-10-30",
+  "browser": "149.0.7827.55",
+  "actualDurationSeconds": 60.183,
+  "samples": [
+    {
+      "seconds": 0.013,
+      "mode": "photo",
+      "dom": {
+        "documents": 3,
+        "nodes": 1736,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2868984,
+        "totalSize": 3514368,
+        "embedderHeapUsedSize": 2535800,
+        "backingStorageSize": 309092
+      },
+      "taskSeconds": 0.011603,
+      "scriptSeconds": 0.000037
+    },
+    {
+      "seconds": 10.023,
+      "mode": "photo",
+      "dom": {
+        "documents": 3,
+        "nodes": 1736,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2881264,
+        "totalSize": 3252224,
+        "embedderHeapUsedSize": 2120896,
+        "backingStorageSize": 309097
+      },
+      "taskSeconds": 0.033964,
+      "scriptSeconds": 0.002274
+    },
+    {
+      "seconds": 20.033,
+      "mode": "photo",
+      "dom": {
+        "documents": 3,
+        "nodes": 1736,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2881444,
+        "totalSize": 3252224,
+        "embedderHeapUsedSize": 2120864,
+        "backingStorageSize": 309097
+      },
+      "taskSeconds": 0.052699,
+      "scriptSeconds": 0.004314
+    },
+    {
+      "seconds": 30.127,
+      "mode": "eva",
+      "dom": {
+        "documents": 3,
+        "nodes": 1742,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 3357456,
+        "totalSize": 4300800,
+        "embedderHeapUsedSize": 2802416,
+        "backingStorageSize": 309122
+      },
+      "taskSeconds": 0.089741,
+      "scriptSeconds": 0.007775
+    },
+    {
+      "seconds": 40.145,
+      "mode": "eva",
+      "dom": {
+        "documents": 3,
+        "nodes": 1742,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2957076,
+        "totalSize": 3514368,
+        "embedderHeapUsedSize": 2447216,
+        "backingStorageSize": 309102
+      },
+      "taskSeconds": 0.121243,
+      "scriptSeconds": 0.01125
+    },
+    {
+      "seconds": 50.163,
+      "mode": "eva",
+      "dom": {
+        "documents": 3,
+        "nodes": 1742,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2956980,
+        "totalSize": 3514368,
+        "embedderHeapUsedSize": 2438176,
+        "backingStorageSize": 309102
+      },
+      "taskSeconds": 0.14719,
+      "scriptSeconds": 0.013628
+    },
+    {
+      "seconds": 60.182,
+      "mode": "eva",
+      "dom": {
+        "documents": 3,
+        "nodes": 1742,
+        "jsEventListeners": 136
+      },
+      "heap": {
+        "usedSize": 2957044,
+        "totalSize": 3514368,
+        "embedderHeapUsedSize": 2437376,
+        "backingStorageSize": 309102
+      },
+      "taskSeconds": 0.173561,
+      "scriptSeconds": 0.016
+    }
+  ],
+  "errors": [],
+  "note": "Real 60-second headless idle sample; not an OLED hardware, battery, GPU or multi-day physical test."
+}

@@ -1,0 +1,14 @@
+{
+  "appId": "app.eva.chrono",
+  "appName": "EVA Chrono",
+  "webDir": "dist-native",
+  "android": {
+    "path": "platforms/android",
+    "allowMixedContent": false,
+    "minWebViewVersion": 89
+  },
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  }
+}

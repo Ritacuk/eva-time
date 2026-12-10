@@ -1,0 +1,80 @@
+
+> eva-chrono@1.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: native circular reference: radius 24, period 5 minutes, 10-second samples
+ok 1 - native circular reference: radius 24, period 5 minutes, 10-second samples
+  ---
+  duration_ms: 0.78199
+  type: 'test'
+  ...
+# Subtest: ReteClock path covers 144 unique minute steps with three radial cycles
+ok 2 - ReteClock path covers 144 unique minute steps with three radial cycles
+  ---
+  duration_ms: 0.827088
+  type: 'test'
+  ...
+# Subtest: boundary clamps overlay without changing base position
+ok 3 - boundary clamps overlay without changing base position
+  ---
+  duration_ms: 0.177693
+  type: 'test'
+  ...
+# Subtest: seven date presets are deterministic and localized
+ok 4 - seven date presets are deterministic and localized
+  ---
+  duration_ms: 24.146231
+  type: 'test'
+  ...
+# Subtest: format flags and safe templates never evaluate JavaScript
+ok 5 - format flags and safe templates never evaluate JavaScript
+  ---
+  duration_ms: 0.223885
+  type: 'test'
+  ...
+# Subtest: 12/24h and seconds preserve actual time
+ok 6 - 12/24h and seconds preserve actual time
+  ---
+  duration_ms: 0.096296
+  type: 'test'
+  ...
+# Subtest: pure countdown keeps original scramble/hold, pause, clock freeze and deadline semantics
+ok 7 - pure countdown keeps original scramble/hold, pause, clock freeze and deadline semantics
+  ---
+  duration_ms: 0.627495
+  type: 'test'
+  ...
+# Subtest: changing next duration does not shorten active run, zero survives restore
+ok 8 - changing next duration does not shorten active run, zero survives restore
+  ---
+  duration_ms: 0.228137
+  type: 'test'
+  ...
+# Subtest: snapshot calculations do not mutate DOM or start an independent decrement loop
+ok 9 - snapshot calculations do not mutate DOM or start an independent decrement loop
+  ---
+  duration_ms: 0.881594
+  type: 'test'
+  ...
+# Subtest: locked upstream source matches recorded commit digest
+ok 10 - locked upstream source matches recorded commit digest
+  ---
+  duration_ms: 29.431578
+  type: 'test'
+  ...
+# Subtest: incompatible upstream candidate is rejected without touching owned application files
+ok 11 - incompatible upstream candidate is rejected without touching owned application files
+  ---
+  duration_ms: 30.891324
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.958717

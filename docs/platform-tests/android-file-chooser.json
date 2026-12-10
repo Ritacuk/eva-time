@@ -1,0 +1,9 @@
+{
+  "version": "1.1.0",
+  "device": "Android12/API31/WebView91 Windows WHPX emulator",
+  "method": "actual Android DocumentsUI + adb touches, not setInputFiles",
+  "imageChooser": true,
+  "fontChooser": true,
+  "nativeBackupSavedBytes": 848194,
+  "nativeBackupRestored": true
+}

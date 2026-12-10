@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.eva.chrono/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.eva.chrono/.MainActivity
+TotalTime: 391
+WaitTime: 395
+Complete

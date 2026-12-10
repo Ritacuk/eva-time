@@ -1,0 +1,22 @@
+{
+  "name": "eva-chrono",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-dev-sw.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node scripts/test-browser.mjs"
+  },
+  "dependencies": {
+    "moveable": "0.53.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "7.6.10",
+    "@capacitor/cli": "7.6.10",
+    "@capacitor/core": "7.6.10",
+    "@playwright/test": "1.61.1",
+    "@tauri-apps/cli": "2.12.4"
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "version": "1.1.0",
+  "browser": "149.0.7827.55",
+  "actualDurationSeconds": 604,
+  "samples": [
+    {
+      "seconds": 0.014,
+      "dom": {
+        "documents": 3,
+        "nodes": 2431,
+        "jsEventListeners": 213
+      },
+      "heap": {
+        "usedSize": 3779772,
+        "totalSize": 4825088,
+        "embedderHeapUsedSize": 2569296,
+        "backingStorageSize": 372742
+      },
+      "taskSeconds": 0.014089,
+      "scriptSeconds": 0.000204,
+      "blobURLs": 0,
+      "fontFaces": 2,
+      "activeScene": "553cc80f-4e13-4807-b936-41c7111526a9"
+    },
+    {
+      "seconds": 30.028,
+      "dom": {
+        "documents": 3,
+        "nodes": 2547,
+        "jsEventListeners": 292
+      },
+      "heap": {
+        "usedSize": 3752496,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2611368,
+        "backingStorageSize": 373340
+      },
+      "taskSeconds": 0.935478,
+      "scriptSeconds": 0.127684,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "1678c5b4-0265-41c5-a2da-6dd036b8e371"
+    },
+    {
+      "seconds": 60.851,
+      "dom": {
+        "documents": 3,
+        "nodes": 2515,
+        "jsEventListeners": 249
+      },
+      "heap": {
+        "usedSize": 4120220,
+        "totalSize": 5349376,
+        "embedderHeapUsedSize": 3277816,
+        "backingStorageSize": 413161
+      },
+      "taskSeconds": 2.079533,
+      "scriptSeconds": 0.300362,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "553cc80f-4e13-4807-b936-41c7111526a9"
+    },
+    {
+      "seconds": 90.869,
+      "dom": {
+        "documents": 3,
+        "nodes": 2511,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3637272,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2068128,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 2.935044,
+      "scriptSeconds": 0.437493,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "cc620814-8a11-4248-9254-1895c220004e"
+    },
+    {
+      "seconds": 120.88,
+      "dom": {
+        "documents": 3,
+        "nodes": 2511,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3639028,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2066656,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 3.740664,
+      "scriptSeconds": 0.561986,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "fd4ee841-0164-46be-bce0-99e0446e42d5"
+    },
+    {
+      "seconds": 150.894,
+      "dom": {
+        "documents": 3,
+        "nodes": 2511,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3640368,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2070984,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 4.506508,
+      "scriptSeconds": 0.682237,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "2d7e1b38-8b01-493b-b6d4-f5971e1c1f7c"
+    },
+    {
+      "seconds": 181.631,
+      "dom": {
+        "documents": 3,
+        "nodes": 2491,
+        "jsEventListeners": 249
+      },
+      "heap": {
+        "usedSize": 4084240,
+        "totalSize": 5087232,
+        "embedderHeapUsedSize": 3115040,
+        "backingStorageSize": 372532
+      },
+      "taskSeconds": 5.578131,
+      "scriptSeconds": 0.843796,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "1678c5b4-0265-41c5-a2da-6dd036b8e371"
+    },
+    {
+      "seconds": 211.65,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3704420,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2078144,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 6.409377,
+      "scriptSeconds": 0.975344,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "553cc80f-4e13-4807-b936-41c7111526a9"
+    },
+    {
+      "seconds": 241.666,
+      "dom": {
+        "documents": 3,
+        "nodes": 2488,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3705648,
+        "totalSize": 4825088,
+        "embedderHeapUsedSize": 2623880,
+        "backingStorageSize": 372510
+      },
+      "taskSeconds": 7.373025,
+      "scriptSeconds": 1.127842,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "cc620814-8a11-4248-9254-1895c220004e"
+    },
+    {
+      "seconds": 271.68,
+      "dom": {
+        "documents": 3,
+        "nodes": 2488,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3714440,
+        "totalSize": 4825088,
+        "embedderHeapUsedSize": 2485048,
+        "backingStorageSize": 372510
+      },
+      "taskSeconds": 8.164533,
+      "scriptSeconds": 1.251185,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "fd4ee841-0164-46be-bce0-99e0446e42d5"
+    },
+    {
+      "seconds": 302.41,
+      "dom": {
+        "documents": 3,
+        "nodes": 2491,
+        "jsEventListeners": 249
+      },
+      "heap": {
+        "usedSize": 4143608,
+        "totalSize": 5087232,
+        "embedderHeapUsedSize": 3099096,
+        "backingStorageSize": 372532
+      },
+      "taskSeconds": 9.227141,
+      "scriptSeconds": 1.416463,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "2d7e1b38-8b01-493b-b6d4-f5971e1c1f7c"
+    },
+    {
+      "seconds": 332.425,
+      "dom": {
+        "documents": 3,
+        "nodes": 2488,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3770112,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2096064,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 9.977315,
+      "scriptSeconds": 1.529726,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "1678c5b4-0265-41c5-a2da-6dd036b8e371"
+    },
+    {
+      "seconds": 362.438,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3772568,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2096680,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 10.731591,
+      "scriptSeconds": 1.646506,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "553cc80f-4e13-4807-b936-41c7111526a9"
+    },
+    {
+      "seconds": 392.451,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3772160,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2097600,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 11.475422,
+      "scriptSeconds": 1.760276,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "cc620814-8a11-4248-9254-1895c220004e"
+    },
+    {
+      "seconds": 423.186,
+      "dom": {
+        "documents": 3,
+        "nodes": 2491,
+        "jsEventListeners": 249
+      },
+      "heap": {
+        "usedSize": 4191700,
+        "totalSize": 5087232,
+        "embedderHeapUsedSize": 3112648,
+        "backingStorageSize": 372532
+      },
+      "taskSeconds": 12.508563,
+      "scriptSeconds": 1.914739,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "fd4ee841-0164-46be-bce0-99e0446e42d5"
+    },
+    {
+      "seconds": 453.203,
+      "dom": {
+        "documents": 3,
+        "nodes": 2488,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3809872,
+        "totalSize": 4825088,
+        "embedderHeapUsedSize": 2550560,
+        "backingStorageSize": 372510
+      },
+      "taskSeconds": 13.279172,
+      "scriptSeconds": 2.030628,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "2d7e1b38-8b01-493b-b6d4-f5971e1c1f7c"
+    },
+    {
+      "seconds": 483.219,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3827776,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2112120,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 14.073365,
+      "scriptSeconds": 2.147724,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "1678c5b4-0265-41c5-a2da-6dd036b8e371"
+    },
+    {
+      "seconds": 513.233,
+      "dom": {
+        "documents": 3,
+        "nodes": 2488,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3827360,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2113368,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 14.919547,
+      "scriptSeconds": 2.284646,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "553cc80f-4e13-4807-b936-41c7111526a9"
+    },
+    {
+      "seconds": 543.968,
+      "dom": {
+        "documents": 3,
+        "nodes": 2491,
+        "jsEventListeners": 249
+      },
+      "heap": {
+        "usedSize": 4223988,
+        "totalSize": 5087232,
+        "embedderHeapUsedSize": 3170776,
+        "backingStorageSize": 372532
+      },
+      "taskSeconds": 15.934788,
+      "scriptSeconds": 2.440433,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "cc620814-8a11-4248-9254-1895c220004e"
+    },
+    {
+      "seconds": 573.984,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3835512,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2129352,
+        "backingStorageSize": 372503
+      },
+      "taskSeconds": 16.717248,
+      "scriptSeconds": 2.553484,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "fd4ee841-0164-46be-bce0-99e0446e42d5"
+    },
+    {
+      "seconds": 603.998,
+      "dom": {
+        "documents": 3,
+        "nodes": 2487,
+        "jsEventListeners": 245
+      },
+      "heap": {
+        "usedSize": 3840756,
+        "totalSize": 4562944,
+        "embedderHeapUsedSize": 2161640,
+        "backingStorageSize": 372509
+      },
+      "taskSeconds": 17.443163,
+      "scriptSeconds": 2.665525,
+      "blobURLs": 1,
+      "fontFaces": 2,
+      "activeScene": "2d7e1b38-8b01-493b-b6d4-f5971e1c1f7c"
+    }
+  ],
+  "errors": [],
+  "note": "Actual wall-clock headless Chromium sample with five 4096x3072 originals, scene playback and repeated mode switches. JS heap/DOM/URL/FontFace observations do not measure physical GPU memory, battery or old phone temperature."
+}

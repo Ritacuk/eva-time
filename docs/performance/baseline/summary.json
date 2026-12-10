@@ -1,0 +1,503 @@
+{
+  "label": "baseline",
+  "browser": "Chromium",
+  "viewport": "1366x768",
+  "note": "4x CPU throttle in headless Linux; renderer frame cadence and CDP timings, not physical GPU/FPS or phone battery measurement.",
+  "results": [
+    {
+      "scenario": "boot",
+      "elapsed": 3.503,
+      "cpuThrottle": 4,
+      "fps": 39.10933485583785,
+      "frameMs": {
+        "p50": 33.29999999999973,
+        "p95": 33.40000000000009,
+        "p99": 33.5
+      },
+      "slowFrames": 74,
+      "mutations": 13,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1149,
+        "jsEventListeners": 70
+      },
+      "heap": 2655420,
+      "delta": {
+        "TaskDuration": 0.26731499999999997,
+        "ScriptDuration": 0.019084000000000004,
+        "LayoutDuration": 0.0012409999999999921,
+        "RecalcStyleDuration": 0.058511,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 137
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 4511,
+          "ms": 4346.0230000000465
+        },
+        "FunctionCall": {
+          "count": 177,
+          "ms": 47.65699999999993
+        },
+        "UpdateLayoutTree": {
+          "count": 146,
+          "ms": 95.78499999999988
+        },
+        "Layout": {
+          "count": 8,
+          "ms": 269.46299999999997
+        },
+        "Paint": {
+          "count": 109,
+          "ms": 35.614000000000004
+        },
+        "RasterTask": {
+          "count": 714,
+          "ms": 1029.5510000000008
+        }
+      }
+    },
+    {
+      "scenario": "clock",
+      "elapsed": 3.501,
+      "cpuThrottle": 4,
+      "fps": 39.13167666381034,
+      "frameMs": {
+        "p50": 33.29999999999927,
+        "p95": 33.40000000000009,
+        "p99": 33.400000000000546
+      },
+      "slowFrames": 73,
+      "mutations": 14,
+      "longTasks": [],
+      "timers": 2,
+      "dom": {
+        "documents": 3,
+        "nodes": 1159,
+        "jsEventListeners": 70
+      },
+      "heap": 2674112,
+      "delta": {
+        "TaskDuration": 0.21288400000000002,
+        "ScriptDuration": 0.017684999999999992,
+        "LayoutDuration": 0.0006489999999999968,
+        "RecalcStyleDuration": 0.05792800000000001,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 137
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 5453,
+          "ms": 5490.15600000014
+        },
+        "Paint": {
+          "count": 115,
+          "ms": 37.19900000000001
+        },
+        "FunctionCall": {
+          "count": 236,
+          "ms": 55.7659999999999
+        },
+        "UpdateLayoutTree": {
+          "count": 193,
+          "ms": 127.07699999999993
+        },
+        "Layout": {
+          "count": 15,
+          "ms": 74.17200000000003
+        },
+        "RasterTask": {
+          "count": 694,
+          "ms": 590.3590000000006
+        }
+      }
+    },
+    {
+      "scenario": "countdown",
+      "elapsed": 3.504,
+      "cpuThrottle": 4,
+      "fps": 41.666666666666664,
+      "frameMs": {
+        "p50": 16.700000000000728,
+        "p95": 33.40000000000009,
+        "p99": 33.400000000000546
+      },
+      "slowFrames": 65,
+      "mutations": 566,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1163,
+        "jsEventListeners": 70
+      },
+      "heap": 2742544,
+      "delta": {
+        "TaskDuration": 0.600059,
+        "ScriptDuration": 0.04209700000000001,
+        "LayoutDuration": 0.031794,
+        "RecalcStyleDuration": 0.07433999999999999,
+        "LayoutCount": 146,
+        "RecalcStyleCount": 146
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 6083,
+          "ms": 6211.920000000152
+        },
+        "FunctionCall": {
+          "count": 564,
+          "ms": 92.55600000000013
+        },
+        "UpdateLayoutTree": {
+          "count": 201,
+          "ms": 152.29900000000004
+        },
+        "Layout": {
+          "count": 167,
+          "ms": 104.00100000000012
+        },
+        "Paint": {
+          "count": 435,
+          "ms": 109.09900000000003
+        },
+        "RasterTask": {
+          "count": 1308,
+          "ms": 1607.7959999999985
+        }
+      }
+    },
+    {
+      "scenario": "danger",
+      "elapsed": 3.501,
+      "cpuThrottle": 4,
+      "fps": 39.702942016566695,
+      "frameMs": {
+        "p50": 33.29999999999973,
+        "p95": 33.40000000000009,
+        "p99": 33.5
+      },
+      "slowFrames": 71,
+      "mutations": 551,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1163,
+        "jsEventListeners": 70
+      },
+      "heap": 2736564,
+      "delta": {
+        "TaskDuration": 0.6379340000000001,
+        "ScriptDuration": 0.04657900000000001,
+        "LayoutDuration": 0.020838999999999996,
+        "RecalcStyleDuration": 0.081494,
+        "LayoutCount": 139,
+        "RecalcStyleCount": 139
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 5866,
+          "ms": 6189.190000000142
+        },
+        "FunctionCall": {
+          "count": 537,
+          "ms": 98.9950000000003
+        },
+        "UpdateLayoutTree": {
+          "count": 193,
+          "ms": 158.69899999999993
+        },
+        "Layout": {
+          "count": 157,
+          "ms": 83.1360000000001
+        },
+        "Paint": {
+          "count": 530,
+          "ms": 119.55600000000015
+        },
+        "RasterTask": {
+          "count": 1454,
+          "ms": 2394.716
+        }
+      }
+    },
+    {
+      "scenario": "photo",
+      "elapsed": 3.504,
+      "cpuThrottle": 4,
+      "fps": 60.21689497716895,
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 16.800000000000182
+      },
+      "slowFrames": 0,
+      "mutations": 4,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1157,
+        "jsEventListeners": 83
+      },
+      "heap": 3218796,
+      "delta": {
+        "TaskDuration": 0.3014899999999999,
+        "ScriptDuration": 0.024691000000000005,
+        "LayoutDuration": 0.00323699999999999,
+        "RecalcStyleDuration": 0.075429,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 210
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 7009,
+          "ms": 1529.4859999999521
+        },
+        "FunctionCall": {
+          "count": 350,
+          "ms": 99.28500000000012
+        },
+        "UpdateLayoutTree": {
+          "count": 306,
+          "ms": 139.0470000000001
+        },
+        "Layout": {
+          "count": 11,
+          "ms": 81.58599999999998
+        },
+        "Paint": {
+          "count": 44,
+          "ms": 15.669999999999998
+        },
+        "RasterTask": {
+          "count": 231,
+          "ms": 287.19099999999986
+        }
+      }
+    },
+    {
+      "scenario": "slideshow",
+      "elapsed": 10.501,
+      "cpuThrottle": 4,
+      "fps": 59.70859918103038,
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "slowFrames": 1,
+      "mutations": 27,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 7,
+        "nodes": 1846,
+        "jsEventListeners": 154
+      },
+      "heap": 4434412,
+      "delta": {
+        "TaskDuration": 0.840821,
+        "ScriptDuration": 0.06892100000000001,
+        "LayoutDuration": 0.005669000000000007,
+        "RecalcStyleDuration": 0.18259800000000004,
+        "LayoutCount": 11,
+        "RecalcStyleCount": 629
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 15248,
+          "ms": 3343.5990000001552
+        },
+        "FunctionCall": {
+          "count": 874,
+          "ms": 347.4919999999992
+        },
+        "UpdateLayoutTree": {
+          "count": 745,
+          "ms": 267.19700000000006
+        },
+        "Layout": {
+          "count": 28,
+          "ms": 183.69500000000002
+        },
+        "Paint": {
+          "count": 79,
+          "ms": 45.528000000000006
+        },
+        "RasterTask": {
+          "count": 291,
+          "ms": 311.75800000000004
+        }
+      }
+    },
+    {
+      "scenario": "drift",
+      "elapsed": 3.499,
+      "cpuThrottle": 4,
+      "fps": 38.86824807087739,
+      "frameMs": {
+        "p50": 33.19999999999982,
+        "p95": 33.40000000000009,
+        "p99": 50
+      },
+      "slowFrames": 71,
+      "mutations": 3,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1151,
+        "jsEventListeners": 70
+      },
+      "heap": 2665412,
+      "delta": {
+        "TaskDuration": 0.21886700000000003,
+        "ScriptDuration": 0.017925999999999997,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0.054787,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 136
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 5403,
+          "ms": 5596.002000000124
+        },
+        "FunctionCall": {
+          "count": 225,
+          "ms": 58.696999999999925
+        },
+        "UpdateLayoutTree": {
+          "count": 192,
+          "ms": 117.04899999999995
+        },
+        "Layout": {
+          "count": 8,
+          "ms": 63.86499999999999
+        },
+        "Paint": {
+          "count": 112,
+          "ms": 34.512
+        },
+        "RasterTask": {
+          "count": 732,
+          "ms": 1148.744000000001
+        }
+      }
+    },
+    {
+      "scenario": "switches",
+      "elapsed": 1.484,
+      "cpuThrottle": 4,
+      "fps": 45.82210242587601,
+      "frameMs": {
+        "p50": 16.700000000000045,
+        "p95": 33.40000000000009,
+        "p99": 33.5
+      },
+      "slowFrames": 21,
+      "mutations": 146,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1208,
+        "jsEventListeners": 83
+      },
+      "heap": 3640780,
+      "delta": {
+        "TaskDuration": 0.5189889999999999,
+        "ScriptDuration": 0.039000999999999994,
+        "LayoutDuration": 0.085075,
+        "RecalcStyleDuration": 0.08070899999999999,
+        "LayoutCount": 16,
+        "RecalcStyleCount": 99
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 5486,
+          "ms": 3130.087000000028
+        },
+        "FunctionCall": {
+          "count": 290,
+          "ms": 208.85900000000004
+        },
+        "UpdateLayoutTree": {
+          "count": 151,
+          "ms": 149.503
+        },
+        "Layout": {
+          "count": 24,
+          "ms": 156.88600000000002
+        },
+        "Paint": {
+          "count": 139,
+          "ms": 67.87200000000001
+        },
+        "RasterTask": {
+          "count": 796,
+          "ms": 1472.400000000001
+        }
+      }
+    },
+    {
+      "scenario": "countdown-no-panel-filter",
+      "elapsed": 3.499,
+      "cpuThrottle": 4,
+      "fps": 60.017147756501856,
+      "frameMs": {
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "slowFrames": 0,
+      "mutations": 1035,
+      "longTasks": [],
+      "timers": 1,
+      "dom": {
+        "documents": 3,
+        "nodes": 1166,
+        "jsEventListeners": 72
+      },
+      "heap": 2792460,
+      "delta": {
+        "TaskDuration": 0.8576680000000001,
+        "ScriptDuration": 0.059507000000000004,
+        "LayoutDuration": 0.034259,
+        "RecalcStyleDuration": 0.123677,
+        "LayoutCount": 210,
+        "RecalcStyleCount": 210
+      },
+      "traceEvents": {
+        "RunTask": {
+          "count": 7968,
+          "ms": 3715.41400000007
+        },
+        "FunctionCall": {
+          "count": 798,
+          "ms": 115.61400000000052
+        },
+        "UpdateLayoutTree": {
+          "count": 293,
+          "ms": 215.25199999999995
+        },
+        "Layout": {
+          "count": 236,
+          "ms": 113.25900000000014
+        },
+        "Paint": {
+          "count": 618,
+          "ms": 186.60599999999968
+        },
+        "RasterTask": {
+          "count": 1964,
+          "ms": 2501.529000000006
+        }
+      }
+    }
+  ]
+}

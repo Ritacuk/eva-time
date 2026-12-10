@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "viewports": 3,
+  "verified": [
+    "auto power charge",
+    "internal countdown at centisecond precision",
+    "external",
+    "title square clock cycle by keyboard",
+    "power off"
+  ],
+  "note": "Commercial font missing in upstream, expected 404. Upstream mobile scales whole canvas."
+}

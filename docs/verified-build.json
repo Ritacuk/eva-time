@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-10-30T12:52:09.181548+08:00",
+  "branch": "feat/eva-chrono",
+  "browser_tests": 24,
+  "algorithm_tests": 3,
+  "failed": 0,
+  "runtime_sha256": {
+    "index.html": "dfea86f49ad9af431c47c700e3a525da50125f8df01b47b1341672153c26590e",
+    "sw.js": "d8e849ebbdf8b578298db60fa91b4ca8497cd505ac9921980d3ab7ecf127a6c5",
+    "manifest.webmanifest": "aa1f77fb6dc297463bf635ff3e8edf024bfc068160138a52e6166c785417a9a6",
+    "vendor/moveable.min.js": "2f4508c14b761d42ccb18ee34761fc22860f97a4f6b3478f6741067de991a4a1",
+    "app/care.js": "58b8206e8f6b2123a96efcb1ce3ec8eff4dad475987d6c69dbdc44e33c0acfff",
+    "app/chrono.css": "96cf63b90c8727b738501691057dd859c653ec96316c8139da4d39b5f421bdb9",
+    "app/eva.css": "bc9203cd51926cb9db424f565b868e9ddb87154ae69a99250c260ef8a69fff6f",
+    "app/eva.js": "8a1c954e439b2517c1af48bf42c7918bc332c4883dd56cd0773e9b8b31ce8f33",
+    "app/main.js": "8ee0b0a34fdaf1a09dba954a8f3249ef38dd42e987083ea9221f6c9eae679380",
+    "app/storage.js": "1b8f93eda8cc712092d25988486f5d6623b9a0e9546bcd0a61456820967cea53",
+    "public/icon.svg": "2c6bf2accfb33d0d5770f716554154770b468e3e27737c4a16f6297dc6280615",
+    "public/icon-512.png": "22117e16c80823eb3041e4288e620068a0d1d7f9c565c6e468159485cbd35465",
+    "public/icon-192.png": "2e595d40c2370d5c7594cc591776cb963ec94810221d8027a963172fdcf34ccf"
+  }
+}

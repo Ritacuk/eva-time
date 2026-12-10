@@ -1,0 +1,9 @@
+{
+  "source": "docs/performance/final/summary.json",
+  "thresholds": {
+    "p95Ms": 25,
+    "mainThreadFraction": 0.4
+  },
+  "pass": true,
+  "issues": []
+}

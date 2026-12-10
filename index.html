@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="本地、离线的 EVA 时钟与图片时钟" />
+    <title>EVA Chrono</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="public/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="app/eva.css" />
+    <link rel="stylesheet" href="app/chrono.css" />
+  </head>
+  <body>
+    <!-- EVA-UPSTREAM:BEGIN -->
+<div id="evaClip"><main id="evaView" aria-label="EVA 原版面板">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="fxTearA" x="-8%" y="-10%" width="116%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence id="fxTurbA" type="fractalNoise" baseFrequency="0 .07" numOctaves="1" seed="3" result="n"/>
+    <feComponentTransfer in="n" result="m"><feFuncR type="discrete" tableValues=".5 .5 .5 0 .5 .5 1 .5 .5 .5"/><feFuncB type="table" tableValues=".5 .5"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="44" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+    <filter id="fxTearD" x="-4%" y="-20%" width="108%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence id="fxTurbD" type="fractalNoise" baseFrequency="0 .12" numOctaves="1" seed="9" result="n"/>
+    <feComponentTransfer in="n" result="m"><feFuncR type="discrete" tableValues=".5 .5 .5 .5 0 .5 1 .5 .5 .5"/><feFuncB type="table" tableValues=".5 .5"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="14" xChannelSelector="R" yChannelSelector="B"/>
+  </filter>
+</svg>
+
+<div class="panel" id="panel"><div class="inner">
+
+  <!-- ═══ 底层 ═══ -->
+  <div class="charge"></div>
+  <div class="charge alt"></div>
+  <div class="charge red"></div>
+  <div class="leftbezel"></div>
+  <div class="leftbar"></div>
+
+  <!-- 獣化：静态固定坏块（SVG） -->
+  <svg class="fx-fixed" viewBox="0 0 1500 600" aria-hidden="true">
+    <g fill="#0b0206">
+      <rect x="330" y="68" width="20" height="20"/><rect x="350" y="88" width="20" height="20"/>
+      <rect x="330" y="108" width="20" height="20"/><rect x="370" y="68" width="20" height="20"/>
+      <rect x="390" y="88" width="20" height="20"/>
+      <rect x="520" y="60" width="40" height="12"/><rect x="600" y="72" width="24" height="24"/>
+      <rect x="780" y="64" width="20" height="20"/><rect x="850" y="72" width="32" height="12"/>
+      <rect x="1040" y="64" width="20" height="20"/><rect x="1120" y="72" width="36" height="12"/>
+    </g>
+    <g fill="#6e0a18">
+      <rect x="250" y="128" width="70" height="10"/><rect x="660" y="56" width="16" height="16"/>
+      <rect x="920" y="58" width="24" height="16"/>
+    </g>
+    <g fill="#ff3640">
+      <rect x="430" y="60" width="60" height="10"/><rect x="720" y="80" width="48" height="10"/>
+      <rect x="980" y="80" width="40" height="10"/>
+    </g>
+  </svg>
+
+  <!-- 獣化：动态随机坏块（Canvas） -->
+  <canvas class="fx" id="fxBg" width="1500" height="600" aria-hidden="true"></canvas>
+
+  <!-- ═══ ROE 装甲板 ═══ -->
+  <svg class="plate" viewBox="0 0 1500 600" aria-hidden="true">
+    <defs>
+      <path id="platePath" d="M488,122 A4,4 0 0 1 492,118 L742,118 L759.4,146.7 L1405,146.7 L1405,420 L515,420 L437,530.5 L352,502.5 L515,222 L515,170 L490.96,163.8 A4,4 0 0 1 488,159.93 Z M348,509.5 L433,537.5 L388.9,600 L295.4,600 Z"/>
+      <linearGradient id="gPanel" gradientUnits="userSpaceOnUse" x1="1405" y1="146" x2="352" y2="520">
+        <stop offset="0"   stop-color="#0a0a2c" stop-opacity=".94"/>
+        <stop offset=".55" stop-color="#10103e" stop-opacity=".9"/>
+        <stop offset="1"   stop-color="#22227e" stop-opacity=".82"/>
+      </linearGradient>
+      <linearGradient id="gSegW" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f4f7ff"/>
+      </linearGradient>
+      <linearGradient id="gSegR" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff1e3a"/>
+      </linearGradient>
+      <linearGradient id="gFeather" gradientUnits="userSpaceOnUse" x1="508" y1="0" x2="534" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="1"/>
+      </linearGradient>
+      <mask id="mShadow" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <use href="#platePath" fill="#000"/>
+        <rect x="508" y="419" width="897" height="52" fill="url(#gFeather)"/>
+      </mask>
+      <mask id="mWall" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <use href="#platePath" fill="#000"/>
+        <rect x="518" y="419" width="887" height="13" fill="#000"/>
+      </mask>
+      <filter id="fBlur"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <g mask="url(#mShadow)">
+      <use class="pShadow" href="#platePath" transform="translate(10 2)" fill="#1a1c70" opacity=".38" filter="url(#fBlur)"/>
+    </g>
+    <g mask="url(#mWall)">
+      <use class="pWall" href="#platePath" transform="translate(5 7)" fill="#1c2066"/>
+      <use class="pWall2" href="#platePath" transform="translate(2 3)" fill="#343a9c"/>
+    </g>
+    <use href="#platePath" fill="url(#gPanel)"/>
+    <use class="pRim" href="#platePath" fill="none" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
+  </svg>
+
+  <!-- ═══ 装甲 ═══ -->
+  <svg class="deco" viewBox="0 0 1500 600">
+    <defs>
+      <rect id="bar"  width="2" height="7"/>
+      <rect id="barY" width="2" height="10"/>
+      <rect id="barH" width="7" height="2"/>
+      <rect id="barR" x="-1.5" y="-3.5" width="2" height="7" transform="rotate(30)"/>
+      <linearGradient id="gSeamX" gradientUnits="userSpaceOnUse" x1="513" y1="0" x2="600" y2="0">
+        <stop class="s0" offset="0"   stop-color="#343a9c"/>
+        <stop class="s1" offset=".32" stop-color="#1c2066"/>
+        <stop class="s2" offset="1"   stop-color="#0a0a34"/>
+      </linearGradient>
+      <mask id="mShadeBot" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <use href="#platePath" fill="#000"/>
+      </mask>
+      <rect id="blk0Edge" x="1195" y="420" width="210" height="69"/>
+      <filter id="fBlurX" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+      <mask id="mEdgeStrip" maskUnits="userSpaceOnUse" x="1300" y="400" width="200" height="120">
+        <rect x="1403" y="420" width="97" height="69" fill="#fff"/>
+      </mask>
+    </defs>
+
+    <polygon class="blk0" aria-hidden="true" points="440,600 560,488 1500,488 1500,600"/>
+    <polygon class="blk"  aria-hidden="true" points="515,222 583,222 583,420 515,420 437,530.5 352,502.5"/>
+    <polygon id="themeHot" class="blk themeHot" role="button" tabindex="0" aria-label="切换配色：EOE / ROE"
+             points="348,509.5 433,537.5 388.9,600 295.4,600"/>
+    <path id="clockHot" class="blk clk" d="M488 122A4 4 0 0 1 492 118L514 118L514 170L490.96 163.8A4 4 0 0 1 488 159.93Z"
+          role="button" tabindex="0" aria-label="切换视图：倒计时 / 24H / 12H"/>
+    <polygon class="blk"  aria-hidden="true" points="515,118 742,118 759.4,146.7 1405,146.7 1405,420 583,420 583,222 515,222"/>
+    <g class="blk0Cast" aria-hidden="true" mask="url(#mEdgeStrip)">
+      <use class="b0s"  href="#blk0Edge" transform="translate(10 2)" fill="#1a1c70" opacity=".38" filter="url(#fBlurX)"/>
+      <use class="b0w"  href="#blk0Edge" transform="translate(5 7)"  fill="#1c2066"/>
+      <use class="b0w2" href="#blk0Edge" transform="translate(2 3)"  fill="#343a9c"/>
+    </g>
+    <polygon class="blk0" aria-hidden="true" points="1195,422 1405,422 1405,489 1195,489"/>
+    <g class="baseShade" aria-hidden="true">
+      <rect mask="url(#mShadeBot)" x="505" y="420" width="900" height="2.5" fill="url(#gSeamX)"/>
+      <line x1="515" y1="420" x2="1405" y2="420" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
+    </g>
+
+    <g class="bk" aria-hidden="true">
+      <use href="#barH" x="230" y="72"/>
+      <use href="#barH" x="230" y="112"/>
+      <use href="#barH" x="230" y="152"/>
+      <use href="#barH" x="230" y="192"/>
+      <use href="#barH" x="230" y="232"/>
+      <use href="#barH" x="230" y="272"/>
+      <use href="#barH" x="230" y="312"/>
+      <use href="#barH" x="230" y="352"/>
+      <use href="#barH" x="230" y="392"/>
+      <use href="#barH" x="230" y="432"/>
+      <use href="#barH" x="230" y="472"/>
+      <use href="#barH" x="230" y="512"/>
+      <use href="#barH" x="230" y="552"/>
+      <use href="#barH" x="230" y="592"/>
+      <use href="#bar" x="488" y="108"/>
+      <use href="#bar" x="511" y="108"/>
+      <use href="#bar" x="740" y="108"/>
+      <use href="#bar" x="476" y="120"/>
+      <use href="#bar" x="481" y="120"/>
+      <use href="#bar" x="760" y="136"/>
+      <use href="#bar" x="1011" y="136"/>
+      <use href="#bar" x="1216" y="136"/>
+      <use href="#bar" x="1396" y="136"/>
+      <use href="#bar" x="476" y="152"/>
+      <use href="#bar" x="481" y="152"/>
+      <use href="#bar" x="503" y="212"/>
+      <use href="#bar" x="508" y="212"/>
+      <use href="#bar" x="519" y="425"/>
+      <use href="#bar" x="592" y="425"/>
+      <use href="#bar" x="597" y="425"/>
+      <use href="#bar" x="1184" y="425"/>
+      <use href="#bar" x="1189" y="425"/>
+      <use href="#bar" x="1184" y="479"/>
+      <use href="#bar" x="1189" y="479"/>
+    </g>
+
+    <g class="ye" aria-hidden="true" transform="translate(0 424)">
+      <use href="#barY" x="603"/>
+      <use href="#barY" x="608"/>
+      <use href="#barY" x="745"/>
+      <use href="#barY" x="749"/>
+      <use href="#barY" x="885"/>
+      <use href="#barY" x="889"/>
+      <use href="#barY" x="1025"/>
+      <use href="#barY" x="1029"/>
+      <use href="#barY" x="1173"/>
+      <use href="#barY" x="1178"/>
+      <!-- 这四根落在 DANGER / 裏コード 那一行，獣化下要留红，见 .yHot -->
+      <use class="yHot" href="#barY" x="1303"/>
+      <use class="yHot" href="#barY" x="1307"/>
+      <use class="yHot" href="#barY" x="1398"/>
+      <use class="yHot" href="#barY" x="1402"/>
+    </g>
+    <!-- 青色刻度-->
+    <g class="cy" aria-hidden="true">
+      <use style="--d:215ms" href="#bar"  x="519" y="228"/>
+      <use style="--d:227ms" href="#bar"  x="568" y="228"/>
+      <use style="--d:70ms"  href="#bar"  x="519" y="411"/>
+      <use style="--d:82ms"  href="#bar"  x="568" y="411"/>
+       <!-- 左黑区刻度-->
+      <use style="--d:78ms" href="#barH" x="201.5" y="72"/>
+      <use style="--d:72ms" href="#barH" x="201.5" y="112"/>
+      <use style="--d:66ms" href="#barH" x="201.5" y="152"/>
+      <use style="--d:60ms" href="#barH" x="201.5" y="192"/>
+      <use style="--d:54ms" href="#barH" x="201.5" y="232"/>
+      <use style="--d:48ms" href="#barH" x="201.5" y="272"/>
+      <use style="--d:42ms" href="#barH" x="201.5" y="312"/>
+      <use style="--d:36ms" href="#barH" x="201.5" y="352"/>
+      <use style="--d:30ms" href="#barH" x="201.5" y="392"/>
+      <use style="--d:24ms" href="#barH" x="201.5" y="432"/>
+      <use style="--d:18ms" href="#barH" x="201.5" y="472"/>
+      <use style="--d:12ms" href="#barH" x="201.5" y="512"/>
+      <use style="--d:6ms"  href="#barH" x="201.5" y="552"/>
+      <use style="--d:0ms"  href="#barH" x="201.5" y="592"/>
+      <!-- 斜槽四角内的刻度 -->
+      <use style="--d:12ms" href="#barR" x="360.05" y="498.83"/>
+      <use style="--d:36ms" href="#barR" x="432.7"  y="522.77"/>
+      <use style="--d:0ms"  href="#barR" x="352.3"  y="517.23"/>
+      <use style="--d:24ms" href="#barR" x="424.95" y="541.17"/>
+    </g>
+    <!-- 斜槽四角的短切线 -->
+    <g aria-hidden="true">
+      <line class="cut" x1="342.03" y1="495.74" x2="350.29" y2="498.46" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="335.16" y1="507.69" x2="343.42" y2="510.41" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="442.47" y1="528.83" x2="450.73" y2="531.55" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="435.08" y1="540.61" x2="443.35" y2="543.33" stroke="#000" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <!-- ═══ 分界线 ═══ -->
+  <div class="chargelayer">
+    <div class="abs gline"></div>
+    <div class="tk t1"></div>
+    <div class="tk t2"></div>
+    <div class="tk b1"></div>
+    <div class="tk b2"></div>
+  </div>
+  <div class="gradbar"></div>
+
+  <!-- ═══ 标题 ═══ -->
+  <div class="abs glow jpL">活動限界まで</div>
+  <div class="abs glow enL">ACTIVE TIME REMAINING:</div>
+  <div class="abs glow atoL">あと</div>
+
+  <!-- ═══ 数码管 ═══ -->
+  <div class="abs seg-wrap idle" id="segWrap"><div class="clock-dig" id="clockDig"></div></div>
+  <canvas class="fx" id="fxTop" width="1500" height="600" aria-hidden="true"></canvas>
+
+  <!-- ═══ 右列 ═══ -->
+  <div class="sep" style="top:172px;--d:380ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box mode inactive dead" id="modeInternal" role="button" tabindex="0">
+    <div class="jp">内部</div><div class="en">INTERNAL</div><i class="zebra"></i>
+  </div>
+  <div class="sep" style="top:266px;--d:340ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box powerbox off" id="powerBox" role="button" tabindex="0">
+    <div class="jp">主電源供給システム</div><div class="en">MAIN ENERGY SUPPLY SYSTEM</div>
+  </div>
+  <div class="sep" style="top:318px;--d:300ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box mode inactive dead" id="modeExternal" role="button" tabindex="0">
+    <div class="jp">外部</div><div class="en">EXTERNAL</div><i class="zebra"></i>
+  </div>
+  <div class="sep sm" style="top:413px;--d:260ms"><i class="l"></i><i class="r"></i></div>
+
+  <!-- ═══ 功能按钮 ═══ -->
+  <div class="cell" data-bar="0" style="left:628px"  role="button" tabindex="0"><span class="txt">STOP</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="1" style="left:768px"  role="button" tabindex="0"><span class="txt">SLOW</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="2" style="left:908px"  role="button" tabindex="0"><span class="txt">NORMAL</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="3" style="left:1048px" role="button" tabindex="0"><span class="txt">RACING</span><div class="redbar"></div></div>
+
+  <div class="themeTag" id="themeTag" aria-hidden="true">ROE</div>
+
+  <!-- ═══ 红色预警 ═══ -->
+  <div class="danger-cell" id="dangerCell"><div class="dstk">
+    <div><span>D</span><span>A</span><span>N</span><span>G</span><span>E</span><span>R</span></div>
+    <div><span>E</span><span>M</span><span>E</span><span>R</span><span>G</span><span>E</span><span>N</span><span>C</span><span>Y</span></div>
+  </div></div>
+  <div class="subbox" id="subBox" role="button" tabindex="0">
+    <div class="tx e">
+      <div class="jp"><span>登</span><span>録</span><span>す</span><span>る</span></div>
+      <div class="en1"><span>S</span><span>U</span><span>B</span><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>E</span></div>
+      <div class="en2"><span>C</span><span>o</span><span>d</span><span>e</span><span>.</span><span>V</span><span>i</span><span>l</span><span>l</span><span>k</span><span>i</span><span>s</span><span>s</span></div>
+    </div>
+    <div class="tx r">
+      <div class="jp"><span>裏</span><span>コ</span><span>ー</span><span>ド</span></div>
+      <div class="en1">Mode</div>
+      <div class="en2">Change</div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 底部热区-->
+</main></div>
+<!-- EVA-UPSTREAM:END -->
+    <section id="rotateNotice" aria-label="EVA 横屏提示" hidden>
+      <div class="rotation-card">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect
+            x="16"
+            y="8"
+            width="25"
+            height="43"
+            rx="4"
+            transform="rotate(30 32 32)"
+          />
+          <path
+            d="M8 25A26 26 0 0 1 51 10m-1-7 2 9-9-1M56 39A26 26 0 0 1 13 54m1 7-2-9 9 1"
+          />
+        </svg>
+        <h2>请横放手机查看 EVA</h2>
+        <p>
+          EVA 保留原版横屏装甲布局。<br />旋转不会中断计时；图片模式支持横竖屏。
+        </p>
+        <div class="actions">
+          <button id="rotateEva">尝试横屏</button
+          ><button id="portraitPhoto">使用图片时钟</button>
+        </div>
+      </div>
+    </section>
+    <section id="photoView" aria-label="图片时钟" hidden>
+      <div id="background"><img id="wallpaper" alt="" /></div>
+      <div id="clockSpace">
+        <div id="driftLayer">
+          <div
+            id="timeBox"
+            tabindex="0"
+            aria-label="时间框，编辑时可用方向键移动"
+          >
+            <div id="timeText"></div>
+            <div id="dateText"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav id="controls" aria-label="显示控制">
+      <button
+        id="themeSwitch"
+        aria-label="切换 EVA / 图片时钟"
+        title="切换显示模式"
+      >
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="8" cy="9" r="1.5" />
+          <path d="m4 18 6-6 4 4 3-3 4 5" />
+        </svg></button
+      ><button id="editButton" aria-label="编辑图片时钟" hidden>
+        <svg viewBox="0 0 24 24">
+          <path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4" />
+        </svg></button
+      ><button id="settingsButton" aria-label="显示设置">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+          <circle cx="9" cy="6" r="2" />
+          <circle cx="16" cy="12" r="2" />
+          <circle cx="8" cy="18" r="2" />
+        </svg></button
+      ><button id="fullscreenButton" aria-label="全屏显示">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" />
+        </svg>
+      </button>
+    </nav>
+    <div id="editBadge" hidden>
+      编辑中 · 拖动时间，双指或边角缩放<button id="propertiesButton">
+        调整样式</button
+      ><button id="finishEdit">完成</button>
+    </div>
+    <aside
+      id="drawer"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="drawerTitle"
+      hidden
+    >
+      <header>
+        <div>
+          <small>EVA CHRONO</small>
+          <h1 id="drawerTitle">显示设置</h1>
+        </div>
+        <button id="closeDrawer" aria-label="收起设置">⌄</button>
+      </header>
+      <div id="drawerBody"></div>
+      <footer>
+        <span id="saveStatus">仅保存在此设备</span
+        ><button id="doneDrawer">完成</button>
+      </footer>
+    </aside>
+    <div id="dimLayer" aria-hidden="true"></div>
+    <button id="blackout" aria-label="屏幕已变黑，点击唤醒" hidden></button>
+    <div id="toast" role="status" hidden></div>
+    <script src="vendor/moveable.min.js"></script>
+    <script type="module" src="app/main.js"></script>
+  </body>
+</html>

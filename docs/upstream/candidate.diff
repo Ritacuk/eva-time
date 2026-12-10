@@ -1,0 +1,15 @@
+diff --git "a/upstream/eva-ui-pannel/\346\264\273\345\213\225\351\231\220\347\225\214\343\201\276\343\201\247.html" b/.toolchain/contracts/bad.html
+old mode 100644
+new mode 100755
+index 46bfdde..79c2834
+--- "a/upstream/eva-ui-pannel/\346\264\273\345\213\225\351\231\220\347\225\214\343\201\276\343\201\247.html"
++++ b/.toolchain/contracts/bad.html
+@@ -1207,7 +1207,7 @@ body.roe.beast .powerbox:not(.off) .glv{display:block}
+     <polygon class="blk"  aria-hidden="true" points="515,222 583,222 583,420 515,420 437,530.5 352,502.5"/>
+     <polygon id="themeHot" class="blk themeHot" role="button" tabindex="0" aria-label="切换配色：EOE / ROE"
+              points="348,509.5 433,537.5 388.9,600 295.4,600"/>
+-    <path id="clockHot" class="blk clk" d="M488 122A4 4 0 0 1 492 118L514 118L514 170L490.96 163.8A4 4 0 0 1 488 159.93Z"
++    <path id="removedClockHot" class="blk clk" d="M488 122A4 4 0 0 1 492 118L514 118L514 170L490.96 163.8A4 4 0 0 1 488 159.93Z"
+           role="button" tabindex="0" aria-label="切换视图：倒计时 / 24H / 12H"/>
+     <polygon class="blk"  aria-hidden="true" points="515,118 742,118 759.4,146.7 1405,146.7 1405,420 583,420 583,222 515,222"/>
+     <g class="blk0Cast" aria-hidden="true" mask="url(#mEdgeStrip)">

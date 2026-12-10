@@ -1,0 +1,17 @@
+import {chromium} from '@playwright/test';
+import {writeFile,mkdir} from 'node:fs/promises';
+const duration=Number(process.env.EVA_SOAK_SECONDS||600),browser=await chromium.launch({args:['--no-sandbox']}),page=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Asia/Shanghai'}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{const live=new Set(),create=URL.createObjectURL,revoke=URL.revokeObjectURL;URL.createObjectURL=blob=>{const url=create(blob);live.add(url);return url;};URL.revokeObjectURL=url=>{live.delete(url);revoke(url);};window.liveBlobURLs=()=>live.size;});
+await page.goto(process.env.EVA_PROFILE_URL||'http://localhost:4183');await page.waitForFunction(()=>window.chronoReady);await page.evaluate(()=>{EVA.setDuration(599000);EVA.restart();});await page.locator('#themeSwitch').click();await page.locator('#editButton').click();
+const png=await page.evaluate(async()=>{const canvas=document.createElement('canvas');canvas.width=4096;canvas.height=3072;const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,4096,3072);g.addColorStop(0,'#16334f');g.addColorStop(1,'#742f6e');c.fillStyle=g;c.fillRect(0,0,4096,3072);const data=canvas.toDataURL('image/png').split(',')[1];canvas.width=canvas.height=1;return data;});
+await mkdir('.toolchain/fixtures',{recursive:true});await writeFile('.toolchain/fixtures/large.png',Buffer.from(png,'base64'));
+await page.locator('#imageInput').setInputFiles(Array(5).fill('.toolchain/fixtures/large.png'));await page.locator('#fontInput').setInputFiles('tests/fixtures/fonts/TestMono.woff2');const font=await page.locator('#managedFont option').first().getAttribute('value');await page.getByText('时间文字',{exact:true}).click();await page.getByLabel('字体系列',{exact:true}).selectOption(font);await page.getByLabel('多张图片轮播',{exact:true}).check();await page.getByLabel('轮播间隔（秒）',{exact:true}).evaluate(e=>{e.value=10;e.dispatchEvent(new Event('input',{bubbles:true}));});await page.locator('#finishEdit').click();
+const cdp=await page.context().newCDPSession(page);await cdp.send('Performance.enable');const began=Date.now(),samples=[];
+for(let index=0;Date.now()-began<=duration*1000+1000;index++){
+ if(index)await page.waitForTimeout(30000);
+ if(index%4===2){await page.locator('#photoView').click({position:{x:8,y:140}});for(let n=0;n<20;n++){await page.locator('#themeSwitch').click();} }
+ await cdp.send('HeapProfiler.collectGarbage');const metrics=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+ samples.push({seconds:(Date.now()-began)/1000,dom:await cdp.send('Memory.getDOMCounters'),heap:await cdp.send('Runtime.getHeapUsage'),taskSeconds:metrics.TaskDuration,scriptSeconds:metrics.ScriptDuration,...await page.evaluate(()=>({blobURLs:liveBlobURLs(),fontFaces:document.fonts.size,activeScene:JSON.parse(localStorage.getItem('eva-chrono-settings')).activeScene}))});console.log(JSON.stringify(samples.at(-1)));
+ if(Date.now()-began>=duration*1000)break;
+}
+const result={version:'1.1.0',browser:await browser.version(),actualDurationSeconds:(Date.now()-began)/1000,samples,errors,note:'Actual wall-clock headless Chromium sample with five 4096x3072 originals, scene playback and repeated mode switches. JS heap/DOM/URL/FontFace observations do not measure physical GPU memory, battery or old phone temperature.'};await mkdir('docs/performance/final',{recursive:true});await writeFile('docs/performance/final/soak.json',JSON.stringify(result,null,2)+'\n');await browser.close();

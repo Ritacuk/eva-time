@@ -1,0 +1,15 @@
+{
+  "lockedCommit": "eae8b90afc0bdb8d600d7fea34ee433e0db50761",
+  "lockedHashValid": true,
+  "candidate": "locked source",
+  "missingIds": [],
+  "compatibleShape": true,
+  "changed": false,
+  "automaticMerge": false,
+  "requires": [
+    "contract tests",
+    "full browser regression",
+    "screenshot comparison",
+    "keyboard and animation check"
+  ]
+}

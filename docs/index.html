@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVA-Time — EVA 活动限界时钟 & 自定义图片相册时钟</title>
+  <style>
+    :root {
+      --bg: #0a0b0e;
+      --card: #13161f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #232838;
+      --primary: #f97316;
+      --primary-hover: #fb923c;
+      --accent-bg: rgba(249, 115, 22, 0.14);
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(249,115,22,0.12), transparent 55%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 11, 14, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-btn, .ghost-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all .15s;
+    }
+    .lang-btn:hover, .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .hero { text-align: center; padding: 76px 0 56px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-bg); color: var(--primary);
+      border: 1px solid rgba(249,115,22,0.35);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      margin-bottom: 20px; letter-spacing: 0.03em;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.15rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .subtitle { max-width: 680px; margin: 0 auto 32px; font-size: 1.08rem; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: #0b0c10; text-decoration: none;
+      padding: 13px 26px; border-radius: 12px; font-weight: 800; font-size: 1rem;
+      transition: background .15s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      text-decoration: none; padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 1rem;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    section { padding: 44px 0; }
+    .section-title { font-size: 1.65rem; text-align: center; margin-bottom: 10px; }
+    .section-desc { text-align: center; color: var(--muted); margin-bottom: 34px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .plat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .plat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; text-align: center;
+    }
+    .plat-card strong { display: block; font-size: 1rem; margin-bottom: 4px; color: var(--text); }
+    .plat-card span { font-size: 0.82rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0; margin-top: 32px;
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="zh"] { display: none; }
+    body.lang-en [data-lang="en"] { display: initial; }
+    body.lang-en div[data-lang="en"], body.lang-en p[data-lang="en"], body.lang-en h1[data-lang="en"], body.lang-en h2[data-lang="en"], body.lang-en h3[data-lang="en"] { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">⏱️ EVA-Time</a>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">English / 中文</button>
+        <a class="ghost-btn" href="https://github.com/Ritacuk/eva-time" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">⚡ v0.0.1 · AGPL-3.0 Open Source · 100% Offline</div>
+
+      <h1 data-lang="zh">经典 EVA「活动限界」桌面时钟<br />与高度自由的图片相册时钟</h1>
+      <h1 data-lang="en">Iconic Evangelion Active Time Limit Clock<br />&amp; Custom Photo Desk Clock</h1>
+
+      <p class="subtitle" data-lang="zh">
+        把闲置旧手机、平板或电脑桌面变成零广告、纯本地离线运行的桌面摆件与专注倒计时器。支持 Windows、macOS、Linux、Android 与网页全平台。
+      </p>
+      <p class="subtitle" data-lang="en">
+        Turn any spare phone, tablet, or desktop into a clean, ad-free, 100% offline desk clock and countdown timer. Available for Windows, macOS, Linux, Android, and Web.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/Ritacuk/eva-time/releases/tag/v0.0.1" target="_blank" rel="noopener">
+          <span data-lang="zh">⬇️ 下载全平台 v0.0.1 安装包</span>
+          <span data-lang="en">⬇️ Download v0.0.1 for All Platforms</span>
+        </a>
+        <a class="btn-secondary" href="https://github.com/Ritacuk/eva-time" target="_blank" rel="noopener">
+          <span data-lang="zh">📖 查看源码与说明</span>
+          <span data-lang="en">📖 View Source on GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-lang="zh">核心特性</h2>
+      <h2 class="section-title" data-lang="en">Highlights</h2>
+      <p class="section-desc" data-lang="zh">无账号、无云端、无广告，专为桌面陪伴与专注计时打造</p>
+      <p class="section-desc" data-lang="en">No accounts, no cloud, no ads—built purely for your desk</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 data-lang="zh">原味 EVA 装甲与动画</h3>
+          <h3 data-lang="en">Authentic EVA Panel</h3>
+          <p data-lang="zh">完整保留经典数码管、开机、警戒与兽化动画，支持倒计时 / 24H / 12H 一键切换，并与图片模式共享同一份计时。</p>
+          <p data-lang="en">Faithful seven-segment digits, boot/alert/beast animations, quick Countdown / 24H / 12H switching, and shared timer state.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🖼️</div>
+          <h3 data-lang="zh">自定义图片相册与字体</h3>
+          <h3 data-lang="en">Custom Photos &amp; Fonts</h3>
+          <p data-lang="zh">批量导入照片壁纸、顺序/随机轮播，自由拖拽缩放时间框并分别保存横竖屏布局，支持导入本地 TTF/OTF/WOFF2 字体。</p>
+          <p data-lang="en">Import your own photos, set slideshows, drag &amp; resize clocks separately for portrait/landscape, and load any local font.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 data-lang="zh">OLED 防烧屏与智能省电</h3>
+          <h3 data-lang="en">OLED Burn-In Protection</h3>
+          <p data-lang="zh">内置圆周像素漂移、柔光调暗覆盖、闲置黑屏触碰唤醒与自动省电模式，让老手机/OLED 屏长期亮屏更安心。</p>
+          <p data-lang="en">Circular pixel drift, soft dimmer overlay, idle black screen with tap-to-wake, and automatic power-saving mode.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3 data-lang="zh">本地加密校验一键备份</h3>
+          <h3 data-lang="en">One-Click Local Backup</h3>
+          <p data-lang="zh">导出单个 .evabackup 文件即可打包所有壁纸、字体与设置，换设备直接导入还原，全程不经过任何第三方服务器。</p>
+          <p data-lang="en">Export all scenes, original photos, fonts, and settings into a single SHA-256 verified .evabackup file for instant migration.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🪟</div>
+          <h3 data-lang="zh">桌面无边框贴片与置顶</h3>
+          <h3 data-lang="en">Borderless Desktop Widget</h3>
+          <p data-lang="zh">在 Windows / macOS / Linux 上可切换普通窗口、无边框挂件或全屏展示，支持置顶、拖窗与右键快速呼出设置。</p>
+          <p data-lang="en">Switch between normal, borderless widget, and fullscreen on desktop, with always-on-top pinning and right-click settings.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3 data-lang="zh">100% 离线开源透明</h3>
+          <h3 data-lang="en">100% Offline &amp; Open Source</h3>
+          <p data-lang="zh">基于 AGPL-3.0 协议完整开源，零遥测、零外网请求，所有数据完全掌握在你自己手里。</p>
+          <p data-lang="en">Open-sourced under AGPL-3.0 with zero telemetry and zero external API calls—your data never leaves your device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-lang="zh">全平台即装即用</h2>
+      <h2 class="section-title" data-lang="en">Ready for Every Device</h2>
+      <p class="section-desc" data-lang="zh">v0.0.1 Release 已提供五大平台完整安装包</p>
+      <p class="section-desc" data-lang="en">Prebuilt packages for all five platforms in v0.0.1</p>
+
+      <div class="plat-grid">
+        <div class="plat-card"><strong>Windows</strong><span>Setup .exe &amp; Portable</span></div>
+        <div class="plat-card"><strong>macOS</strong><span>Apple Silicon .dmg</span></div>
+        <div class="plat-card"><strong>Linux</strong><span>AppImage &amp; .deb</span></div>
+        <div class="plat-card"><strong>Android</strong><span>Universal .apk</span></div>
+        <div class="plat-card"><strong>Web / PWA</strong><span>Offline .zip</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        EVA-Time v0.0.1 · Licensed under <a href="https://github.com/Ritacuk/eva-time/blob/main/LICENSE">AGPL-3.0</a> ·
+        <a href="https://github.com/Ritacuk/eva-time">GitHub Repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    if (navigator.language && !navigator.language.toLowerCase().startsWith('zh')) {
+      document.body.classList.add('lang-en');
+    }
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('lang-en');
+    });
+  </script>
+</body>
+</html>
