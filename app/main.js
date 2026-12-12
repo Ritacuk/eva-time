@@ -22,7 +22,7 @@ import {
 } from "./core/power.js";
 import { driftAt, boundOffset } from "./care.js";
 import { eva } from "./eva.js";
-import { clock } from "./core/time-engine.js";
+import { clock, formatCountdownText } from "./core/time-engine.js";
 const $ = (s) => document.querySelector(s),
   engine = clock;
 let settings = scenes.normalize(),
@@ -290,20 +290,23 @@ function hexAlpha(color, alpha) {
 }
 function measure() {
   const current = text.textContent;
+  const st = engine.snapshot();
   text.textContent =
-    engine.snapshot().viewMode === 0 && engine.snapshot().internal
-      ? "9:59.99"
+    st.viewMode === 0 && st.internal
+      ? st.tier === "short"
+        ? "9:59.99"
+        : st.tier === "mid"
+          ? "59:59.99"
+          : "23:59:59"
       : settings.text.seconds
         ? "88:88:88" +
           (settings.text.timeFormat === "12" ||
-          (settings.text.timeFormat === "inherit" &&
-            engine.snapshot().viewMode === 2)
+          (settings.text.timeFormat === "inherit" && st.viewMode === 2)
             ? " PM"
             : "")
         : "88:88" +
           (settings.text.timeFormat === "12" ||
-          (settings.text.timeFormat === "inherit" &&
-            engine.snapshot().viewMode === 2)
+          (settings.text.timeFormat === "inherit" && st.viewMode === 2)
             ? " PM"
             : "");
   box.style.width = "max-content";
@@ -318,8 +321,9 @@ function drawTime() {
     now = new Date();
   let value;
   if (state.viewMode === 0 && (state.internal || state.zero || state.reserve)) {
-    const n = Math.floor(state.remainingMs / 10);
-    value = `${Math.floor(n / 6000)}:${String(Math.floor(n / 100) % 60).padStart(2, "0")}.${String(n % 100).padStart(2, "0")}`;
+    const dur =
+      state.isRunning || state.isFrozen ? state.runDurationMs : state.duration;
+    value = formatCountdownText(state.remainingMs, dur);
   } else {
     const format =
       settings.text.timeFormat === "inherit"
@@ -888,7 +892,19 @@ const range = (p, l, min, max, step = 1) =>
   color = (p, l) => field(p, l, "color");
 function timeControls() {
   const s = engine.snapshot();
-  return `<details open><summary>时钟与倒计时</summary><label class="field"><span>显示内容</span><select id="sharedView" aria-label="显示内容"><option value="0" ${s.viewMode === 0 ? "selected" : ""}>倒计时 / 外部待机</option><option value="1" ${s.viewMode === 1 ? "selected" : ""}>24 小时时钟</option><option value="2" ${s.viewMode === 2 ? "selected" : ""}>12 小时时钟</option></select></label><label class="field"><span>倒计时（秒）</span><input id="duration" aria-label="倒计时秒数" type="number" min="1" max="599" value="${Math.round(s.duration / 1000)}"></label><div class="actions"><button id="startCountdown">重新开始</button><button id="pauseCountdown">${s.isFrozen ? "恢复" : "暂停"}</button></div><p>INTERNAL 开始，EXTERNAL 重置。修改时长对下一次开始生效。标题小方块切换时钟时暂停倒计时；切换 EVA / 图片保持计时。外部待机时图片模式显示本地时间。</p></details>`;
+  return `<details open><summary>时钟与倒计时</summary><label class="field"><span>显示内容</span><select id="sharedView" aria-label="显示内容"><option value="0" ${s.viewMode === 0 ? "selected" : ""}>倒计时 / 外部待机</option><option value="1" ${s.viewMode === 1 ? "selected" : ""}>24 小时时钟</option><option value="2" ${s.viewMode === 2 ? "selected" : ""}>12 小时时钟</option></select></label><label class="field"><span>倒计时（秒）</span><input id="duration" aria-label="倒计时秒数" type="number" min="1" max="86400" value="${Math.round(s.duration / 1000)}"></label><div class="actions"><button type="button" data-dur="300">5分</button><button type="button" data-dur="600">10分</button><button type="button" data-dur="1500">25分</button><button type="button" data-dur="3600">1小时</button></div><div class="actions"><button id="startCountdown">重新开始</button><button id="pauseCountdown">${s.isFrozen ? "恢复" : "暂停"}</button></div><p>支持 1 秒至 24 小时（10 分钟以上自动切换 6 位数码管）。INTERNAL 开始，EXTERNAL 重置。修改时长对下一次开始生效。切换 EVA / 图片保持计时。</p></details>`;
+}
+function splitRuleHMS(atMin) {
+  const total = Math.round(atMin * 60);
+  return {
+    h: Math.floor(total / 3600),
+    m: Math.floor((total % 3600) / 60),
+    s: total % 60,
+  };
+}
+function evaControls() {
+  const s = eva.snapshot();
+  return `<details open><summary>EVA 面板与滤镜</summary><label class="field"><span>EVA 配色主题</span><select id="evaVariant" aria-label="EVA 配色主题"><option value="eoe" ${s.variant === "eoe" ? "selected" : ""}>EOE（TV / 旧剧场版）</option><option value="roe" ${s.variant === "roe" ? "selected" : ""}>ROE（新剧场版）</option><option value="eva05" ${s.variant === "eva05" ? "selected" : ""}>ROE EVA-05（暂设 5 号机）</option></select></label><div class="actions"><button type="button" id="evaBlueBtn" class="eva-toggle-btn" aria-pressed="${s.blue ? "true" : "false"}" ${s.blueScope ? "" : "disabled"}>予备蓝滤镜 (F)</button><button type="button" id="evaDuskBtn" class="eva-toggle-btn" aria-pressed="${s.dusk ? "true" : "false"}" ${s.duskScope ? "" : "disabled"}>A.T. Field 滤镜 (G)</button><button type="button" id="evaBeastBtn" class="eva-toggle-btn" aria-pressed="${s.beast ? "true" : "false"}" ${s.roe && !s.eva05 && s.powered ? "" : "disabled"}>獣化模式</button></div><div id="evaRulesHost"></div><div class="actions"><button type="button" id="evaAddRule">+ 添加定时触发规则</button><button type="button" id="resetEvaDefaults">恢复 EVA 默认参数</button></div><p>内置：倒计时剩余 0:00:07 自动进入红告急（始终生效）。蓝滤镜仅在 ROE 予備/归零可用；A.T. Field 与獣化仅在 ROE（非 EVA-05）可用。</p></details>`;
 }
 function careControls() {
   return `<details open><summary>屏幕保护</summary>${check("care.enabled", "启用像素漂移")}${select(
@@ -974,6 +990,7 @@ function openDrawer(kind) {
         careControls() +
         powerControls()
       : timeControls() +
+        evaControls() +
         careControls() +
         powerControls() +
         desktopControls() +
@@ -1051,6 +1068,15 @@ function openDrawer(kind) {
   };
   $("#duration").onchange = (e) =>
     engine.setDuration(Number(e.target.value) * 1000);
+  $("#drawerBody")
+    .querySelectorAll("[data-dur]")
+    .forEach((btn) => {
+      btn.onclick = () => {
+        const sec = Number(btn.dataset.dur);
+        $("#duration").value = String(sec);
+        engine.setDuration(sec * 1000);
+      };
+    });
   $("#startCountdown").onclick = () => {
     engine.restart();
     applyText();
@@ -1120,9 +1146,11 @@ function openDrawer(kind) {
         settings = clean;
         setPowerMode(settings.performance.mode);
         await keepAwake();
+        eva.resetEvaDefaults();
         engine.setDuration(300000);
         engine.power();
         if (!engine.snapshot().powered) engine.power();
+        settings.eva = eva.getEvaConfig();
         await refreshImages();
         await refreshFonts();
         fontPool.dispose();
@@ -1136,7 +1164,136 @@ function openDrawer(kind) {
   }
 }
 // Preserve the title square's function in the portrait reflow with a 44px touch target.
+function syncEvaDrawerControls() {
+  if (drawer.hidden || drawer.dataset.kind !== "settings") return;
+  const s = eva.snapshot();
+  const sel = $("#evaVariant");
+  if (sel && sel.value !== s.variant) sel.value = s.variant;
+  const blueBtn = $("#evaBlueBtn");
+  if (blueBtn) {
+    blueBtn.setAttribute("aria-pressed", s.blue ? "true" : "false");
+    blueBtn.disabled = !s.blueScope;
+  }
+  const duskBtn = $("#evaDuskBtn");
+  if (duskBtn) {
+    duskBtn.setAttribute("aria-pressed", s.dusk ? "true" : "false");
+    duskBtn.disabled = !s.duskScope;
+  }
+  const beastBtn = $("#evaBeastBtn");
+  if (beastBtn) {
+    beastBtn.setAttribute("aria-pressed", s.beast ? "true" : "false");
+    beastBtn.disabled = !(s.roe && !s.eva05 && s.powered);
+  }
+}
+function renderEvaRules() {
+  const host = $("#evaRulesHost");
+  if (!host) return;
+  const cfg = eva.getEvaConfig();
+  host.replaceChildren();
+  const ACTIONS = [
+    ["danger", "红"],
+    ["blue", "予备"],
+    ["dusk", "AT"],
+    ["beast", "獣化"],
+  ];
+  cfg.rules.forEach((rule, idx) => {
+    const row = document.createElement("div");
+    row.className = "eva-rule-row";
+    const axis = document.createElement("select");
+    axis.setAttribute("aria-label", "触发类型");
+    for (const [val, label] of [
+      ["countdown", "内部剩余"],
+      ["clock", "现在时刻"],
+    ]) {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = label;
+      if (rule.axis === val) opt.selected = true;
+      axis.append(opt);
+    }
+    const hms = document.createElement("span");
+    hms.className = "eva-rule-hms";
+    const parts = splitRuleHMS(rule.at);
+    const inputs = {};
+    for (const [k, max, label] of [
+      ["h", rule.axis === "clock" ? 23 : 24, "时"],
+      ["m", 59, "分"],
+      ["s", 59, "秒"],
+    ]) {
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.min = "0";
+      inp.max = String(max);
+      inp.value = String(parts[k]);
+      inp.setAttribute("aria-label", label);
+      inputs[k] = inp;
+      hms.append(inp);
+      if (k !== "s") hms.append(":");
+    }
+    const acts = document.createElement("span");
+    acts.className = "eva-rule-acts";
+    for (const [key, label] of ACTIONS) {
+      const lab = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!rule.act[key];
+      cb.onchange = () => {
+        const next = eva.getEvaConfig();
+        if (!next.rules[idx]) return;
+        next.rules[idx].act[key] = cb.checked;
+        eva.setEvaConfig({ rules: next.rules });
+        settings.eva = eva.getEvaConfig();
+        save();
+      };
+      lab.append(cb, label);
+      acts.append(lab);
+    }
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "eva-rule-del";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "删除规则");
+    del.onclick = () => {
+      const next = eva.getEvaConfig();
+      next.rules.splice(idx, 1);
+      eva.setEvaConfig({ rules: next.rules });
+      settings.eva = eva.getEvaConfig();
+      save();
+      renderEvaRules();
+    };
+    const commitTime = () => {
+      const next = eva.getEvaConfig();
+      const target = next.rules[idx];
+      if (!target) return;
+      const hh = Math.max(
+        0,
+        Math.min(target.axis === "clock" ? 23 : 24, Number(inputs.h.value) || 0),
+      );
+      const mm = Math.max(0, Math.min(59, Number(inputs.m.value) || 0));
+      const ss = Math.max(0, Math.min(59, Number(inputs.s.value) || 0));
+      target.at = Math.max(1 / 60, hh * 60 + mm + ss / 60);
+      eva.setEvaConfig({ rules: next.rules });
+      settings.eva = eva.getEvaConfig();
+      save();
+    };
+    axis.onchange = () => {
+      const next = eva.getEvaConfig();
+      if (!next.rules[idx]) return;
+      next.rules[idx].axis = axis.value;
+      next.rules[idx].at = axis.value === "clock" ? 540 : 1;
+      eva.setEvaConfig({ rules: next.rules });
+      settings.eva = eva.getEvaConfig();
+      save();
+      renderEvaRules();
+    };
+    inputs.h.onchange = inputs.m.onchange = inputs.s.onchange = commitTime;
+    row.append(axis, hms, acts, del);
+    host.append(row);
+  });
+}
 addEventListener("eva-change", () => {
+  settings.eva = eva.getEvaConfig();
+  syncEvaDrawerControls();
   drawTime();
   measure();
   place();
@@ -1153,6 +1310,11 @@ async function bootstrap() {
     .querySelectorAll("#controls button")
     .forEach((b) => (b.disabled = true));
   settings = await scenes.initialize();
+  if (settings.eva && (settings.eva.variant !== "eoe" || settings.eva.dusk || settings.eva.rules?.length || !settings.eva.blueReserve || settings.eva.blueZero)) {
+    eva.setEvaConfig(settings.eva);
+  } else {
+    settings.eva = eva.getEvaConfig();
+  }
   await refreshFonts();
   await refreshImages();
   setPowerMode(settings.performance.mode);
@@ -1391,6 +1553,52 @@ function bindExtraControls(kind) {
       openDrawer("editor");
     };
   } else {
+    $("#evaVariant").onchange = (e) => {
+      eva.setVariant(e.target.value);
+      settings.eva = eva.getEvaConfig();
+      save();
+      syncEvaDrawerControls();
+    };
+    $("#evaBlueBtn").onclick = () => {
+      eva.toggleBlue();
+      settings.eva = eva.getEvaConfig();
+      save();
+      syncEvaDrawerControls();
+    };
+    $("#evaDuskBtn").onclick = () => {
+      eva.toggleDusk();
+      settings.eva = eva.getEvaConfig();
+      save();
+      syncEvaDrawerControls();
+    };
+    $("#evaBeastBtn").onclick = () => {
+      eva.toggleBeast();
+      syncEvaDrawerControls();
+    };
+    $("#evaAddRule").onclick = () => {
+      const cfg = eva.getEvaConfig();
+      cfg.rules.push({
+        id: "r" + Date.now() + Math.random().toString(36).slice(2, 6),
+        axis: "countdown",
+        at: 1,
+        act: { danger: false, blue: false, dusk: true, beast: false },
+      });
+      eva.setEvaConfig({ rules: cfg.rules });
+      settings.eva = eva.getEvaConfig();
+      save();
+      renderEvaRules();
+    };
+    $("#resetEvaDefaults").onclick = () => {
+      eva.resetEvaDefaults();
+      settings.eva = eva.getEvaConfig();
+      $("#duration").value = "300";
+      save();
+      syncEvaDrawerControls();
+      renderEvaRules();
+      toast("已恢复 EVA 面板上游默认参数");
+    };
+    renderEvaRules();
+    syncEvaDrawerControls();
     $("#exportBackup").onclick = async () => {
       try {
         toast("正在生成本地备份…");
@@ -1419,6 +1627,7 @@ function bindExtraControls(kind) {
         engine.restore
           ? engine.restore(result.timer)
           : engine.setDuration(result.timer?.duration || 300000);
+        if (settings.eva) eva.setEvaConfig(settings.eva);
         await refreshFonts();
         await refreshImages();
         setPowerMode(settings.performance.mode);

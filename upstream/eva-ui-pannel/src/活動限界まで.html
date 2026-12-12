@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>ACTIVE TIME REMAINING // EVA TIMER — FRONT VIEW</title>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/roe.css">
+  <link rel="stylesheet" href="./css/red.css">
+  <link rel="stylesheet" href="./css/blue.css">
+  <link rel="stylesheet" href="./css/eva05.css">
+  <link rel="stylesheet" href="./css/dusk.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <radialGradient id="evaG0" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a2f09" stop-opacity=".38"/><stop offset=".5" stop-color="#7b891a" stop-opacity=".55"/><stop offset="1" stop-color="#dcef45" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f3008" stop-opacity=".38"/><stop offset=".5" stop-color="#888a17" stop-opacity=".55"/><stop offset="1" stop-color="#eef142" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#322d07" stop-opacity=".38"/><stop offset=".5" stop-color="#928214" stop-opacity=".55"/><stop offset="1" stop-color="#fce53d" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#332806" stop-opacity=".38"/><stop offset=".5" stop-color="#947411" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23a" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#332005" stop-opacity=".38"/><stop offset=".5" stop-color="#945c0f" stop-opacity=".55"/><stop offset="1" stop-color="#ffaf36" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG5" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#331905" stop-opacity=".38"/><stop offset=".5" stop-color="#94480e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9335" stop-opacity=".96"/></radialGradient>
+  <filter id="fxTearA" x="-8%" y="-10%" width="116%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence id="fxTurbA" type="fractalNoise" baseFrequency="0 .07" numOctaves="1" seed="3" result="n"/>
+    <feComponentTransfer in="n" result="m"><feFuncR type="discrete" tableValues=".5 .5 .5 0 .5 .5 1 .5 .5 .5"/><feFuncB type="table" tableValues=".5 .5"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="44" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+    <filter id="fxTearD" x="-4%" y="-20%" width="108%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence id="fxTurbD" type="fractalNoise" baseFrequency="0 .12" numOctaves="1" seed="9" result="n"/>
+    <feComponentTransfer in="n" result="m"><feFuncR type="discrete" tableValues=".5 .5 .5 .5 0 .5 1 .5 .5 .5"/><feFuncB type="table" tableValues=".5 .5"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="14" xChannelSelector="R" yChannelSelector="B"/>
+  </filter>
+</svg>
+
+<div class="panel" id="panel"><div class="inner">
+
+  <!-- ═══ 底层 ═══ -->
+  <div class="charge"></div>
+  <div class="charge alt"></div>
+  <div class="charge red"></div>
+  <div class="charge blue"></div>
+  <div class="charge dusk"></div>
+  <div class="charge eva05"></div>
+  <div class="leftbezel"></div>
+  <div class="leftbar"></div>
+
+  <!-- 獣化：静态固定坏块（SVG） -->
+  <svg class="fxfixed" viewBox="0 0 1500 600" aria-hidden="true">
+    <g fill="#0b0206">
+      <rect x="330" y="68" width="20" height="20"/><rect x="350" y="88" width="20" height="20"/>
+      <rect x="330" y="108" width="20" height="20"/><rect x="370" y="68" width="20" height="20"/>
+      <rect x="390" y="88" width="20" height="20"/>
+      <rect x="520" y="60" width="40" height="12"/><rect x="600" y="72" width="24" height="24"/>
+      <rect x="780" y="64" width="20" height="20"/><rect x="850" y="72" width="32" height="12"/>
+      <rect x="1040" y="64" width="20" height="20"/><rect x="1120" y="72" width="36" height="12"/>
+    </g>
+    <g fill="#6e0a18">
+      <rect x="250" y="128" width="70" height="10"/><rect x="660" y="56" width="16" height="16"/>
+      <rect x="920" y="58" width="24" height="16"/>
+    </g>
+    <g fill="#ff3640">
+      <rect x="430" y="60" width="60" height="10"/><rect x="720" y="80" width="48" height="10"/>
+      <rect x="980" y="80" width="40" height="10"/>
+    </g>
+  </svg>
+
+  <!-- 獣化：动态随机坏块（Canvas） -->
+  <canvas class="fx" id="fxBg" aria-hidden="true"></canvas>
+
+  <!-- ═══ ROE 装甲板 ═══ -->
+  <svg class="plate" viewBox="0 0 1500 600" aria-hidden="true">
+    <defs>
+      <path id="platePath" d="M488,122 A4,4 0 0 1 492,118 L742,118 L759.4,146.7 L1405,146.7 L1405,420 L515,420 L437,530.5 L352,502.5 L515,222 L515,170 L490.96,163.8 A4,4 0 0 1 488,159.93 Z M348,509.5 L433,537.5 L388.9,600 L295.4,600 Z"/>
+      <!-- 斜腿右侧一带的剪影：mWall / mCast / mCastLeg 共用，只在这里改形状 -->
+      <polygon id="legCut" points="470,405 560,405 560,600 380,600 380,540 352,509 358,498"/>
+      <linearGradient id="gPanel" gradientUnits="userSpaceOnUse" x1="1405" y1="146" x2="352" y2="520">
+        <!-- class 供 --plateTop/Mid/Bot 槽位点名（17 章）；这块板只在 body.roe 下显形，属性值 = ROE 默认色 -->
+        <stop class="gp0" offset="0"   stop-color="#0a0a2c" stop-opacity=".94"/>
+        <stop class="gp1" offset=".55" stop-color="#10103e" stop-opacity=".9"/>
+        <stop class="gp2" offset="1"   stop-color="#22227e" stop-opacity=".82"/>
+      </linearGradient>
+      <linearGradient id="gSegW" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f4f7ff"/>
+      </linearGradient>
+      <linearGradient id="gSegR" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff1e3a"/>
+      </linearGradient>
+      <!-- 侧壁的遮罩：白色区域内才画侧壁影子。底板往下重叠 1 单位，遮罩在大板 y=420 的拼缝处不会漏出细线 -->
+      <mask id="mWall" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <use href="#platePath" fill="#000"/>
+        <use href="#dangerGlass" fill="#000" transform="translate(0 -1)"/>
+        <rect x="518" y="419" width="677" height="70" fill="#000"/>
+        <use href="#legCut" fill="#000"/>
+      </mask>
+      <!-- 右下底板的玻璃形体：与 .deco 里 .dangerPlate 同一轮廓，y 取 420（大板在 ROE 无描边） -->
+      <path id="dangerGlass" d="M1195,420 H1405 V489 H1195 Z M1195,420 V426 A6,6 0 0 0 1189,420 Z M1195,488 H1189 A6,6 0 0 0 1195,482 Z M1405,488 V482 A6,6 0 0 0 1411,488 Z"/>
+      <!-- 玻璃体 = 大板 + 右下底板；两块不重叠，半透明停靠不会叠双份 -->
+      <g id="panelBody"><use href="#platePath"/><use href="#dangerGlass"/></g>
+      <filter id="fCast" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4.5"/></filter>
+      <linearGradient id="gCastX" gradientUnits="userSpaceOnUse" x1="505" y1="0" x2="540" y2="0">
+        <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <mask id="mCast" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#000"/>
+        <rect x="505" y="418" width="700" height="71" fill="url(#gCastX)"/>
+        <use href="#legCut" fill="#fff"/>   <!-- 斜腿右侧一带：暗影在这里也显示，与条带顶边的暗影连成一圈 -->
+        <use href="#panelBody" fill="#000"/>
+      </mask>
+      <linearGradient id="gLegFade" gradientUnits="userSpaceOnUse" x1="520" y1="0" x2="558" y2="0">
+        <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <mask id="mCastLeg" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#000"/>
+        <use href="#legCut" fill="url(#gLegFade)"/>
+        <use href="#panelBody" fill="#000"/>
+      </mask>
+      <mask id="mRimOff" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <rect x="505" y="417" width="910" height="7" fill="#000"/>
+        <path d="M515,222 L352,502.5 L437,530.5 L515,420 M742,118 L759.4,146.7 M348,509.5 L433,537.5 L388.9,600 L295.4,600 Z"
+              fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>
+    </defs>
+    <!-- 侧壁 = #panelBody 自身的 drop-shadow（与装甲板 .blk 同一套 CSS 手段：单一线廓，不会在两块板的拼缝处露线） -->
+    <g mask="url(#mWall)">
+      <use class="wallSrc" href="#panelBody" fill="#000"/>
+    </g>
+    <g mask="url(#mCast)">
+      <use class="castShadow" href="#panelBody" transform="translate(0 2)" fill="#00001c" opacity=".62" filter="url(#fCast)"/>
+    </g>
+    <g mask="url(#mCastLeg)">
+      <use class="castShadowLeg" href="#panelBody" transform="translate(4 2)" fill="#00001c" opacity=".7" filter="url(#fCast)"/>
+    </g>
+    <use href="#panelBody" fill="url(#gPanel)"/>
+    <use class="prim" mask="url(#mRimOff)" href="#platePath" fill="none" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
+  </svg>
+
+  <!-- ═══ 装甲 ═══ -->
+  <svg class="deco" viewBox="0 0 1500 600">
+    <defs>
+      <rect id="bar"  width="2" height="7"/>
+      <rect id="barY" width="2" height="10"/>
+      <rect id="barH" width="7" height="2"/>
+      <rect id="barR" x="-1.5" y="-3.5" width="2" height="7" transform="rotate(30)"/>
+    </defs>
+
+    <polygon class="floorPlate" aria-hidden="true" points="440,600 560,488 1500,488 1500,600"/>
+    <polygon class="blk"  aria-hidden="true" points="515,222 583,222 583,420 515,420 437,530.5 352,502.5"/>
+    <polygon id="themeHot" class="blk themehot" role="button" tabindex="0" aria-label="切换配色：EOE / ROE / ROE EVA-05"
+             points="348,509.5 433,537.5 388.9,600 295.4,600"/>
+    <path id="clockHot" class="blk clk" d="M488 122A4 4 0 0 1 492 118L514 118L514 170L490.96 163.8A4 4 0 0 1 488 159.93Z"
+          role="button" tabindex="0" aria-label="切换视图：倒计时 / 24H / 12H"/>
+    <polygon class="blk"  aria-hidden="true" points="515,118 742,118 759.4,146.7 1405,146.7 1405,420 583,420 583,222 515,222"/>
+    <path class="eva05Glass" aria-hidden="true" d="M515,421 H1195 V488 H560 L440,600 H388.9 L433,537.5 L437,530.5 Z"/>
+    <path class="dangerPlate" aria-hidden="true" d="M1195,421 H1405 V489 H1195 Z
+         M1195,421 V427 A6,6 0 0 0 1189,421 Z
+         M1195,488 H1189 A6,6 0 0 0 1195,482 Z
+         M1405,488 V482 A6,6 0 0 0 1411,488 Z"/>   <!-- y=421：EOE 大板有 2px 描边，这块贴描边外沿；ROE 用 .plate 里 #dangerGlass 的 420 版 -->
+
+    <g class="bk" aria-hidden="true">
+      <use href="#barH" x="230" y="72"/>
+      <use href="#barH" x="230" y="112"/>
+      <use href="#barH" x="230" y="152"/>
+      <use href="#barH" x="230" y="192"/>
+      <use href="#barH" x="230" y="232"/>
+      <use href="#barH" x="230" y="272"/>
+      <use href="#barH" x="230" y="312"/>
+      <use href="#barH" x="230" y="352"/>
+      <use href="#barH" x="230" y="392"/>
+      <use href="#barH" x="230" y="432"/>
+      <use href="#barH" x="230" y="472"/>
+      <use href="#barH" x="230" y="512"/>
+      <use href="#barH" x="230" y="552"/>
+      <use href="#barH" x="230" y="592"/>
+      <use href="#bar" x="488" y="108"/>
+      <use href="#bar" x="511" y="108"/>
+      <use href="#bar" x="740" y="108"/>
+      <use href="#bar" x="476" y="120"/>
+      <use href="#bar" x="481" y="120"/>
+      <use href="#bar" x="760" y="136"/>
+      <use href="#bar" x="1011" y="136"/>
+      <use href="#bar" x="1216" y="136"/>
+      <use href="#bar" x="1388" y="136"/>
+      <use href="#bar" x="476" y="152"/>
+      <use href="#bar" x="481" y="152"/>
+      <use href="#bar" x="503" y="212"/>
+      <use href="#bar" x="508" y="212"/>
+      <use href="#bar" x="519" y="425"/>
+      <use href="#bar" x="592" y="425"/>
+      <use href="#bar" x="597" y="425"/>
+      <use href="#bar" x="1184" y="425"/>
+      <use href="#bar" x="1189" y="425"/>
+      <use href="#bar" x="1184" y="479"/>
+      <use href="#bar" x="1189" y="479"/>
+    </g>
+
+    <g class="ye" aria-hidden="true" transform="translate(0 424)">
+      <use href="#barY" x="603"/>
+      <use href="#barY" x="608"/>
+      <use href="#barY" x="745"/>
+      <use href="#barY" x="749"/>
+      <use href="#barY" x="885"/>
+      <use href="#barY" x="889"/>
+      <use href="#barY" x="1025"/>
+      <use href="#barY" x="1029"/>
+      <use href="#barY" x="1173"/>
+      <use href="#barY" x="1178"/>
+      <!-- 这四根落在 DANGER / 裏コード 那一行，獣化下要留红，见 .yhot -->
+      <use class="yhot" href="#barY" x="1303"/>
+      <use class="yhot" href="#barY" x="1307"/>
+      <use class="yhot" href="#barY" x="1398"/>
+      <use class="yhot" href="#barY" x="1402"/>
+    </g>
+    <!-- 青色刻度-->
+    <g class="cy" aria-hidden="true">
+      <use style="--d:215ms" href="#bar"  x="519" y="228"/>
+      <use style="--d:227ms" href="#bar"  x="568" y="228"/>
+      <use style="--d:70ms"  href="#bar"  x="519" y="411"/>
+      <use style="--d:82ms"  href="#bar"  x="568" y="411"/>
+       <!-- 左黑区刻度-->
+      <use style="--d:78ms" href="#barH" x="201.5" y="72"/>
+      <use style="--d:72ms" href="#barH" x="201.5" y="112"/>
+      <use style="--d:66ms" href="#barH" x="201.5" y="152"/>
+      <use style="--d:60ms" href="#barH" x="201.5" y="192"/>
+      <use style="--d:54ms" href="#barH" x="201.5" y="232"/>
+      <use style="--d:48ms" href="#barH" x="201.5" y="272"/>
+      <use style="--d:42ms" href="#barH" x="201.5" y="312"/>
+      <use style="--d:36ms" href="#barH" x="201.5" y="352"/>
+      <use style="--d:30ms" href="#barH" x="201.5" y="392"/>
+      <use style="--d:24ms" href="#barH" x="201.5" y="432"/>
+      <use style="--d:18ms" href="#barH" x="201.5" y="472"/>
+      <use style="--d:12ms" href="#barH" x="201.5" y="512"/>
+      <use style="--d:6ms"  href="#barH" x="201.5" y="552"/>
+      <use style="--d:0ms"  href="#barH" x="201.5" y="592"/>
+      <!-- 斜槽四角内的刻度 -->
+      <use style="--d:12ms" href="#barR" x="360.05" y="498.83"/>
+      <use style="--d:36ms" href="#barR" x="432.7"  y="522.77"/>
+      <use style="--d:0ms"  href="#barR" x="352.3"  y="517.23"/>
+      <use style="--d:24ms" href="#barR" x="424.95" y="541.17"/>
+    </g>
+    <!-- 斜槽四角的短切线 -->
+    <g aria-hidden="true">
+      <line class="cut" x1="342.03" y1="495.74" x2="350.29" y2="498.46" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="335.16" y1="507.69" x2="343.42" y2="510.41" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="442.47" y1="528.83" x2="450.73" y2="531.55" stroke="#000" stroke-width="2"/>
+      <line class="cut" x1="435.08" y1="540.61" x2="443.35" y2="543.33" stroke="#000" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <!-- ═══ 分界线 ═══ -->
+  <div class="chargelayer">
+    <div class="abs gline"></div>
+    <div class="tk t1"></div>
+    <div class="tk t2"></div>
+    <div class="tk b1"></div>
+    <div class="tk b2"></div>
+  </div>
+  <div class="gradbar"></div>
+
+  <!-- ═══ 标题 ═══ -->
+  <div class="abs glow titlejp">活動限界まで</div>
+  <div class="abs glow titleen">ACTIVE TIME REMAINING:</div>
+  <div class="abs glow titleato">あと</div>
+
+  <!-- ═══ 数码管 ═══ -->
+  <div class="abs segwrap idle" id="segWrap"><div class="clockdig" id="clockDig"></div></div>
+  <canvas class="fx" id="fxTop" aria-hidden="true"></canvas>
+
+  <!-- ═══ 右列 ═══ -->
+  <div class="sep" style="top:172px;--d:380ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box mode inactive dead" id="modeInternal" role="button" tabindex="0">
+    <div class="jp">内部</div><div class="en">INTERNAL</div><i class="zebra"></i>
+  </div>
+  <div class="sep" style="top:266px;--d:340ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box powerbox off" id="powerBox" role="button" tabindex="0">
+    <div class="jp">主電源供給システム</div><div class="en">MAIN ENERGY SUPPLY SYSTEM</div>
+  </div>
+  <div class="sep" style="top:318px;--d:300ms"><i class="l"></i><i class="r"></i></div>
+  <div class="box mode inactive dead" id="modeExternal" role="button" tabindex="0">
+    <div class="jp">外部</div><div class="en">EXTERNAL</div><i class="zebra"></i>
+  </div>
+  <div class="sep" style="top:410px;--d:260ms"><i class="l"></i><i class="r"></i></div>
+
+  <!-- ═══ 功能按钮 ═══ -->
+  <div class="cell" data-bar="0" style="left:628px"  role="button" tabindex="0"><span class="txt">STOP</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="1" style="left:768px"  role="button" tabindex="0"><span class="txt">SLOW</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="2" style="left:908px"  role="button" tabindex="0"><span class="txt">NORMAL</span><div class="redbar"></div></div>
+  <div class="cell" data-bar="3" style="left:1048px" role="button" tabindex="0"><span class="txt">RACING</span><div class="redbar"></div></div>
+
+  <div class="themetag" id="themeTag" aria-hidden="true">ROE</div>
+
+  <!-- ═══ 红色预警 ═══ -->
+  <div class="dangercell" id="dangerCell"><div class="dstk">
+    <div><span>D</span><span>A</span><span>N</span><span>G</span><span>E</span><span>R</span></div>
+    <div><span>E</span><span>M</span><span>E</span><span>R</span><span>G</span><span>E</span><span>N</span><span>C</span><span>Y</span></div>
+  </div></div>
+  <div class="subbox" id="subBox" role="button" tabindex="0">
+    <div class="tx e">
+      <div class="jp"><span>登</span><span>録</span><span>す</span><span>る</span></div>
+      <div class="en1"><span>S</span><span>U</span><span>B</span><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>E</span></div>
+      <div class="en2"><span>C</span><span>o</span><span>d</span><span>e</span><span>.</span><span>V</span><span>i</span><span>l</span><span>l</span><span>k</span><span>i</span><span>s</span><span>s</span></div>
+    </div>
+    <div class="tx r">
+      <div class="jp"><span>裏</span><span>コ</span><span>ー</span><span>ド</span></div>
+      <div class="en1">Mode</div>
+      <div class="en2">Change</div>
+    </div>
+  </div></div>
+
+</div></div>
+
+<script src="./js/random.js"></script>
+<script src="./js/glitch.js"></script>
+<script src="./js/config.js"></script>
+<script>
+
+(function(){
+'use strict';
+
+/* ═══ 行为层 ═══════════════════════════════════════════════════
+   状态只写 mode / viewMode / roe / beast / isDanger（另有 barOverride、blueOpt 两个覆盖项），
+   render() → syncBody() 算成 body 类，CSS 只看类：
+   roe 配色 · beast 獣化 · pw 通电 · clk 时钟 · zero 归零 · danger 最后 7 秒 · reserve 予備 · blue 蓝滤镜
+   分节：01 常量 02 DOM 03 乱码 04 数码管 05 状态量 06 倒计时 07 时钟 08 渲染 09 交互 10 獣化 11 缩放 */
+
+/* ── 01 常量 ─────────────────────────────────────────────── */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+/* 画布尺寸来自 CSS 令牌（见 03 设计令牌），这里不再另写一份 */
+const rootStyle = getComputedStyle(document.documentElement);
+const cssPx = name => parseFloat(rootStyle.getPropertyValue(name));
+const STAGE_W = cssPx('--stageW');
+const STAGE_H = cssPx('--stageH');
+const BLEED   = cssPx('--bleed');
+
+/* 计时参数 */
+let durationMs      = window.EVA_CFG.durationMs;  /* 一轮时长：默认 5 分钟，可由配置模块改 */
+const DANGER_AT_MS  = 7000;           /* 最后 7 秒进入警戒色 */
+const SEG_LIGHT_MS  = 100;            /* 乱码前全部数码管点亮 */
+const SCRAMBLE_MS   = 200;            /* 切入内部时的乱码时长 */
+const SCRAMBLE_HOLD = 75;             /* 乱码帧间隔 */
+const HOLD_MS       = 600;            /* 定格 5:00.00 让眼睛看清 */
+const BOOT_OFF_MS   = 200;            /* 5:00:00 − 200ms = 4:59:80 */
+const BOOT_DROP_MS  = 260;            /* 5:00:00 − 260ms = 4:59:74 */
+/* 通电自检：STOP → SLOW → NORMAL 依次闪一下，停在 NORMAL；RACING 归内部，不参与自检 */
+const POWER_STEP_DELAYS = [120, 220, 320];
+
+/* 视图模式 */
+const VIEW_COUNTDOWN = 0;
+const VIEW_CLOCK_24  = 1;
+const VIEW_CLOCK_12  = 2;
+const VIEW_COUNT     = 3;
+
+const TITLE_JP = ['活動限界まで', '現在の時間は'];
+const TITLE_EN = ['ACTIVE TIME REMAINING:', 'CURRENT TIME COUNTING:'];
+/* ROE EVA05：全英文标签 */
+const EVA_TITLE_JP = ['ACTIVE TIME', 'CURRENT TIME'];
+const EVA_TITLE_EN = ['REMAINING:', 'COUNTING:'];
+/* 段位布局：l=left  top=顶边  w/h=尺寸  th=笔画粗细  g=段间缝隙 */
+/* 倒计时 5 位：3 位大字（分 / 秒十 / 秒个）+ 2 位小字（百分秒十 / 个） */
+const COUNTDOWN_LAYOUT = [
+  {l:0,   top:0,  w:115, h:229, th:26, g:4},
+  {l:153, top:0,  w:115, h:229, th:26, g:4},
+  {l:284, top:0,  w:115, h:229, th:26, g:4},
+  {l:443, top:64, w:77,  h:165, th:20, g:3},
+  {l:538, top:64, w:77,  h:165, th:20, g:3}
+];
+const COUNTDOWN_DOTS = [[127.5, 60], [127.5, 166], [414.5, 109], [414.5, 177]];
+
+const CLOCK_LAYOUT = [
+  {l:0,   top:15.5, w:95, h:198, th:22, g:3.5},
+  {l:109, top:15.5, w:95, h:198, th:22, g:3.5},
+  {l:242, top:15.5, w:95, h:198, th:22, g:3.5},
+  {l:351, top:15.5, w:95, h:198, th:22, g:3.5},
+  {l:484, top:86.5, w:60, h:127, th:15, g:2.5},
+  {l:556, top:86.5, w:60, h:127, th:15, g:2.5}
+];
+const CLOCK_DOTS   = [[216.5, 67], [216.5, 159], [458.5, 67], [458.5, 159]];
+
+const SEG_MASK = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abfgcd']
+  .map(letters => {
+    let mask = 0;
+    for (let i = 0; i < letters.length; i++) mask |= 1 << (letters.charCodeAt(i) - 97);
+    return mask;
+  });
+
+/* ── 02 DOM ──────────────────────────────────────────────── */
+const modeIntEl  = document.getElementById('modeInternal');
+const modeExtEl  = document.getElementById('modeExternal');
+const powerBoxEl = document.getElementById('powerBox');
+const ui = {
+  panel:      document.getElementById('panel'),
+  segWrap:    document.getElementById('segWrap'),
+  clockDig:   document.getElementById('clockDig'),
+  powerBox:   powerBoxEl,
+  modeInt:    modeIntEl,
+  modeExt:    modeExtEl,
+  dangerCell: document.getElementById('dangerCell'),
+  clockHot:   document.getElementById('clockHot'),
+  themeHot:   document.getElementById('themeHot'),
+  themeTag:   document.getElementById('themeTag'),
+  subBox:     document.getElementById('subBox'),
+  fxBg:       document.getElementById('fxBg'),
+  fxTop:      document.getElementById('fxTop'),
+  titleJP:    document.querySelector('.titlejp'),
+  titleEN:    document.querySelector('.titleen'),
+  titleAto:   document.querySelector('.titleato'),
+  intJP:      modeIntEl.querySelector('.jp'),
+  intEN:      modeIntEl.querySelector('.en'),
+  pwJP:       powerBoxEl.querySelector('.jp'),
+  pwEN:       powerBoxEl.querySelector('.en'),
+  extJP:      modeExtEl.querySelector('.jp'),
+  extEN:      modeExtEl.querySelector('.en'),
+  bars:       [...document.querySelectorAll('.cell[data-bar]')]
+                .map(cell => ({ cell, barEl: cell.querySelector('.redbar') }))
+};
+
+/* ── 03 标题乱码（獣化时每个字独立抖动）────────────────────── */
+function syncTitle(el, txt){
+  if (el._raw === txt) return;
+  el._raw = txt;
+  const frag = document.createDocumentFragment();
+  for (const ch of txt){
+    const s = document.createElement('span');
+    s.className = 'j' + Math.floor(1 + Math.random() * 3);
+    s.style.setProperty('--td', (Math.random() * 1.6).toFixed(2) + 's');
+    s.style.setProperty('--jd', (1.4 + Math.random() * 1.6).toFixed(2) + 's');
+    s.appendChild(document.createTextNode(ch === ' ' ? '\u00a0' : ch));
+    frag.appendChild(s);
+  }
+  el.textContent = '';
+  el.appendChild(frag);
+}
+
+function reshuffleTitles(){
+  for (const el of [ui.titleJP, ui.titleEN, ui.titleAto]){
+    const txt = el._raw;
+    if (!txt) continue;
+    el._raw = null;
+    syncTitle(el, txt);
+  }
+}
+
+let fadeTimer = 0;
+
+function fadeTick(){
+  if (document.body.classList.contains('zero')) return;
+  const pool = [...document.querySelectorAll('.titlejp>span,.titleen>span,.titleato>span')]
+    .filter(s => s.textContent.trim());
+  if (!pool.length) return;
+  for (let i = pool.length - 1; i > 0; i--){
+    const j = (Math.random() * (i + 1)) | 0;
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  const n = Math.min(pool.length, 2 + ((Math.random() * 2) | 0));
+  for (let k = 0; k < n; k++){
+    const s = pool[k];
+    s.classList.add('dim');
+    setTimeout(() => s.classList.remove('dim'), 1320);
+  }
+}
+
+function startFadeTick(){
+  if (fadeTimer) return;
+  fadeTick();
+  fadeTimer = setInterval(fadeTick, 1400);
+}
+
+function stopFadeTick(){
+  if (!fadeTimer) return;
+  clearInterval(fadeTimer);
+  fadeTimer = 0;
+  for (const s of document.querySelectorAll('.titlejp .dim,.titleen .dim,.titleato .dim')) s.classList.remove('dim');
+}
+
+const FADE_TARGETS = [ui.titleJP, ui.titleEN, ui.titleAto, ui.segWrap];
+
+/* ── 04 七段数码管 ───────────────────────────────────────── */
+function buildSegGeometry(width, height, thickness, gap){
+  const d = gap * 0.7071;
+  const h = thickness / 2;
+  const xl = h, xr = width - h;
+  const yt = h, ym = height / 2, yb = height - h;
+  const horizontal = (x1, x2, y) => [
+    [x1 + d, y], [x1 + d + h, y - h], [x2 - d - h, y - h],
+    [x2 - d, y], [x2 - d - h, y + h], [x1 + d + h, y + h]
+  ];
+  const vertical = (x, y1, y2) => [
+    [x, y1 + d], [x + h, y1 + d + h], [x + h, y2 - d - h],
+    [x, y2 - d], [x - h, y2 - d - h], [x - h, y1 + d + h]
+  ];
+  return {
+    a: horizontal(xl, xr, yt),
+    b: vertical(xr, yt, ym),
+    c: vertical(xr, ym, yb),
+    d: horizontal(xl, xr, yb),
+    e: vertical(xl, ym, yb),
+    f: vertical(xl, yt, ym),
+    g: horizontal(xl, xr, ym)
+  };
+}
+
+/* ROE 专用七段：圆角矩形外轮廓；上下横段与竖段之间是斜缝；右上竖段斜缝更陡、顶端升到顶边。
+   中横段 g 的尖头伸到外边缘，斜边与竖段端头同形，仅差一道缝宽。 */
+const ROE_GAP_SCALE = 1.5;   // ROE 的段间缝隙 = 布局里的 g × 这个倍数
+function buildSegGeometryROE(width, height, thickness, gapBase){
+  const gap = gapBase * ROE_GAP_SCALE;
+  const W = width, H = height, T = thickness, ym = H / 2;
+  const hq = gap * 0.7071;                     // 45° 斜缝单侧的 x−y 偏移
+  const hg = T / 2;                            // g 的半厚
+  const m  = hg / T;                           // g / 竖段端头斜边的斜率
+  const Gv = gap * Math.sqrt(1 + m * m);       // 该斜边方向上，缝宽对应的竖直错位
+  const dxr = 0.27 * T;                        // 右上斜缝：顶边比内角向右多出的距离
+  const slope = dxr / T;
+  const hx = (gap / 2) * Math.sqrt(1 + slope * slope);
+  const xr = W - T, E = 10;                    // E：多边形先画出界，再由圆角轮廓裁掉
+  const yBt = (dxr + hx) / slope;
+
+  const top = {
+    a: [[hq - E, -E], [xr + dxr + E * slope - hx, -E], [xr - hx, T], [T + hq, T]],
+    f: [[-E, -E + hq], [T, T + hq], [T, ym - Gv - hg], [0, ym - Gv], [-E, ym - Gv]],
+    b: [[xr + dxr + hx + E * slope, -E], [W + E, -E], [W + E, ym - Gv], [W, ym - Gv],
+        [xr, ym - Gv - hg], [xr, yBt]]
+  };
+  const flip = pts => pts.map(([x, y]) => [x, H - y]);
+  const raw = {
+    a: top.a, f: top.f, b: top.b,
+    g: [[0, ym], [T, ym - hg], [xr, ym - hg], [W, ym], [xr, ym + hg], [T, ym + hg]],
+    d: flip(top.a), e: flip(top.f), c: flip(top.b)
+  };
+
+  // 圆角外轮廓（凸多边形）
+  const R = Math.min(0.17 * W, H / 4), N = 8, outline = [];
+  for (const [cx, cy, a0] of [[R, R, 180], [W - R, R, 270], [W - R, H - R, 0], [R, H - R, 90]]){
+    for (let i = 0; i <= N; i++){
+      const t = (a0 + 90 * i / N) * Math.PI / 180;
+      outline.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]);
+    }
+  }
+  const clip = subject => {
+    let out = subject;
+    for (let i = 0; i < outline.length && out.length; i++){
+      const A = outline[i], B = outline[(i + 1) % outline.length];
+      const side = P => (B[0] - A[0]) * (P[1] - A[1]) - (B[1] - A[1]) * (P[0] - A[0]);
+      const input = out; out = [];
+      for (let j = 0; j < input.length; j++){
+        const P = input[j], Q = input[(j + 1) % input.length];
+        const sp = side(P), sq = side(Q);
+        if (sp >= 0) out.push(P);
+        if ((sp >= 0) !== (sq >= 0)){
+          const t = sp / (sp - sq);
+          out.push([P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]);
+        }
+      }
+    }
+    return out;
+  };
+  const geo = {};
+  for (const k in raw) geo[k] = clip(raw[k]);
+  return geo;
+}
+
+/* 参考图数码管实测：整块一条 45° 对角渐变（残差 1.7°），左上 291° 紫 → 右下 352° 红；
+   t = 0.651·u + 0.349·v（u、v 为 segwrap 内归一化坐标）。红只集中在最后一位的右下角 */
+const DUSK_DIGIT_STOPS = [[0,'#8d5298'],[.1,'#965199'],[.2,'#994c92'],[.3,'#9d4689'],[.4,'#a4407f'],
+  [.5,'#ac3872'],[.6,'#b43266'],[.7,'#bf2d58'],[.8,'#c0214a'],[.9,'#d01a3a'],[1,'#e8142c']];
+
+function createDigit(spec, extraClass){
+  const geometry = buildSegGeometry(spec.w, spec.h, spec.th, spec.g);
+  const geometryROE = buildSegGeometryROE(spec.w, spec.h, spec.th, spec.g);
+  const fmt = pts => pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'digit' + (extraClass ? ' ' + extraClass : ''));
+  svg.setAttribute('viewBox', `0 0 ${spec.w} ${spec.h}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = `left:${spec.l}px;top:${spec.top}px;width:${spec.w}px;height:${spec.h}px`;
+  /* G 滤镜（紫→红）：整块数码管共用一条对角渐变。userSpaceOnUse + 本位偏移，
+     所有位（倒计时 5 位 / 时钟 6 位）在 segwrap 坐标里连成同一条渐变；颜色由 22 章 CSS 通过 --duskFill 取用 */
+  {
+    const gid = 'duskGd' + (createDigit.n = (createDigit.n || 0) + 1);
+    const defs = document.createElementNS(SVG_NS, 'defs');
+    const lg = document.createElementNS(SVG_NS, 'linearGradient');
+    lg.setAttribute('id', gid);
+    lg.setAttribute('gradientUnits', 'userSpaceOnUse');
+    lg.setAttribute('x1', (0 - spec.l).toFixed(1));      lg.setAttribute('y1', (0 - spec.top).toFixed(1));
+    lg.setAttribute('x2', (306.8 - spec.l).toFixed(1));  lg.setAttribute('y2', (444 - spec.top).toFixed(1));
+    DUSK_DIGIT_STOPS.forEach(([o, c]) => {
+      const st = document.createElementNS(SVG_NS, 'stop');
+      st.setAttribute('offset', o); st.setAttribute('stop-color', c);
+      lg.appendChild(st);
+    });
+    defs.appendChild(lg); svg.appendChild(defs);
+    svg.style.setProperty('--duskFill', `url(#${gid})`);
+  }
+
+  const segs = new Array(7);
+  for (let i = 0; i < 7; i++){
+    const key = String.fromCharCode(97 + i);
+    const polygon = document.createElementNS(SVG_NS, 'polygon');
+    polygon.setAttribute('class', 'seg');
+    polygon._ptsE = fmt(geometry[key]);
+    polygon._ptsR = fmt(geometryROE[key]);
+    polygon.setAttribute('points', polygon._ptsE);
+    svg.appendChild(polygon);
+    segs[i] = polygon;
+  }
+  return { el: svg, segs, mask: 0 };
+}
+
+function mountDigits(host, digits, dots, dotClass){
+  const fragment = document.createDocumentFragment();
+  for (const digit of digits) fragment.appendChild(digit.el);
+  for (const [x, y] of dots){
+    const dot = document.createElement('i');
+    dot.className = dotClass;
+    dot.style.cssText = `left:${x}px;top:${y}px`;
+    fragment.appendChild(dot);
+  }
+  host.appendChild(fragment);
+}
+
+function setDigitMask(digits, index, mask){
+  const digit = digits[index];
+  if (digit.mask === mask) return;
+  const changed = digit.mask ^ mask;
+  digit.mask = mask;
+  for (let bit = 0; bit < 7; bit++){
+    if ((changed >> bit) & 1) digit.segs[bit].classList.toggle('on', !!((mask >> bit) & 1));
+  }
+}
+
+const countdownDigits = COUNTDOWN_LAYOUT.map(spec => createDigit(spec, 'cd'));
+const clockDigits = CLOCK_LAYOUT.map(spec => createDigit(spec, ''));
+mountDigits(ui.segWrap, countdownDigits, COUNTDOWN_DOTS, 'dot cd');
+mountDigits(ui.clockDig, clockDigits, CLOCK_DOTS, 'dot');
+/* EVA05 数码管渐变：按位置从黄绿过渡到橙（对应 21 章 .digit[data-g]） */
+countdownDigits.forEach((d, i) => { d.el.dataset.g = [0, 1, 2, 4, 5][i]; });
+clockDigits.forEach((d, i) => { d.el.dataset.g = i; });
+
+/* EOE / ROE 切换时换段形状（只在主题变化时才写 DOM） */
+let segShapeRoe = null;
+function applySegShape(isRoe){
+  if (segShapeRoe === isRoe) return;
+  segShapeRoe = isRoe;
+  for (const digit of countdownDigits.concat(clockDigits))
+    for (const seg of digit.segs) seg.setAttribute('points', isRoe ? seg._ptsR : seg._ptsE);
+}
+
+/* 只取倒计时的冒号点(.dot.cd)：用 .dot 会把时钟那 4 个点也选进来，
+   乱码时设的 opacity 会残留到时钟视图，表现为冒号点随机少几个。 */
+const countdownDotEls = [...ui.segWrap.querySelectorAll('.dot.cd')];
+const clockDotEls = [...ui.clockDig.querySelectorAll('.dot')];
+let dotsDithered = false;
+
+/* 宽档（10 分以上）复用 6 位时钟数码管；短档仍用原 5 位 */
+function cdIsWide(){ return window.EVA_CFG.tier() !== 'short'; }
+function cdDigits(){ return cdIsWide() ? clockDigits : countdownDigits; }
+function cdDots(){ return cdIsWide() ? clockDotEls : countdownDotEls; }
+
+function clearDotDither(){
+  if (!dotsDithered) return;
+  dotsDithered = false;
+  for (const dot of countdownDotEls) dot.style.opacity = '';
+}
+
+function drawCountdown(ms){
+  clearDotDither();
+  const f = window.EVA_CFG.format(ms);
+  const digits = cdDigits();
+  for (let i = 0; i < f.count; i++) setDigitMask(digits, i, SEG_MASK[f.digits[i]]);
+}
+
+function clearCountdown(){
+  clearDotDither();
+  const digits = cdDigits();
+  for (let i = 0; i < digits.length; i++) setDigitMask(digits, i, 0);
+}
+
+let timeMarker = '';
+function drawClock(is12Hour){
+  const now = new Date();
+  let hour = now.getHours();
+  const meridiem = hour < 12 ? 'AM' : 'PM';
+  if (is12Hour){ hour %= 12; if (hour === 0) hour = 12; }
+  const minute = now.getMinutes();
+  const second = now.getSeconds();
+
+  setDigitMask(clockDigits, 0, SEG_MASK[(hour / 10) | 0]);
+  setDigitMask(clockDigits, 1, SEG_MASK[hour % 10]);
+  setDigitMask(clockDigits, 2, SEG_MASK[(minute / 10) | 0]);
+  setDigitMask(clockDigits, 3, SEG_MASK[minute % 10]);
+  setDigitMask(clockDigits, 4, SEG_MASK[(second / 10) | 0]);
+  setDigitMask(clockDigits, 5, SEG_MASK[second % 10]);
+
+  const marker = is12Hour ? meridiem : '24';
+  if (marker !== timeMarker){ timeMarker = marker; syncTitle(ui.titleAto, marker); }
+}
+
+function countSegs(mask){
+  let n = 0;
+  while (mask){ mask &= mask - 1; n++; }
+  return n;
+}
+
+function makeGlitchMask(){
+  const roll = Math.random();
+  if (roll < 0.16) return SEG_MASK[(Math.random() * 10) | 0];
+  if (roll < 0.88){
+    let mask = SEG_MASK[Math.random() < 0.42 ? 8 : (Math.random() * 10) | 0];
+    let cuts = 1 + ((Math.random() * 3) | 0);
+    for (let guard = 0; cuts > 0 && guard < 16; guard++){
+      const bit = 1 << ((Math.random() * 7) | 0);
+      if (mask & bit){ mask &= ~bit; cuts--; }
+    }
+    return mask;
+  }
+  let random;
+  do { random = (Math.random() * 128) | 0; } while (countSegs(random) < 2 || countSegs(random) > 6);
+  return random;
+}
+
+function drawScramble(){
+  const deadSeg = 1 << ((Math.random() * 7) | 0);
+  const digits = cdDigits();
+  for (let i = 0; i < digits.length; i++){
+    let mask = makeGlitchMask();
+    if (Math.random() < 0.3) mask &= ~deadSeg;
+    for (let guard = 0; countSegs(mask) < 2 && guard < 8; guard++) mask |= 1 << ((Math.random() * 7) | 0);
+    setDigitMask(digits, i, mask);
+  }
+  for (const dot of cdDots()) dot.style.opacity = Math.random() < 0.45 ? '0' : '';
+  dotsDithered = true;
+}
+
+/* ── 05 状态量 ───────────────────────────────────────────── */
+/* 主状态 mode：五个互斥的值（zero 只在内部里、reserve 只在外部侧，非法组合写不出来）
+       OFF ──通电──▶ EXTERNAL ⇄ RESERVE        外部键再按一次进 / 出予備
+                       │ ▲
+              内部键   ▼ │ 外部键
+                     INTERNAL ──倒计时走完──▶ ZERO ──内部键──▶ INTERNAL
+   与 mode 正交：viewMode（倒计时 / 24H / 12H）、roe（配色）、beast（獣化） */
+const MODE_OFF = 0, MODE_EXTERNAL = 1, MODE_RESERVE = 2, MODE_INTERNAL = 3, MODE_ZERO = 4;
+let mode = MODE_OFF;
+const isPowered  = () => mode !== MODE_OFF;
+const isInternal = () => mode === MODE_INTERNAL || mode === MODE_ZERO;
+
+const blueOpt = { reserve:true, zero:false };   // 蓝滤镜各场景的开关（F 键切）：予備默认开，内部归零默认关
+let viewMode = VIEW_COUNTDOWN;
+let roe     = false;
+let eva05   = false;   /* ROE EVA05 = roe 的变体（roe 与 eva05 同时为 true）：无獣化 / 予備 / 蓝滤镜 / 整屏红色告急 */
+let beast   = false;
+let duskOpt = false;   /* G 滤镜（紫→红渐变）：只在 ROE 非獣化 / 非 EVA05 下成立，离开该范围自动关 */
+
+/* 功能条：null = 跟模式推导（内部→RACING / 外部→NORMAL / 归零→STOP）；手动点过就记住，模式一变即清空 */
+let barOverride = null;
+
+let remainingMs = durationMs;
+let endTime     = 0;
+let isDanger    = false;
+let isRunning   = false;
+let isFrozen    = false;
+let racingLive  = false;   /* RACING 红条：定格结束后才进入闪烁循环 */
+const debugForce = { danger:null, blue:null };   /* 控制台锁定项：null = 交回状态机，true/false = 强制开/关 */
+const ruleForce = { danger:false, blue:false, dusk:false, beast:false };  /* 规则触发的当前效果；每次触发整体替换，不占用控制台锁 */
+function clearRuleForce(){ ruleForce.danger = ruleForce.blue = ruleForce.dusk = ruleForce.beast = false; }
+
+let countdownRaf = 0;
+let scrambleRaf  = 0;
+let holdTimeout  = 0;
+let clockTimeout = 0;
+
+/* ── 06 倒计时 ───────────────────────────────────────────── */
+/* DANGER 开机瞬闪：乱码起抬起点亮(.boot)，由 tick() 的 syncBootLook 按显示值收尾（先灭灯再落下），
+   落定后保持按下相，直到最后 7 秒由 body.danger 重新点亮。 */
+/* 弹起：只管 .boot / .raised 的位移，颜色交给配色函数 */
+function bootDangerPop(){
+  ui.dangerCell.classList.remove('raised');
+  ui.dangerCell.classList.add('boot');
+}
+
+/* 配色：红档给开机瞬闪 / 告急 / 獣化 / EVA05，蓝档只给 ROE 点内部 */
+function bootDangerTint(blue){
+  const el=ui.dangerCell;
+  el.classList.toggle('blueboot', !!blue);
+  el.classList.toggle('redboot', !blue);
+}
+
+function clearBootDanger(){
+  ui.dangerCell.classList.remove('boot','raised','redboot','blueboot');
+}
+
+/* 4:59:80 灭灯（.boot → .raised）、4:59:74 落下*/
+function syncBootLook(ms){
+  const left = durationMs - ms;
+  if (left < BOOT_OFF_MS) return;
+  const el = ui.dangerCell;
+  if (el.classList.contains('boot')){
+    el.classList.remove('boot','redboot','blueboot');
+    el.classList.add('raised');
+  }
+  if (left >= BOOT_DROP_MS) el.classList.remove('raised');
+}
+
+/* 规则动作作为独立层生效：每次触发整体替换，可由后续规则或手动操作覆盖 */
+function applyActions(hits){
+  if (!hits || !hits.length) return;
+  clearRuleForce();
+  for (const act of hits){
+    if (act.danger) ruleForce.danger = true;
+    if (act.blue)   ruleForce.blue   = true;
+    if (act.dusk)   ruleForce.dusk   = true;
+    if (act.beast)  ruleForce.beast  = true;
+  }
+  if (debugForce.danger === null) isDanger = realDanger();
+  beast = ruleForce.beast && roe && isPowered() && !eva05;
+  render();
+}
+
+function tick(now){
+  if (!isRunning) return;
+  remainingMs = endTime - now;
+  if (remainingMs < 0) remainingMs = 0;
+  drawCountdown(remainingMs);
+  syncBootLook(remainingMs);
+  setDanger(realDanger());
+  applyActions(window.EVA_CFG.checkRules('countdown', remainingMs));
+  if (remainingMs === 0){ triggerZero(); return; }
+  countdownRaf = requestAnimationFrame(tick);
+}
+
+function triggerZero(){
+  isRunning = false;
+  countdownRaf = 0;
+  blueOpt.zero = false;   // 每次归零都回到默认关，按 F 手动开启
+  applyMode(MODE_ZERO);
+}
+
+function setLive(on){ ui.segWrap.classList.toggle('live', on); }
+
+function startCountdown(){
+  stopCountdown();
+  setLive(false);
+  durationMs = window.EVA_CFG.durationMs;
+  remainingMs = durationMs;
+  isRunning = true;
+  clearRuleForce();
+  setDanger(false);
+  window.EVA_CFG.resetFired('countdown');
+
+  const preLight = roe ? SEG_LIGHT_MS : 0;
+  if (preLight){
+    clearDotDither();
+    const preDigits = cdDigits();
+    for (let i = 0; i < preDigits.length; i++) setDigitMask(preDigits, i, 0x7F);
+  } else {
+    drawScramble();
+  }
+  bootDangerPop();                          /* 乱码一开始就抬起 */
+  bootDangerTint(roe && !eva05 && !beast);  /* ROE 普通内部走蓝档，其余走红档 */
+
+  const startedAt = performance.now();
+  let nextFrameAt = preLight + SCRAMBLE_HOLD;
+  let preLit = preLight > 0;
+
+  const step = () => {
+    const elapsed = performance.now() - startedAt;
+    if (preLit && elapsed >= preLight){
+      preLit = false;
+      setLive(false);
+      drawScramble();
+    }
+    if (elapsed >= preLight + SCRAMBLE_MS){
+      scrambleRaf = 0;
+      setLive(true);
+      drawCountdown(durationMs);
+      holdTimeout = setTimeout(() => {
+        holdTimeout = 0;
+        endTime = performance.now() + remainingMs;
+        racingLive = true;
+        syncBody();
+        countdownRaf = requestAnimationFrame(tick);
+      }, HOLD_MS);
+      return;
+    }
+    if (elapsed >= nextFrameAt){ drawScramble(); nextFrameAt += SCRAMBLE_HOLD; }
+    scrambleRaf = requestAnimationFrame(step);
+  };
+  scrambleRaf = requestAnimationFrame(step);
+}
+
+function stopCountdown(){
+  isRunning = false;
+  isFrozen = false;
+  racingLive = false;
+  clearBootDanger();
+  if (countdownRaf){ cancelAnimationFrame(countdownRaf); countdownRaf = 0; }
+  if (scrambleRaf){ cancelAnimationFrame(scrambleRaf); scrambleRaf = 0; }
+  if (holdTimeout){ clearTimeout(holdTimeout); holdTimeout = 0; }
+  syncBody();
+}
+
+function freezeCountdown(){
+  if (!isRunning) return;
+  if (countdownRaf) remainingMs = Math.max(0, endTime - performance.now());
+  stopCountdown();
+  isFrozen = true;
+}
+
+function resumeCountdown(){
+  endTime = performance.now() + remainingMs;
+  isRunning = true;
+  isFrozen = false;
+  racingLive = true;
+  syncBody();
+  setLive(true);
+  setDanger(realDanger());
+  countdownRaf = requestAnimationFrame(tick);
+}
+
+function syncCountdown(){
+  if (mode !== MODE_INTERNAL){
+    stopCountdown();
+    if (mode === MODE_ZERO){
+      setLive(true);
+      return;
+    }
+    setLive(false);
+    setDanger(false);
+    if (mode === MODE_RESERVE){
+      remainingMs = 0;
+      drawCountdown(0);
+    } else {
+      remainingMs = durationMs;
+      clearCountdown();
+    }
+    return;
+  }
+  if (viewMode !== VIEW_COUNTDOWN) freezeCountdown();
+  else if (isFrozen) resumeCountdown();
+  else if (!isRunning) startCountdown();
+}
+
+/* ── 07 时钟 ─────────────────────────────────────────────── */
+function startClock(){
+  if (clockTimeout) return;
+  const step = () => {
+    clockTimeout = 0;
+    if (viewMode === VIEW_COUNTDOWN) return;
+    drawClock(viewMode === VIEW_CLOCK_12);
+    const now = new Date();
+    applyActions(window.EVA_CFG.checkRules('clock', now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60));
+    clockTimeout = setTimeout(step, 1000 - (Date.now() % 1000) + 10);
+  };
+  step();
+}
+
+function stopClock(){
+  if (clockTimeout){ clearTimeout(clockTimeout); clockTimeout = 0; }
+  timeMarker = '';
+}
+
+/* ── 08 渲染 ─────────────────────────────────────────────── */
+/* 时钟态（非倒计时）：syncBody / render / blueActive 共用同一判据 */
+function isClockMode(){ return viewMode !== VIEW_COUNTDOWN; }
+
+/* 蓝滤镜当前属于哪个场景：'reserve'（ROE 予備）/ 'zero'（ROE 内部归零）/ null */
+function blueScope(){
+  if (!roe || beast || eva05) return null;
+  if (mode === MODE_RESERVE) return 'reserve';
+  if (mode === MODE_ZERO && !isClockMode()) return 'zero';
+  return null;
+}
+/* 蓝滤镜是否生效：控制台锁定优先；否则场景开关为开。予備遇告急让位给红滤镜（归零则蓝滤镜优先） */
+/* G 滤镜（紫→红渐变）：ROE、非獣化、非 EVA05 时才允许；开着时优先于蓝滤镜 */
+/* 内置铁律：倒计时运行中进入最后 7 秒（非时钟态），红必须显示、滤镜让位；控制台锁仍优先 */
+function ironDanger(){ return isRunning && !isClockMode() && remainingMs <= DANGER_AT_MS; }
+function duskScope(){ return roe && !beast && !eva05; }
+function duskActive(){ return (duskOpt || ruleForce.dusk) && duskScope() && !ironDanger(); }
+
+function blueActive(){
+  if (duskActive()) return false;
+  if (debugForce.blue !== null) return debugForce.blue;
+  if (ruleForce.blue && roe && !beast && !eva05 && !ironDanger()) return true;   /* 规则予备：让位给内置告急 */
+  const k = blueScope();
+  return !!k && blueOpt[k] && !(k === 'reserve' && isDanger && !isClockMode());
+}
+
+/* body 上的类：全部由当前状态算出，无缓存。render() 与 setDanger()（跨 7 秒线）都只调它 */
+function syncBody(){
+  const cls = document.body.classList;
+  const isClock = isClockMode();
+  const blue = blueActive();
+  const dusk = duskActive();
+  cls.toggle('roe', roe);
+  cls.toggle('eva05', eva05);
+  cls.toggle('beast', beast);
+  cls.toggle('pw', isPowered());
+  cls.toggle('clk', isClock);
+  cls.toggle('cd-wide', cdIsWide());
+  cls.toggle('cdrun', racingLive);
+  cls.toggle('zero', mode === MODE_ZERO);
+  cls.toggle('reserve', mode === MODE_RESERVE);
+  cls.toggle('blue', blue);
+  cls.toggle('dusk', dusk);
+  /* 规则/控制台强制的红在时钟态也显示；倒计时自然告急仍只在非时钟态 */
+  const forcedDanger = debugForce.danger === true || ruleForce.danger;
+  cls.toggle('danger', isDanger && (!isClock || forcedDanger) && !blue && !eva05 && !dusk);
+  cls.toggle('ddanger', isDanger && !isClock && dusk);   /* G 滤镜：与 EVA05 同理，只让 DANGER 格弹出，不整屏变红 */
+  cls.toggle('edanger', isDanger && eva05 && (!isClock || forcedDanger));   /* EVA05：只让 DANGER 格弹出，不整屏变红 */
+  document.body.dataset.mode = isInternal() ? 'internal' : 'external';
+}
+
+/* 告急的真实值（不含控制台强制）：倒计时剩余时间 + 规则触发的红（规则红可持续到下次触发或复位） */
+function realDanger(){ return (isRunning && remainingMs <= DANGER_AT_MS) || ruleForce.danger; }
+
+function setDanger(on){
+  if (debugForce.danger !== null || ruleForce.danger) return;  /* 控制台锁 / 规则红期间状态机不覆盖 */
+  if (isDanger === on) return;
+  isDanger = on;
+  syncBody();
+}
+
+function setActiveBar(index, hideRest){
+  for (let i = 0; i < ui.bars.length; i++){
+    ui.bars[i].barEl.classList.toggle('on', i === index);
+    ui.bars[i].cell.classList.toggle('sel', i === index);
+    ui.bars[i].cell.classList.toggle('gone', !!hideRest && i !== index);
+  }
+}
+
+function runPowerSequence(){
+  setActiveBar(-1);
+  POWER_STEP_DELAYS.forEach((delay, index) => setTimeout(() => {
+    if (mode === MODE_EXTERNAL) setActiveBar(index);   /* 予備里条全灭，自检不能再点亮 */
+  }, delay));
+}
+
+function crossFade(){
+  for (const el of FADE_TARGETS) el.classList.remove('vswap');
+  void ui.panel.offsetWidth;
+  for (const el of FADE_TARGETS) el.classList.add('vswap');
+}
+
+function render(){
+  const isClock = isClockMode();
+  const powered = isPowered();
+  const internal = isInternal();                 /* 内部 或 归零 */
+  const isReserve = mode === MODE_RESERVE;
+  const zero = mode === MODE_ZERO;
+
+  if (!roe || !powered || eva05){ beast = false; ruleForce.beast = false; }  /* 归一：獣化只在通电的 ROE 下成立 */
+  if (!duskScope()){ duskOpt = false; ruleForce.dusk = false; }              /* 归一：G 滤镜离开 ROE 非獣化范围即关闭 */
+  syncBody();
+  applySegShape(roe);   /* EVA05 的段形同 ROE */
+  ui.themeTag.textContent = eva05 ? 'EVA-05' : (roe ? 'ROE' : 'EOE');
+
+  syncTitle(ui.titleJP, (eva05 ? EVA_TITLE_JP : TITLE_JP)[isClock ? 1 : 0]);
+  syncTitle(ui.titleEN, (eva05 ? EVA_TITLE_EN : TITLE_EN)[isClock ? 1 : 0]);
+  if (eva05){
+    ui.intJP.textContent = 'INTERNAL';          ui.intEN.textContent = 'POWER SUPPLY';
+    ui.pwJP.textContent  = 'MAIN POWER';        ui.pwEN.textContent  = 'SUPPLY SYSTEM';
+    ui.extJP.textContent = 'EXTERNAL';          ui.extEN.textContent = 'CURRENT COLLECTOR';
+  } else {
+    ui.intJP.textContent = '内部';              ui.intEN.textContent = 'INTERNAL';
+    ui.pwJP.textContent  = '主電源供給システム'; ui.pwEN.textContent  = 'MAIN ENERGY SUPPLY SYSTEM';
+    ui.extJP.textContent = isReserve ? '予備' : '外部';
+    ui.extEN.textContent = isReserve ? 'AUXILIARY' : 'EXTERNAL';
+  }
+
+  for (const [el, isOn] of [[ui.modeExt, powered && !internal], [ui.modeInt, internal]]){
+    el.classList.toggle('active', isOn);
+    el.classList.toggle('inactive', !isOn);
+    el.classList.toggle('dead', !powered);
+    el.tabIndex = powered ? 0 : -1;
+  }
+  ui.modeExt.classList.toggle('resv', isReserve);
+  ui.segWrap.classList.toggle('idle', !isClock && !internal && !isReserve);
+  ui.dangerCell.classList.toggle('on', internal && !isClock);
+  ui.powerBox.classList.toggle('off', !powered);
+
+  const zeroLook = zero && !isClock;
+  const barIndex = zeroLook ? 0 : (barOverride !== null ? barOverride : (internal ? 3 : 2));
+  setActiveBar(!powered || isReserve ? -1 : barIndex, zeroLook);
+
+  if (isClock){
+    timeMarker = '';
+    drawClock(viewMode === VIEW_CLOCK_12);
+    if (powered) startClock(); else stopClock();
+  } else {
+    syncTitle(ui.titleAto, eva05 ? '' : 'あと');
+    stopClock();
+  }
+
+  syncCountdown();
+  if (beast) startBeast(); else stopBeast();
+  if (window.EVA_GLITCH) window.EVA_GLITCH(beast);
+}
+
+/* 模式变更的统一收尾：可选改 mode，清手动档位并重渲染 */
+function applyMode(next){
+  if (next !== undefined) mode = next;
+  barOverride = null;
+  render();
+}
+/* 予備不支持当前操作时退回外部（时钟 / EVA05 共用） */
+function exitReserve(){
+  if (mode === MODE_RESERVE) mode = MODE_EXTERNAL;
+}
+
+/* ── 09 交互 ─────────────────────────────────────────────── */
+function bindActivate(el, handler){
+  el.addEventListener('click', handler);
+  el.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' '){ event.preventDefault(); handler(event); }
+  });
+}
+
+/* 主電源：开 / 关都回到初始态（内部、予備、归零、视图全部复位） */
+function onPowerClick(){
+  const next = isPowered() ? MODE_OFF : MODE_EXTERNAL;
+  viewMode = VIEW_COUNTDOWN;
+  if (next === MODE_OFF){ clearRuleForce(); isDanger = false; }
+  applyMode(next);
+  if (isPowered()) runPowerSequence();
+}
+
+/* 内部：只有已通电、且当前不是「已经在内部」时才生效 */
+function onInternalClick(){
+  if (mode === MODE_OFF || mode === MODE_INTERNAL) return;   /* 归零时再点 = 重新开始 */
+  applyMode(MODE_INTERNAL);
+}
+
+/* 外部 / 予備 是同一块按钮：内部时点它先退到外部，再点一次才进予備 */
+function onExternalClick(){
+  if (mode === MODE_OFF) return;
+  if (isInternal()){ applyMode(MODE_EXTERNAL); return; }   /* 内部 → 外部：回到外部的默认档 */
+  if (viewMode !== VIEW_COUNTDOWN) return;
+  if (eva05) return;                                            /* EVA05 没有予備 */
+  mode = mode === MODE_RESERVE ? MODE_EXTERNAL : MODE_RESERVE;
+  render();
+}
+
+function onClockClick(){
+  viewMode = (viewMode + 1) % VIEW_COUNT;
+  if (viewMode !== VIEW_COUNTDOWN) exitReserve();
+  render();
+  crossFade();
+}
+
+function onThemeClick(){
+  /* EOE → ROE → ROE EVA05 → EOE */
+  if (!roe) roe = true;
+  else if (!eva05){ eva05 = true; exitReserve(); }
+  else { roe = false; eva05 = false; }
+  render();
+}
+
+/* 功能条：只是「当前档位」的手动覆盖，不参与计时 */
+function onBarClick(index){
+  if (mode !== MODE_EXTERNAL && mode !== MODE_INTERNAL) return;
+  barOverride = index;
+  render();
+}
+
+bindActivate(ui.powerBox, onPowerClick);
+bindActivate(ui.modeInt, onInternalClick);
+bindActivate(ui.modeExt, onExternalClick);
+bindActivate(ui.clockHot, onClockClick);
+bindActivate(ui.themeHot, onThemeClick);
+['pointerenter', 'focus'].forEach(type => ui.themeHot.addEventListener(type, () => ui.themeTag.classList.add('show')));
+['pointerleave', 'blur'].forEach(type => ui.themeHot.addEventListener(type, () => ui.themeTag.classList.remove('show')));
+
+ui.bars.forEach(({ cell }, index) => bindActivate(cell, () => onBarClick(index)));
+
+/* ── 10 獣化特效 ─────────────────────────────────────────── */
+const FX_FRAME_MS = 66;   /* 绘制间隔：约 15fps，单层节流 */
+const FX_W = STAGE_W + BLEED, FX_H = STAGE_H;   /* 两张 fx 画布的坐标空间 = inner 画布 */
+ui.fxBg.width = ui.fxTop.width = FX_W;
+ui.fxBg.height = ui.fxTop.height = FX_H;
+const fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fxBgCtx  = ui.fxBg.getContext('2d');
+const fxTopCtx = ui.fxTop.getContext('2d');
+const fxDigits = [...ui.segWrap.querySelectorAll('.digit')].map(d => [...d.querySelectorAll('.seg')]);
+const fxSegs   = fxDigits.flat();
+const fxRnd = rndUtil.unit;
+
+/* 撕裂：标题 A / D 组 */
+const fxTearGroups = [
+  { key: 'A', els: [ui.titleJP, ui.titleAto], p: 0.8 },
+  { key: 'D', els: [ui.titleEN],              p: 0.45 }
+];
+for (const g of fxTearGroups) g.turb = document.getElementById('fxTurb' + g.key);
+function fxTear(){
+  for (const g of fxTearGroups){
+    if (!g.turb) continue;
+    g.turb.setAttribute('seed', (Math.random() * 1000) | 0);
+    g.turb.setAttribute('baseFrequency', '0 ' + (0.03 + Math.random() * 0.09).toFixed(3));
+    for (const el of g.els) el.style.filter = Math.random() < g.p ? 'url(#fxTear' + g.key + ')' : '';
+  }
+}
+
+function fxHollow(){
+  for (const seg of fxSegs){
+    seg.classList.toggle('hl',
+      seg.classList.contains('on') && Math.random() < 0.08);
+  }
+  if (Math.random() < 0.5) return;
+  for (const seg of fxDigits[(Math.random() * fxDigits.length) | 0]){
+    if (seg.classList.contains('on')) seg.classList.add('hl');
+  }
+}
+
+let fxBlocks = [];
+function fxMakeBlock(){
+  const topBias = Math.random() < 0.55;
+  const x = topBias
+    ? 205 + Math.random() * 1000
+    : 205 + Math.pow(Math.random(), 1.2) * 820;
+  const y = topBias
+    ? 48 + Math.pow(Math.random(), 1.6) * 160
+    : 48 + Math.pow(Math.random(), 1.4) * 520;
+  const w = (1 + Math.floor(Math.pow(Math.random(), 2.2) * 10)) * 8;
+  const h = Math.random() < 0.82 ? 8 : (Math.random() < 0.7 ? 16 : 24);
+  const r = Math.random();
+  const c = r < 0.52 ? '#0b0206' : r < 0.74 ? '#6e0a18' : r < 0.92 ? '#ff3640' : 'rgba(255,140,150,.85)';
+  return { x: Math.round(x / 8) * 8, y: Math.round(y / 8) * 8, w, h, c };
+}
+function fxDrawBg(){
+  fxBgCtx.clearRect(0, 0, FX_W, FX_H);
+  for (const b of fxBlocks){ fxBgCtx.fillStyle = b.c; fxBgCtx.fillRect(b.x, b.y, b.w, b.h); }
+}
+function fxDrawTop(){
+  fxTopCtx.clearRect(0, 0, FX_W, FX_H);
+  const bars = Math.random() < 0.6 ? 1 + ((Math.random() * 2) | 0) : 0;
+  for (let i = 0; i < bars; i++){
+    fxTopCtx.fillStyle = `rgba(255,${(40 + fxRnd(60)) | 0},${(50 + fxRnd(40)) | 0},${(0.14 + fxRnd(0.26)).toFixed(2)})`;
+    fxTopCtx.fillRect(590 + fxRnd(500), 200 + fxRnd(200), 90 + fxRnd(300), 6 + fxRnd(10));
+  }
+  const rects = (Math.random() * 4) | 0;
+  fxTopCtx.fillStyle = 'rgba(28,0,6,.3)';
+  for (let i = 0; i < rects; i++) fxTopCtx.fillRect(590 + fxRnd(560), 190 + fxRnd(210), 30 + fxRnd(110), 16 + fxRnd(46));
+}
+
+let fxOn = false, fxRaf = 0, fxLast = 0;
+function fxStep(){
+  fxTear();
+  fxHollow();
+  for (let i = 0; i < fxBlocks.length; i++) if (Math.random() < 0.3) fxBlocks[i] = fxMakeBlock();
+  fxDrawBg();
+  fxDrawTop();
+}
+function fxLoop(now){
+  fxRaf = requestAnimationFrame(fxLoop);
+  if (now - fxLast < FX_FRAME_MS) return;
+  fxLast = now;
+  fxStep();
+}
+function startBeast(){
+  if (fxOn) return;
+  fxOn = true; fxLast = 0;
+  reshuffleTitles();
+  startFadeTick();
+  fxBlocks = Array.from({ length: 120 }, fxMakeBlock);
+  if (fxReduce) fxStep();
+  else fxRaf = requestAnimationFrame(fxLoop);
+}
+function stopBeast(){
+  if (!fxOn) return;
+  fxOn = false;
+  stopFadeTick();
+  if (fxRaf){ cancelAnimationFrame(fxRaf); fxRaf = 0; }
+  fxBgCtx.clearRect(0, 0, FX_W, FX_H);
+  fxTopCtx.clearRect(0, 0, FX_W, FX_H);
+  for (const seg of fxSegs) seg.classList.remove('hl');
+  for (const g of fxTearGroups) for (const el of g.els) el.style.filter = '';
+}
+
+/* 「裏コード」/「登録する」：直接点是面板内的动作（ROE 下切獣化）；
+   Ctrl / ⌘ / Shift 左键打开B站主页 */
+const SUB_URL = 'https://www.bilibili.com/video/BV1HAHF6oEdi';
+function onSubbox(event){
+  if (event.ctrlKey || event.metaKey || event.shiftKey){
+    window.open(SUB_URL, '_blank');
+    return;
+  }
+  if (!roe || eva05 || !isPowered()) return;
+  beast = !beast;
+  render();
+}
+bindActivate(ui.subBox, onSubbox);
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && beast){ beast = false; ruleForce.beast = false; render(); }
+});
+
+/* ── 11 自适应缩放 ───────────────────────────────────────── */
+let fitQueued = false;
+function fitPanel(){
+  fitQueued = false;
+  const scale = Math.min(
+    innerWidth / STAGE_W,
+    innerHeight / STAGE_H
+  );
+  ui.panel.style.transform = `translate(-50%,-50%) scale(${scale})`;
+}
+addEventListener('resize', () => {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(fitPanel);
+}, { passive: true });
+
+/* 控制台调试入口：EVA.set({...}) 改状态并统一走 render()。
+   mode: off / external / reserve / internal / zero；clock: true(24H) / 12 / false(倒计时)。
+   danger / blue: true、false 或 null（null = 交回状态机）。 */
+const MODE_BY_NAME = { off:MODE_OFF, external:MODE_EXTERNAL, reserve:MODE_RESERVE, internal:MODE_INTERNAL, zero:MODE_ZERO };
+const MODE_NAME = ['off','external','reserve','internal','zero'];
+window.EVA = {
+  set(p = {}){
+    if ('mode' in p){
+      const m = MODE_BY_NAME[p.mode];
+      if (m === undefined){ console.warn('EVA.set: unknown mode', p.mode); return; }
+      mode = m;
+    }
+    if ('clock' in p) viewMode = p.clock === 12 ? VIEW_CLOCK_12 : p.clock ? VIEW_CLOCK_24 : VIEW_COUNTDOWN;
+    if ('roe' in p) roe = !!p.roe;
+    if ('eva05' in p) eva05 = !!p.eva05;
+    if (eva05) roe = true;
+    if ('beast' in p) beast = !!p.beast;
+    if ('dusk' in p) duskOpt = !!p.dusk;
+    if ('danger' in p){
+      const release = p.danger === null && debugForce.danger !== null;
+      debugForce.danger = p.danger === null ? null : !!p.danger;
+      if (release) setDanger(realDanger());   /* 解除锁定时立即交回状态机 */
+    }
+    if ('blue' in p) debugForce.blue  = p.blue === null ? null : !!p.blue;
+    if (debugForce.danger !== null) isDanger = debugForce.danger;
+    applyMode();
+  },
+  state(){
+    return { mode:MODE_NAME[mode], viewMode, roe, eva05, beast, danger:isDanger, blue:blueActive(), dusk:duskActive() };
+  },
+  reset(){
+    window.EVA_CFG.resetAll();
+    clearRuleForce();
+    debugForce.danger = debugForce.blue = null;
+    viewMode = VIEW_COUNTDOWN;
+    roe = eva05 = beast = duskOpt = false; isDanger = false;
+    blueOpt.reserve = true; blueOpt.zero = false;
+    applyMode(MODE_OFF);
+  }
+};
+
+/* 配置模块挂载：时长/规则由 EVA_CFG 自管并持久化，这里只接状态机与渲染 */
+window.EVA_CFG.mount({
+  onFire: act => applyActions([act]),
+  onConfigChange: () => {
+    clearRuleForce();
+    isDanger = realDanger();
+    durationMs = window.EVA_CFG.durationMs;
+    if (mode === MODE_ZERO && !isClockMode()){ remainingMs = 0; drawCountdown(0); }
+    render();
+  },
+  getFilters: () => ({ blue:blueActive(), dusk:duskActive(), blueScope:!!blueScope(), duskScope:duskScope() }),
+  onFilter: name => {
+    if (name === 'dusk'){
+      if (duskScope()){
+        const wasOn = duskActive();
+        ruleForce.dusk = false; ruleForce.danger = false; isDanger = realDanger();
+        duskOpt = !wasOn; render();
+      }
+    } else if (name === 'blue'){
+      if (!duskActive()){
+        const k = blueScope();
+        if (k){
+          const wasOn = blueActive();
+          ruleForce.blue = false; ruleForce.danger = false; isDanger = realDanger();
+          blueOpt[k] = !wasOn; render();
+        }
+      }
+    }
+  }
+});
+
+render();
+fitPanel();
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  mode = MODE_EXTERNAL;
+  render();
+  runPowerSequence();
+}));
+
+})();
+
+</script>
+</body>
+</html>

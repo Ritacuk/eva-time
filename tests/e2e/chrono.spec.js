@@ -45,7 +45,7 @@ test("original power, charging, square keyboard cycle, colors, reserve and speed
         .first()
         .evaluate((e) => getComputedStyle(e).maskPosition),
     )
-    .toBe("-1500px -1200px");
+    .toBe("-1500px -1260px");
   for (const m of [1, 2, 0]) {
     await page.locator("#clockHot").press("Enter");
     expect((await state(page)).viewMode).toBe(m);

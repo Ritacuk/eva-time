@@ -29,8 +29,9 @@ Have an **old phone or tablet** gathering dust that would make a great desk cloc
 
 ## Key Features
 
-### 1. ⚡ Authentic EVA "Active Time Limit" Display
-- Faithful armor framing, seven-segment digits, boot/alert/beast animations, and quick toggling between **Countdown → 24H → 12H**;
+### 1. ⚡ Authentic EVA "Active Time Limit" Display (Synced with Upstream 1.8)
+- Faithful armor framing, seven-segment digits, boot/alert/beast animations across all three themes **EOE / ROE / ROE EVA-05**, **Blue Reserve Filter (`F`)**, **A.T. Field Dusk Filter (`G`)**, and quick toggling between **Countdown → 24H → 12H**;
+- Supports **1s–24h wide countdowns** (auto-switching to 6-digit display at 10+ minutes) and **timed trigger rules** (countdown/clock triggers for red/blue/AT/beast), unified inside the main Settings drawer for both desktop and touchscreens;
 - Automatically switches to landscape on Android in EVA mode and unlocks orientation when you switch back to Photo mode.
 
 ### 2. 🖼️ Fully Customizable Photo Clock

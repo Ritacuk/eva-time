@@ -1,30 +1,43 @@
-
+/* === upstream/src/css/base.css === */
 /* ══════════════════════════════════════════════════════════════
    EVA 活动限界倒计时面板 · 样式
    ──────────────────────────────────────────────────────────────
-   01–16  EOE / ROE 共用的底座
-   17     ROE 配色层（body.roe）
-   18     ROE 立体与按钮
-   19     红色 Red Skin（body.roe.beast / body.roe.danger 共用）
-   19a    獣化 The Beast · 动效与花屏（body.roe.beast）
+   base.css   01–16   EOE / ROE 共用的底座
+   roe.css    17–18   ROE 配色层与立体按钮
+   red.css    19/19a  红色 Red Skin 与獣化动效
+   blue.css   20      蓝滤镜（body.roe.blue，见 blueScope()）
+   eva05.css  21      ROE EVA-05 配色
    ══════════════════════════════════════════════════════════════ */
-
 /* ── 01 字体 ─────────────────────────────────────────────── */
-@font-face{font-family:"EVA Matisse";src:local("EVA Matisse"),local("EVA-Matisse_Classic");font-display:swap;}
+@font-face{font-family:"EVA Helvetica";src:local("Helvetica"),local("Helvetica Neue");font-display:swap;}
 
 /* ── 02 重置 ─────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden}
 
 /* ── 03 设计令牌 ─────────────────────────────────────────── */
+:root{
+  --stageW:1300px; --stageH:600px;
+  --btnR:3px;
+  --bleed:200px;
+  --enFont:"Helvetica Neue",Arial,sans-serif;   /* 英文：Helvetica Neue Bold，缺字回退 Arial */
+  --enThin:"EVA Helvetica",Arial,sans-serif;    /* en 小字：Helvetica 常规体 */
+  --innerW:calc(var(--stageW) + var(--bleed));
+  --colW:182px;      /* 右列方块宽 */
+  --colSubW:84px;    /* 裏コード方块宽 */
+  --colTickR:1398px; /* 右缘竖刻度：跟方块右缘 */
+  /* 皮肤渐变的两层布局：顶部 48px 黑带铺满 inner，主渐变只铺可见舞台 */
+  --rbStrip:0 0/var(--innerW) var(--stageH) no-repeat;
+  --rbMain:var(--bleed) 0/var(--stageW) var(--stageH) no-repeat;
+}
 body{
   --amber:#ffac1e;
   --red:#ff2415;
   --cyan:#3fd8ff;
-  --glow:0 0 9px rgba(255,150,20,.9),0 0 24px rgba(255,110,10,.55),0 0 56px rgba(255,90,0,.3);
-  --seg-glow:0 0 6px rgba(255,165,35,.6),0 0 14px rgba(255,110,10,.28);
-  --seg-bloom:drop-shadow(0 0 4px rgba(255,170,40,.5)) drop-shadow(0 0 12px rgba(255,110,10,.28));
-  /* 刻度 / 底纹配色槽位：三个主题只换这些值，下面的规则只有一份 */
+  --glow:0 0 5px rgba(255,150,20,.9),0 0 24px rgba(255,110,10,.55),0 0 56px rgba(255,90,0,.3);
+  --segGlow:0 0 6px rgba(255,165,35,.6),0 0 14px rgba(255,110,10,.28);
+  --segBloom:drop-shadow(0 0 4px rgba(255,170,40,.5)) drop-shadow(0 0 12px rgba(255,110,10,.28));
+  /* 刻度 / 底纹配色槽位：各主题只换这些值，下面的规则只有一份 */
   --tick:linear-gradient(var(--tickC),var(--tickC));
   --tickC:var(--cyan);          /* .tk.b1/.b2 的短刻度 */
   --tkT1:var(--cyan);           /* .tk.t1 细密纹 */
@@ -47,7 +60,7 @@ body{
   /* 抬起量：所有「抬起来」的位移只写这一份（侧壁厚度才是 --wall* 的活儿） */
   --lift:translate(-1px,-3px);
   /* 红底板：DANGER 点亮 / 裏コード 抬起 / dPulse 亮相同一块，改一次全同步 */
-  --subBg:linear-gradient(180deg,#8a0f1e,#440512);
+  --subBg:#7d0e1b;   /* 纯色，无渐变 */
   --dstkGlow:0 0 10px rgba(255,40,60,.9);
   /* 提示条：字 / 字光 / 底 / 边框 / 外发光 */
   --hintC:var(--amber);
@@ -55,18 +68,19 @@ body{
   --hintBg:rgba(20,14,6,.9);
   --hintRim:rgba(255,170,40,.42);
   --hintTab:0 8px 24px rgba(0,0,0,.6),0 0 14px rgba(255,150,20,.18);
-  --rb:linear-gradient(180deg,#000 0 48px,transparent 48px) 0 0/1500px 600px no-repeat,
-       linear-gradient(to top right,#b2403c 0,#b58a3a 20%,#a9be4a 30%,#81ba5d 38%,#55995a 64%,#3f8aa0 80%,#3f68ae 92%,#4b4fb0 100%) 200px 0/1300px 600px no-repeat;
+  --rb:linear-gradient(180deg,#000 0 48px,transparent 48px) var(--rbStrip),
+       linear-gradient(to top right,#b2403c 0,#b58a3a 20%,#a9be4a 30%,#81ba5d 38%,#55995a 64%,#3f8aa0 80%,#3f68ae 92%,#4b4fb0 100%) var(--rbMain);
   font-family:"EVA Matisse",serif;
   user-select:none;
 }
 
-/* 告急：整块面板转红（琥珀 → 红），刻度光晕同步换色 */
-body.danger{
+/* 告急（仅 EOE）：整块面板转红（琥珀 → 红），刻度光晕同步换色
+   ⛔ :where(:not(.roe)) 守住主题边界：ROE 告急由 19 章接管，删守卫会让两套红同时命中。 */
+body.danger:where(:not(.roe)){
   --amber:#ff2415;
-  --glow:0 0 11px rgba(255,40,20,.95),0 0 33px rgba(255,20,10,.7),0 0 78px rgba(255,10,0,.4);
-  --seg-glow:0 0 6px rgba(255,60,30,.65),0 0 14px rgba(255,20,10,.3);
-  --seg-bloom:drop-shadow(0 0 4px rgba(255,60,30,.55)) drop-shadow(0 0 12px rgba(255,20,10,.3));
+  --glow:0 0 5px rgba(255,40,20,.5),0 0 24px rgba(255,20,10,.55),0 0 56px rgba(255,10,0,.3);
+  --segGlow:0 0 6px rgba(255,60,30,.65),0 0 14px rgba(255,20,10,.3);
+  --segBloom:drop-shadow(0 0 4px rgba(255,60,30,.55)) drop-shadow(0 0 12px rgba(255,20,10,.3));
   --yeGlow:drop-shadow(0 0 3px rgba(255,40,20,.6));
 }
 
@@ -74,38 +88,43 @@ body.danger{
 .panel{
   position:absolute;
   left:50%;top:50%;
-  width:1300px;height:600px;
+  width:var(--stageW);height:var(--stageH);
   transform:translate(-50%,-50%);
   transform-origin:center;
   overflow:hidden;
   filter:drop-shadow(0 20px 40px rgba(0,0,0,.85));
 }
-.inner{position:absolute;left:-200px;top:0;width:1500px;height:600px;background:#000}
+.inner{position:absolute;left:calc(var(--bleed) * -1);top:0;width:var(--innerW);height:var(--stageH);background:#000}
 
 .abs{position:absolute}
 
 /* ── 05 充能层 ───────────────────────────────────────────── */
 .charge,.chargelayer{
+  --maskOffY:calc(var(--stageH) * .25);    /* 断电：整块越过过渡带，全透明（+150px） */
+  --maskOnY:calc(var(--stageH) * -2.1);    /* 通电：右上角留 60px 余量，全不透明 */
   position:absolute;inset:0;pointer-events:none;
   mask-image:linear-gradient(to top right,#000 0 50%,transparent 52%);
-  mask-repeat:no-repeat;mask-size:6000px 2400px;mask-position:-1500px 0;
+  mask-repeat:no-repeat;mask-size:calc(var(--innerW) * 4) calc(var(--stageH) * 4);mask-position:calc(var(--innerW) * -1) var(--maskOffY);
   transition:mask-position .5s cubic-bezier(.35,.1,.25,1);
 }
 .charge{background:var(--rb)}
-body.pw .charge,body.pw .chargelayer{mask-position:-1500px -1200px}
+body.pw .charge,body.pw .chargelayer{mask-position:calc(var(--innerW) * -1) var(--maskOnY)}
 
 /* ── 06 左侧黑边 ─────────────────────────────────────────── */
-.leftbezel{position:absolute;left:200px;top:0;width:10px;height:600px;background:#000}
-.leftbar{position:absolute;left:220px;top:0;width:5px;height:600px;background:#000}
+.leftbezel{position:absolute;left:var(--bleed);top:0;width:10px;height:var(--stageH);background:#000}
+.leftbar{position:absolute;left:calc(var(--bleed) + 20px);top:0;width:5px;height:var(--stageH);background:#000}
 
 /* ── 07 装甲 SVG ─────────────────────────────────────────── */
-.deco{position:absolute;inset:0;width:1500px;height:600px;overflow:visible}
+.deco{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);overflow:visible}
 .deco .blk{
   fill:#000;stroke:var(--amber);stroke-width:2;stroke-linejoin:miter;
   filter:drop-shadow(0 0 4px rgba(255,150,20,.5));
 }
-.deco .blk0{fill:#000;stroke:none}
-body.danger .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
+.deco .floorPlate,.deco .dangerPlate{fill:#000;stroke:none}
+.deco .dangerPlate{transition:opacity .45s ease}
+body.roe .deco .dangerPlate{opacity:0}   /* ROE：由 .plate 里的 #panelBody 接管，与大板同一形体 */
+body.roe:where(:not(.beast):not(.danger):not(.blue)) .deco polygon.floorPlate{fill:#000}
+body.danger:where(:not(.roe)) .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
 
 .deco .clk{cursor:pointer;outline:none;stroke:none;filter:none}
 .deco .clk:focus-visible{stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(63,216,255,.55))}
@@ -121,7 +140,7 @@ body.danger .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
   background:repeating-linear-gradient(90deg,var(--tkT2) 0 3px,transparent 3px 100px);
 }
 .tk.b1{
-  left:0;top:490px;width:1500px;height:8px;
+  left:0;top:490px;width:var(--innerW);height:8px;
   background:
     var(--tick) 568px 0/3px 100% no-repeat,
     var(--tick) 629px 0/3px 100% no-repeat,
@@ -134,10 +153,10 @@ body.danger .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
     var(--tick) 1144px 0/3px 100% no-repeat,
     var(--tick) 1199px 0/3px 100% no-repeat,
     var(--tick) 1303px 0/3px 100% no-repeat,
-    var(--tick) 1398px 0/3px 100% no-repeat;
+    var(--tick) var(--colTickR) 0/3px 100% no-repeat;
 }
 .tk.b2{
-  left:0;top:506px;width:1500px;height:8px;
+  left:0;top:506px;width:var(--innerW);height:8px;
   background:
     var(--tick) 568px 0/3px 100% no-repeat,
     var(--tick) 629px 0/3px 100% no-repeat,
@@ -146,8 +165,11 @@ body.danger .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
     var(--tick) 1026.5px 0/3px 100% no-repeat,
     var(--tick) 1171.5px 0/3px 100% no-repeat,
     var(--tick) 1303px 0/3px 100% no-repeat,
-    var(--tick) 1398px 0/3px 100% no-repeat;
+    var(--tick) var(--colTickR) 0/3px 100% no-repeat;
 }
+
+.tk.t1,.tk.t2,.tk.b1,.tk.b2{opacity:0;transition:opacity .14s linear}
+body.pw :is(.tk.t1,.tk.t2,.tk.b1,.tk.b2){opacity:1}   /* 缓亮同 .ye；显形方向仍由充能遮罩从左下到右上扫出 */
 
 .cy{fill:var(--cyFill)}
 .cy>use{filter:var(--cyGlow);opacity:0;transition:opacity .14s linear}
@@ -156,89 +178,94 @@ body.pw .cy>use{opacity:1;transition-delay:var(--d,0ms)}
 .bk{fill:var(--bkFill);filter:var(--bkGlow)}
 
 .ye{fill:var(--yeFill);filter:var(--yeGlow)}
+.ye>use{opacity:0;transition:opacity .14s linear}
+body.pw .ye>use{opacity:1}
+body.pw .ye>use:nth-child(n+3){transition-delay:16ms}    /* 开机由左向右逐根亮起，节奏同 .cy */
+body.pw .ye>use:nth-child(n+5){transition-delay:32ms}
+body.pw .ye>use:nth-child(n+7){transition-delay:48ms}
+body.pw .ye>use:nth-child(n+9){transition-delay:64ms}
+body.pw .ye>use:nth-child(n+11){transition-delay:80ms}
 
-/* ── 09 分界彩条 ─────────────────────────────────────────── */
-.gradbar{
-  position:absolute;left:1405px;top:146.7px;width:3px;height:353.3px;z-index:6;opacity:.95;
-  background:linear-gradient(180deg,#00e05a,#b8f000 28%,#ffc400 52%,#ff2020 76%,#b400ff);
-  box-shadow:0 0 13px rgba(255,200,60,.45),0 0 28px rgba(180,0,255,.25);
-  transition:background .4s;
-}
-body.danger .gradbar{
-  background:linear-gradient(180deg,#7a0000,#ff2020 35%,#8a0000 65%,#ff3030);
-  box-shadow:0 0 16px rgba(255,30,20,.6);
-}
 .gline{
   left:568px;top:500px;width:840px;height:4px;
   background:linear-gradient(90deg,#ffe600,#6fcf3a);
   box-shadow:0 0 6px rgba(255,200,40,.45);
-  transition:background .4s,box-shadow .4s;
+  transition:background .4s,box-shadow .4s,opacity .14s linear;
 }
-body.danger .gline{background:linear-gradient(90deg,#ff2a14,#ff6a2a);box-shadow:0 0 6px rgba(255,40,20,.6)}
+body:not(.pw) .gline{opacity:0}   /* 同 .leftbar：关机先淡出，再随充能层扫走 */
+body.danger:where(:not(.roe)) .gline{background:linear-gradient(90deg,#ff2a14,#ff6a2a);box-shadow:0 0 6px rgba(255,40,20,.6)}
 
 /* ── 10 标题 ─────────────────────────────────────────────── */
 .glow{color:var(--amber);text-shadow:var(--glow)}
-.jpL{
+.titlejp{
   left:522px;top:123px;
   font-size:38px;font-weight:700;line-height:52px;letter-spacing:-.04em;white-space:nowrap;
   transform:scaleY(1.363);transform-origin:50% 50%;
 }
-.enL{
+.titleen{
   left:752px;top:150.5px;
-  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-family:var(--enThin);
   font-size:23px;line-height:28px;letter-spacing:normal;white-space:nowrap;
 }
-.atoL{left:530px;top:178px;font-size:28px;line-height:38px;font-weight:700}
+.titleato{left:530px;top:178px;font-size:28px;line-height:38px;font-weight:700}
 
 /* ── 11 数码管 ───────────────────────────────────────────── */
-.seg-wrap{left:591px;top:185px;width:618px;height:229px}
-.digit{position:absolute;overflow:visible;filter:var(--seg-bloom)}
+.segwrap{left:591px;top:185px;width:618px;height:229px}
+.digit{position:absolute;overflow:visible;filter:var(--segBloom)}
 .seg{fill:var(--amber);opacity:0}
 .seg.on{opacity:1}
-.dot{position:absolute;width:13px;height:13px;background:var(--amber);box-shadow:var(--seg-glow)}
+.dot{position:absolute;width:13px;height:13px;background:var(--amber);box-shadow:var(--segGlow)}
 
-body.pw:not(.clk):not(.zero) .seg-wrap.idle .cd .seg:not(.on){opacity:.07}
-.seg-wrap.idle .dot{opacity:0}
+.segwrap.idle .dot{opacity:0}
 
-body:not(.pw) .seg-wrap{visibility:hidden}
+body:not(.pw) .segwrap{visibility:hidden}
 
-.clock-dig{position:absolute;inset:0;display:none}
-body.clk .clock-dig{display:block}
+.clockdig{position:absolute;inset:0;display:none}
+body.clk .clockdig{display:block}
 body.clk .cd{display:none}
+/* 宽档（10 分以上）倒计时复用 6 位时钟数码管（上游 0687fec 修复） */
+body.cd-wide:not(.clk) .clockdig{display:block}
+body.cd-wide:not(.clk) .cd{display:none}
 
 /* ── 12 右列信息框 ───────────────────────────────────────── */
 .box{
-  position:absolute;left:1216px;width:182px;
+  position:absolute;left:1216px;width:var(--colW);
   border:2px solid var(--amber);background:#000;
   color:var(--amber);box-shadow:var(--glow);text-shadow:var(--glow);
 }
 #modeInternal{top:182px;height:84px}
 #modeExternal{top:328px;height:84px}
-.powerbox{top:276px;height:42px;cursor:pointer}
+.powerbox{top:276px;height:42px;cursor:pointer;transition:opacity .3s,filter .3s}
 
 .mode{transition:opacity .3s,filter .3s}
-.mode .jp{position:absolute;left:8px;top:0;font-size:56px;font-weight:700;line-height:62px;white-space:nowrap}
+.mode .jp{position:absolute;left:8px;top:0;font-size:56px;font-weight:700;line-height:62px;white-space:nowrap;transform:scaleX(1.0536);transform-origin:0 50%}
 .mode .en{
   position:absolute;left:8px;bottom:0;
-  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-family:var(--enThin);
   font-size:24px;line-height:26px;
+  transform-origin:0 100%;
 }
+/* 大字沿用 .mode .jp 的比例与位置；英文墨迹贴齐大字左右缘 */
+:where(#modeInternal) .en{transform:translateX(4.33px) scaleX(.9349)}
+:where(#modeExternal) .en{transform:translateX(2.27px) scaleX(.8923)}
+body.reserve :where(#modeExternal) .en{transform:translateX(2.11px) scaleX(.9077)}
 .mode .zebra{
   position:absolute;top:0;bottom:0;right:0;width:40px;
   background:linear-gradient(-45deg,var(--zl) 0 12.5%,var(--zl2) 12.5% 25%,var(--zl) 25% 37.5%,var(--zl2) 37.5% 50%,var(--zl) 50% 62.5%,var(--zl2) 62.5% 75%,var(--zl) 75% 87.5%,var(--zl2) 87.5%);
   transition:opacity .3s;
 }
 .mode:not(.active) .zebra{opacity:0}
-/* 予備 的白斜纹只在蓝皮（ROE 常态）成立：红皮下由 19 章统一压回红 */
+/* 予備 选中块的白斜纹：ROE 下把 --zl 钉成白；红滤镜（.beast/.danger）不命中，回落到 19 章的红 */
 body.roe.reserve:not(.beast):not(.danger) .mode.active{--zl:#eef4ff}
 
-.powerbox .jp{position:absolute;left:6px;top:1px;font-size:19px;font-weight:700;line-height:22px;white-space:nowrap}
+/* 主电源两行：左缘距按钮 8px、右缘距按钮 8px */
+.powerbox .jp{position:absolute;left:6px;top:1px;font-size:19px;font-weight:700;line-height:22px;white-space:nowrap;transform:translateX(3px) scaleX(.9412);transform-origin:0 50%}
 .powerbox .en{
   position:absolute;left:6px;bottom:2px;
-  font-family:Arial,sans-serif;
+  font-family:var(--enThin);
   font-size:10.5px;line-height:13px;white-space:nowrap;
+  transform:translateX(6.28px) scaleX(.9344);transform-origin:0 100%;
 }
-.powerbox{transition:opacity .3s,filter .3s}
 .powerbox.off{animation:none;opacity:.42;filter:brightness(.72)}
 .powerbox:not(.off){animation:pulse 1.6s infinite}
 
@@ -255,7 +282,7 @@ body.roe .mode.dead{transform:none;background:none;--wall:0 0 0 0 rgba(0,0,0,0)}
 .mode.dead .jp,.mode.dead .en{opacity:0}
 .mode.dead .zebra{opacity:0}
 
-.sep{position:absolute;left:1216px;width:182px;height:10px}
+.sep{position:absolute;left:1216px;width:var(--colW);height:10px}
 .sep i{
   position:absolute;top:1px;width:3px;height:8px;background:var(--sepFill);
   box-shadow:var(--sepGlow);opacity:0;transition:opacity .14s linear;
@@ -276,7 +303,7 @@ body.pw .sep i{opacity:1;transition-delay:var(--d,0ms)}
 }
 .cell .txt{
   position:relative;z-index:2;display:block;
-  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-family:var(--enFont);
   font-size:21px;line-height:24px;
 }
 .cell .redbar{
@@ -287,7 +314,7 @@ body.pw .sep i{opacity:1;transition-delay:var(--d,0ms)}
   opacity:0;transition:opacity .16s;
 }
 .cell .redbar::before{
-  content:"";position:absolute;left:0;right:0;top:3.5px;bottom:3.5px;
+  content:"";position:absolute;left:0;right:0;top:3px;bottom:3.5px;
   background:var(--red);border-radius:4px;
 }
 .cell:hover .redbar{opacity:.22}
@@ -303,44 +330,44 @@ body.pw .sep i{opacity:1;transition-delay:var(--d,0ms)}
 }
 body:not(.pw) .cell{opacity:0;pointer-events:none}
 body.pw .cell{transition:opacity .28s}
+.box,.cell,.dangercell,.subbox{border-radius:var(--btnR)}
 
 /* ── 14 红色预警框 ───────────────────────────────────────── */
-.danger-cell,.subbox{
+.dangercell,.subbox{
   position:absolute;top:428px;height:48px;
   border:2px solid var(--red);background:#030100;
   color:var(--red);text-align:center;
   text-shadow:0 0 11px rgba(255,40,20,.9),0 0 31px rgba(255,20,10,.6);
   box-shadow:0 0 16px rgba(255,30,15,.8),inset 0 0 22px rgba(255,40,20,.25);
 }
-.danger-cell{
+.dangercell{
   left:1200px;width:100px;
   display:flex;align-items:center;justify-content:center;
   transition:opacity .3s;
 }
 .subbox{
-  left:1312px;width:84px;
+  left:1312px;width:var(--colSubW);
   cursor:pointer;
   box-shadow:0 0 16px rgba(255,30,15,.8),inset 0 0 20px rgba(255,30,15,.15);
 }
-body:not(.pw) .danger-cell,body:not(.pw) .subbox{visibility:hidden}
+body:not(.pw) .dangercell,body:not(.pw) .subbox{visibility:hidden}
 
-.danger-cell .dstk{
+.dangercell .dstk{
   width:calc(100% - 8px);
   display:flex;flex-direction:column;justify-content:center;gap:1px;
 }
-.danger-cell .dstk>div{
+.dangercell .dstk>div{
   display:flex;justify-content:space-between;white-space:nowrap;
-  font-family:Arial,"Helvetica Neue",sans-serif;font-weight:700;
+  font-family:var(--enFont);font-weight:700;
 }
-.danger-cell .dstk>div:nth-child(1){font-size:22px;line-height:22px;letter-spacing:-.058em}
-.danger-cell .dstk>div:nth-child(2){font-size:15.8px;line-height:17px;letter-spacing:-.108em}
-.danger-cell:not(.on){opacity:.22}
-.danger-cell.on{animation:pulse .7s infinite}
-body.danger .danger-cell.on{animation:dangerblink .45s steps(1) infinite}
+.dangercell .dstk>div:nth-child(1){font-size:22px;line-height:22px;letter-spacing:-.058em}
+.dangercell .dstk>div:nth-child(2){font-size:15.8px;line-height:17px;letter-spacing:-.108em}
+.dangercell:not(.on){opacity:.22}
+.dangercell.on{animation:pulse .7s infinite}
+body.danger:where(:not(.roe)) .dangercell.on{animation:dangerblink .45s steps(1) infinite}
 @keyframes dangerblink{50%{opacity:.25}}
 
-/* 文案按主题切换：EOE = 登録する / SUBSCRIBE / Code.villkiss
-                   ROE = 裏コード / Mode / Change */
+/* 文案随主题切换：EOE = 登録する / SUBSCRIBE / Code.Villkiss · ROE = 裏コード / Mode / Change */
 .subbox .tx{display:none}
 body:not(.roe) .subbox .tx.e{display:block}
 body.roe .subbox .tx.r{display:block}
@@ -348,7 +375,7 @@ body.roe .subbox .tx.r{display:block}
 .subbox .jp,.subbox .en1,.subbox .en2{
   width:92%;margin:0 auto;
   display:flex;justify-content:space-between;
-  font-family:Arial,sans-serif;font-weight:700;
+  font-family:var(--enFont);font-weight:700;
 }
 .subbox .e .jp{font-family:"EVA Matisse",serif;font-size:17px;line-height:20px}
 .subbox .e .en1{font-size:11px;line-height:12px}
@@ -360,38 +387,38 @@ body.roe .subbox .tx.r{display:block}
 }
 
 /* ── 15 状态动画 ─────────────────────────────────────────── */
-body.zero:not(.clk) .jpL,
-body.zero:not(.clk) .enL,
-body.zero:not(.clk) .atoL,
-body.zero:not(.clk) .danger-cell,
-body.danger.zero:not(.clk) .danger-cell.on{animation:zeroA .39s steps(1) infinite}
+body.zero:not(.clk) .titlejp,
+body.zero:not(.clk) .titleen,
+body.zero:not(.clk) .titleato,
+body.zero:not(.clk) .dangercell,
+body.danger:where(:not(.roe)).zero:not(.clk) .dangercell.on{animation:zeroA .39s steps(1) infinite}
 @keyframes zeroA{0%{opacity:1}20%{opacity:1}20.01%{opacity:.1}100%{opacity:.1}}
 
 body.zero:not(.clk) .mode.active .zebra,
-body.zero:not(.clk) .cell .redbar.on{animation:zeroB .25s steps(1) infinite}
+body.zero:not(.clk) .cell .redbar.on{animation:zeroB .15s steps(1) infinite}
 @keyframes zeroB{0%,100%{opacity:1}50%{opacity:.08}}
 
-/* 归零时「内部 / 外部」的字光收一档（两个主题按同一比例收，
-   否则同一块按钮在 EOE / ROE 下亮度对不上） */
+/* 归零时内部 / 外部的字光收一档 */
 body:not(.roe).zero:not(.clk) .mode{
   color:var(--red);
   text-shadow:0 0 8px rgba(255,40,18,.58),0 0 20px rgba(255,20,10,.3),0 0 42px rgba(255,8,0,.14);
 }
 
-body.zero:not(.clk) .subbox{opacity:0 !important;visibility:hidden;}
+/* 归零：裏コード那块彻底让位。visibility 已经保证不可见，opacity 只是顺手归零 */
+body.zero:not(.clk) .subbox{opacity:0;visibility:hidden;}
 
-#modeExternal.resv .zebra{animation:resvBlink .25s steps(1) infinite}
+#modeExternal.resv .zebra{animation:resvBlink .15s steps(1) infinite}
 @keyframes resvBlink{0%,100%{opacity:1}50%{opacity:.12}}
 
-body.reserve .seg-wrap{animation:resvFade 1.5s ease-in-out infinite}
+body.reserve .segwrap{animation:resvFade 1.5s ease-in-out infinite}
 @keyframes resvFade{0%,22%{opacity:1}70%{opacity:0}78%{opacity:0}82%,100%{opacity:1}}
 
 .vswap{animation:vswap .24s ease-out both}
 @keyframes vswap{from{opacity:0}to{opacity:1}}
 
 /* ── 16 辅助 ─────────────────────────────────────────────── */
-.hintZone{position:fixed;left:0;right:0;bottom:0;height:20px;z-index:40;pointer-events:none}
-.hintHot{position:absolute;left:50%;bottom:0;width:min(720px,52vw);height:100%;transform:translateX(-50%);pointer-events:auto;cursor:help}
+.hintzone{position:fixed;left:0;right:0;bottom:0;height:20px;z-index:40;pointer-events:none}
+.hinthot{position:absolute;left:50%;bottom:0;width:min(720px,52vw);height:100%;transform:translateX(-50%);pointer-events:auto;cursor:help}
 .hint{
   position:absolute;left:50%;bottom:38px;transform:translate(-50%,6px);
   max-width:min(860px,90vw);margin:0;padding:9px 18px 10px;
@@ -403,15 +430,16 @@ body.reserve .seg-wrap{animation:resvFade 1.5s ease-in-out infinite}
   opacity:0;pointer-events:none;
   transition:opacity .16s ease,transform .16s ease;
 }
-.hintHot:hover ~ .hint{opacity:1;transform:translate(-50%,0)}
+.hinthot:hover ~ .hint{opacity:1;transform:translate(-50%,0)}
 .box:focus-visible,.cell:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
+/* === upstream/src/css/roe.css === */
 /* ══════════════════════════════════════════════════════════════
    17 ROE 配色（body.roe）
    ══════════════════════════════════════════════════════════════ */
-body{
-  --rb2:linear-gradient(180deg,#03031a 0 48px,transparent 48px) 0 0/1500px 600px no-repeat,
-        linear-gradient(to top right,#f58a55 0,#f0687a 14%,#e2509e 30%,#c850d8 46%,#9a48e0 62%,#6240e4 78%,#3d3bd6 90%,#2c2aa8 100%) 200px 0/1300px 600px no-repeat;
+body.roe{
+  --rb2:linear-gradient(180deg,#03031a 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#f58a55 0,#f0687a 14%,#e2509e 30%,#c850d8 46%,#9a48e0 62%,#6240e4 78%,#3d3bd6 90%,#2c2aa8 100%) var(--rbMain);
 }
 
 .charge.alt{background:var(--rb2);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .45s ease}
@@ -419,71 +447,59 @@ body.roe .charge.alt{opacity:1}
 .leftbezel,.leftbar,.inner{transition:background-color .45s}
 body.roe .inner,body.roe .leftbezel,body.roe .leftbar{background:#03031a}
 
-.plate{position:absolute;inset:0;width:1500px;height:600px;overflow:visible;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.plate{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);overflow:visible;pointer-events:none;opacity:0;transition:opacity .45s ease}
 body.roe .plate{opacity:1}
 
-.baseShade{opacity:0;pointer-events:none;transition:opacity .45s ease}
-body.roe .baseShade{opacity:1}
+/* 立体感：玻璃体整圈向外发一层黑色柔光，参数与 .castShadow 一致
+   （#00001c / 不透明度 .62 / σ=4.5≈9px / 下移 2），右缘与斜腿那边的阴影同一个质感。
+   ⛔ 不要再改回 translate 副本：两块板的轮廓在拼缝处会各画一份，接缝必然露线。 */
+body.roe .plate .wallSrc{
+  filter:drop-shadow(0 2px 9px rgba(0,0,28,.62));
+}
 
-/* 右下底板右侧的落影/侧壁：只在 ROE 显形，配色跟着装甲板走 */
-.blk0Cast{opacity:0;pointer-events:none;transition:opacity .45s ease}
-body.roe .blk0Cast{opacity:1}
-
-.deco .themeHot{cursor:pointer;outline:none}
-.deco .themeHot:hover{stroke:#ffe8b4;filter:drop-shadow(0 0 8px rgba(255,190,70,.95))}
-.deco .themeHot:focus-visible{stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(63,216,255,.55))}
-.themeTag{
+.deco .themehot{cursor:pointer;outline:none}
+.deco .themehot:hover{stroke:#ffe8b4;filter:drop-shadow(0 0 8px rgba(255,190,70,.95))}
+.deco .themehot:focus-visible{stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(63,216,255,.55))}
+.themetag{
   position:absolute;left:324px;top:545px;width:84px;height:30px;z-index:30;
   transform:rotate(18deg);text-align:center;pointer-events:none;
   font:700 24px/30px Arial,"Helvetica Neue",sans-serif;letter-spacing:.12em;
   color:var(--amber);text-shadow:var(--glow);
   opacity:0;transition:opacity .15s;
 }
-.themeTag.show{opacity:1}
-body.roe .themeTag{color:#fff;text-shadow:0 2px 5px rgba(10,10,70,.5)}
+.themetag.show{opacity:1}
+body.roe .themetag{color:#fff;text-shadow:0 2px 5px rgba(10,10,70,.5)}
 
 .deco .blk{transition:fill .45s,stroke .45s}
 body.roe .deco .blk{fill:rgba(0,0,0,0);stroke:rgba(0,0,0,0);filter:none}
-body.roe .deco .blk0{fill:#0a0a34}
-body.roe .deco .themeHot:hover{fill:rgba(150,160,255,.10)}
-body.roe .deco .themeHot:focus-visible{stroke:#a8c0ff;stroke-width:2.5}
+body.roe .deco .floorPlate{fill:var(--plateD0)}
+body.roe .deco .themehot:hover{fill:rgba(150,160,255,.10)}
+body.roe .deco .themehot:focus-visible{stroke:#a8c0ff;stroke-width:2.5}
 
 /* ROE 的全部配色槽位集中在这里；下面各章只覆写用到的那几个 */
 body.roe{
-  /* 刻度：--cyan 给 .cy 的 fill，--tkC 给底纹 / 衬底刻度，--tkG 是它们共用的光晕 */
+  /* 刻度：--cyan 是基准，--tkC 由它派生；两者同值时只改 --cyan 一处 */
   --cyan:#e2e9ff;
-  --tkC:#e2e9ff;
+  --tkC:var(--cyan);
   --tkG:drop-shadow(0 0 3px rgba(170,195,255,.85));
   /* 数码管：未点亮是白光段 + 深蓝黑侧壁 */
-  --seg-glow:0 0 7px rgba(190,212,255,.75),2px 3px 0 rgba(8,0,30,.75);
-  --seg-bloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(190,212,255,.5)) drop-shadow(0 0 16px rgba(120,150,255,.3));
-  /* 玻璃材质：面板底 / 边框（其余玻璃槽位没人引用） */
+  --segGlow:0 0 7px rgba(190,212,255,.75),2px 3px 0 rgba(8,0,30,.75);
+  --segBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(190,212,255,.5)) drop-shadow(0 0 16px rgba(120,150,255,.3));
+  /* 玻璃材质：.cell 的底（--glassV）与边框（--rimW） */
   --glassV:rgba(124,104,208,.46);
   --rimW:rgba(255,255,255,.26);
-  /* 按钮外框：.box / 未抬起的 .mode·.powerbox·.danger-cell·.subbox / ::before 共用 */
+  /* 按钮外框：.box / 未抬起的 .mode·.powerbox·.dangercell·.subbox / ::before 共用 */
   --btnRim:rgba(166,190,244,.36);
-  /* 立体侧壁：单一光源（左上），4 层 = 受光侧面 + 暗侧 + 接触影 + 环境遮蔽。
-     只有颜色不同，才分成四档；几何关系各档固定，改一处即全体生效。 */
+  /* 抬起厚度槽位：只保留前两层硬侧壁（2px 3px 受光面 + 3px 5px 暗侧），后两层接触影与环境遮蔽为零 */
   --wallUp:2px 3px 0 0 rgba(62,86,158,1),
-           3px 5px 0 -1px rgba(14,20,58,.95),
-           5px 10px 16px -3px rgba(0,0,16,.8),
-           8px 22px 30px -14px rgba(0,0,10,.55);
-  /* 红板：告急 / 开机瞬闪（受光侧面最亮，对应蓝档的第 1 层） */
+           3px 5px 0 -1px rgba(14,20,58,.95);
   --wallRedUp:2px 3px 0 0 rgba(88,10,26,.98),
-              3px 5px 0 -1px rgba(28,2,10,.95),
-              6px 12px 18px -4px rgba(14,0,6,.8),
-              9px 24px 32px -16px rgba(10,0,4,.5);
-  /* 獣化下的 DANGER / 裏コード */
+              3px 5px 0 -1px rgba(28,2,10,.95);
   --wallRed:2px 3px 0 0 rgba(96,10,26,.98),
-            3px 5px 0 -1px rgba(34,2,10,.95),
-            6px 12px 18px -4px rgba(14,0,6,.8),
-            9px 24px 32px -16px rgba(10,0,4,.5);
-  /* 獣化下的内部 / 外部 / 主電源：外壳是亮红玻璃，侧壁压得更暗一档 */
+            3px 5px 0 -1px rgba(34,2,10,.95);
   --wallRedSoft:2px 3px 0 0 rgba(64,6,18,.95),
-                3px 5px 0 -1px rgba(38,2,10,.92),
-                5px 10px 16px -3px rgba(24,0,8,.75),
-                8px 22px 30px -14px rgba(14,0,5,.55);
-  /* ── 刻度：只换颜色，所以只赋值，不再重写规则 ── */
+                3px 5px 0 -1px rgba(38,2,10,.92);
+  /* ── 刻度：只赋值，不重写规则 ── */
   --tickC:var(--tkC);
   --tkT1:var(--tkC);
   --tkT2:var(--tkC);
@@ -508,46 +524,76 @@ body.roe{
   --hintBg:rgba(10,12,40,.9);
   --hintRim:rgba(150,175,255,.45);
   --hintTab:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(90,130,255,.22);
+
+  /* 装甲槽位：四套皮肤只填这 6 个，消费规则在 17 章末。
+     ⛔ EOE 下这些规则不匹配（都带 body.roe 前缀），SVG 上的 fill= / stop-color= 才是 EOE 的值，别删。 */
+  --plateTop:#0a0a2c;   /* #gPanel stop1：右上端，最暗 */
+  --plateMid:#10103e;   /* #gPanel stop2：中部 */
+  --plateBot:#22227e;   /* #gPanel stop3：左下斜槽端，最亮 */
+  --plateCast:#00001c;  /* 玻璃投影 .castShadow / .castShadowLeg：ROE / 红皮 / 蓝皮同值，EVA05 单独覆盖 */
+  --plateRim:rgba(160,175,255,.28);   /* .prim 描边 */
+  /* 分界彩条 */
+  --glineBg:linear-gradient(90deg,#ff7ccf,#b17cff 60%,#7a8cff);
+  --glineSh:0 0 7px rgba(200,120,255,.55);
+  /* 按钮 / DANGER / 裏コード 共用的浅蓝玻璃底 */
+  --panelBlue:linear-gradient(180deg,rgba(146,174,232,.76),rgba(100,124,194,.84));
+  /* 按钮底色：--btnOnBg 给选中档位，--powerOnBg 单独给主電源（ROE 同色、蓝滤镜不同，故不合并） */
+  --boxBg:linear-gradient(180deg,rgba(128,160,230,.5),rgba(78,102,178,.58));
+  --btnOnBg:linear-gradient(168deg,rgba(150,180,242,.92),rgba(108,142,216,.92));
+  --powerOnBg:var(--btnOnBg);
+  --btnOffBg:linear-gradient(180deg,rgba(150,178,235,.8),rgba(104,128,200,.86));
+  /* 标题：jp/ato 一档、en 一档（ROE 基础态两者不同值） */
+  --titleC:#f4f6ff;
+  --titleSh:0 0 6px rgba(170,195,255,.6),2px 3px 1px rgba(0,0,0,.95);
+  --titleEnC:#dde3f7;
+  --titleEnSh:none;
+  /* 倒计时点亮的发光 / 点色：默认红；红皮在 19 章、蓝滤镜在 20 章各覆盖变量 */
+  --cdBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(255,30,60,.55)) drop-shadow(0 0 16px rgba(255,10,40,.3));
+  --cdGlow:0 0 7px rgba(255,35,65,.75),2px 3px 0 rgba(8,0,30,.75);
+  --cdDot:#ff1e3a;   /* 与 .seg 的 gSegR 同一档红 */
 }
-/* #barH 是 <defs> 里的原型，会被每个 <use> 复制一份，这里的光晕是叠加出来的，
-   删掉会让那几条横刻度暗一档，所以保留 */
+/* #barH 是 <defs> 里的原型，每个 <use> 各复制一份，光晕按实例叠加 */
 body.roe:not(.beast) #barH{filter:var(--tkG)}
 body.roe:not(.beast) .cut{stroke:var(--tkC);filter:var(--tkG)}
-/* 断电时不亮：衬底刻度(.bk) 与斜槽那 4 根短切线(.cut) 在 EOE 里本来是黑的（等于看不见），
-   ROE 不能因为改了配色就把它们点亮 —— 跟着 .pw 走，通电后才有 */
+/* 断电不亮：.bk 衬底刻度与 .cut 斜槽短切线跟着 .pw 走（这两样在 EOE 里本来就是黑的） */
 body.roe:not(.pw) .bk,
 body.roe:not(.pw) .cut{opacity:0}
 
-body.roe .gradbar{background:linear-gradient(180deg,#7df0ff,#2ab0ec 55%,#2f6fe6);box-shadow:0 0 10px rgba(60,200,255,.65),0 0 24px rgba(40,140,255,.35)}
-body.roe .gline{background:linear-gradient(90deg,#ff7ccf,#b17cff 60%,#7a8cff);box-shadow:0 0 7px rgba(200,120,255,.55)}
-/* 告急 / 獣化的红档在 19 章统一给（同一条规则管两个状态），这里只留蓝档 */
+/* ── 装甲槽位消费：19 / 20 / 21 章只负责填值 ────────────────
+   ⛔ 主面板与右下底板共用 #panelBody 这一份填充，不能拆成两条规则。 */
+body.roe #gPanel .gp0{stop-color:var(--plateTop)}
+body.roe #gPanel .gp1{stop-color:var(--plateMid)}
+body.roe #gPanel .gp2{stop-color:var(--plateBot)}
+body.roe .castShadow,
+body.roe .castShadowLeg{fill:var(--plateCast)}
+body.roe .prim{stroke:var(--plateRim)}
+
+body.roe .gline{background:var(--glineBg);box-shadow:var(--glineSh)}
 
 .glow{transition:color .35s}
-body.roe .jpL,body.roe .atoL{color:#f4f6ff;text-shadow:0 0 6px rgba(170,195,255,.6),2px 3px 1px rgba(0,0,0,.95)}
-body.roe .enL{color:#dde3f7;text-shadow:none}
-
+body.roe .titlejp,body.roe .titleato{color:var(--titleC);text-shadow:var(--titleSh)}
+body.roe .titleen{color:var(--titleEnC);text-shadow:var(--titleEnSh)}
 
 body.roe .seg{fill:url(#gSegW);stroke:rgba(255,255,255,.45);stroke-width:.6;stroke-linejoin:round}
 body.roe .dot{background:#f4f7ff}
-body.roe .seg-wrap.live .digit.cd{--seg-bloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(255,30,60,.55)) drop-shadow(0 0 16px rgba(255,10,40,.3))}
-body.roe.danger .seg-wrap.live .digit.cd{--seg-bloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 6px rgba(255,40,60,.85)) drop-shadow(0 0 22px rgba(255,10,40,.5))}
-/* 倒计时点亮：点也跟着转红（与 .seg 的 gSegR 同一档红） */
-body.roe .seg-wrap.live .dot.cd{
-  --seg-glow:0 0 7px rgba(255,35,65,.75),2px 3px 0 rgba(8,0,30,.75);
-  background:#ff1e3a;
-}
-body.roe .seg-wrap.live .cd .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
-body.roe.zero:not(.clk) .jpL,
-body.roe.zero:not(.clk) .enL,
-body.roe.zero:not(.clk) .atoL{animation:none}
+body.roe .segwrap.live .digit.cd{filter:var(--cdBloom)}
+body.roe .segwrap.live .dot.cd{--segGlow:var(--cdGlow);background:var(--cdDot)}
+body.roe .segwrap.live .cd .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
+body.roe.zero:not(.clk) .titlejp,
+body.roe.zero:not(.clk) .titleen,
+body.roe.zero:not(.clk) .titleato{animation:none}
 @keyframes zeroSeg{0%{opacity:1}20%{opacity:1}20.01%{opacity:0}100%{opacity:0}}
-body.roe.zero:not(.clk) .seg-wrap{animation:zeroSeg .39s steps(1) infinite}
+body.roe.zero:not(.clk) .segwrap{animation:zeroSeg .39s steps(1) infinite}
 body.roe.zero:not(.clk) .seg:not(.on){opacity:0}
 
-body.roe .box,body.roe .cell,body.roe .danger-cell,body.roe .subbox{
-  isolation:isolate;border-style:solid;border-width:2px;border-radius:3px;text-shadow:none;
+body.roe .box,body.roe .cell,body.roe .dangercell,body.roe .subbox{
+  isolation:isolate;border-style:solid;border-width:2px;text-shadow:none;
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
+
+/* 隐藏上侧与斜槽四角的青色刻度（g.cy 第 1/2 与 19–22）、按钮行上下的衬底刻度（g.bk 第 28–34） */
+body.roe .cy>use:is(:nth-child(1),:nth-child(2),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22)){display:none}
+body.roe .bk>use:nth-child(n+28):nth-child(-n+34){display:none}
 
 /* ══════════════════════════════════════════════════════════════
    18 ROE 立体与按钮（抬起 / 平贴 / 告急 / 归零）
@@ -557,13 +603,13 @@ body.roe .box,body.roe .cell,body.roe .danger-cell,body.roe .subbox{
    · 抬起 = 一道硬侧壁当厚度 + 接触投影 + 环境遮蔽
    · 「内部 / 外部」= 选中的抬、另一块平贴
    · 「主電源」= 通电(:not(.off))抬；断电(.off) 平贴
-   · 「DANGER」= 内部 + 倒计时（.on）抬；外部 / 予備 平贴；
-                 告急时继续抬着闪底；獣化时抬 + 抖 + 消失/出现
+   · 「DANGER」= .on（内部 + 倒计时）只负责点亮，本体平贴；外部 / 予備 平贴且不显示文字；
+                 抬起来自 .boot（开机瞬闪）/ .raised（灭灯那 60ms）/ .danger+.on / .beast / .zero
    · 「裏コード」= 獣化激活时才抬起并转红，平时平贴
    ──────────────────────────────────────────────────────────── */
 body.roe .box{
   border-color:var(--btnRim);
-  background:linear-gradient(180deg,rgba(128,160,230,.5),rgba(78,102,178,.58));
+  background:var(--boxBg);
   color:#cfe0ff;
   box-shadow:none;
   text-shadow:0 0 9px rgba(150,182,250,.62),0 0 24px rgba(96,132,235,.38),0 0 56px rgba(70,105,225,.18);
@@ -575,7 +621,7 @@ body.roe .box{
    不造厚度、不描黑边，仍能和背后甲板分开 */
 body.roe .mode,
 body.roe .powerbox,
-body.roe .danger-cell,
+body.roe .dangercell,
 body.roe .subbox{
   --wall:0 0 0 0 rgba(0,0,0,0);
   transform:none;
@@ -584,10 +630,10 @@ body.roe .subbox{
 }
 
 /* 抬起：生效的档位 / 通电的主電源 / 激活的裏コード
-   —— 一道硬侧壁当厚度，其余柔化 */
+   —— 硬侧壁当厚度，接触影与环境遮蔽为零 */
 body.roe .mode.active,
 body.roe .powerbox:not(.off),
-body.roe .danger-cell.raised,
+body.roe .dangercell.raised,
 body.roe.beast .subbox{
   --wall:var(--wallUp);
   transform:var(--lift);
@@ -595,40 +641,55 @@ body.roe.beast .subbox{
   box-shadow:var(--wall);
 }
 
-/* DANGER 开关的开机瞬闪：抬起 → 落回 → 最后 7 秒再进警戒
-   · 乱码一开始就抬起并点亮（.boot），一路亮到 4:59:80
-   · 4:59:80 灭灯但还抬着，4:59:74 才落回甲板(参考剧场版破)
-   · 剩 7 秒（body.danger）才回到原来的「抬着闪底」
-   ★ .on 本身不再抬起：抬起只由 .boot / .raised / .danger / .beast / .zero 决定 */
-body.roe .danger-cell.on{
+/* DANGER 开机瞬闪：乱码起就抬起点亮(.boot) → 4:59:80 灭灯 → 4:59:74 落回 → 剩 7 秒再抬。
+   ⛔ .on 本身不抬起：抬起只由 .boot / .raised / .danger / .beast / .zero 决定 */
+body.roe .dangercell.on{
   transition:transform .26s cubic-bezier(.55,0,.85,.3),box-shadow .26s,
              border-color .26s,color .18s;
 }
-body.roe .danger-cell.boot{
-  /* 红板就得配红壁，蓝壁会露馅（和告急态同一套厚度） */
-  --wall:var(--wallRedUp);
+body.roe .dangercell.boot{
   transform:var(--lift);
-  border-color:rgba(255,120,135,.62);
-  box-shadow:var(--wall);
-  color:#ff3a4c;
-  text-shadow:var(--dstkGlow);
   transition:transform .18s cubic-bezier(.2,1.5,.4,1),box-shadow .18s,
              border-color .18s,color .18s;
 }
-body.roe .danger-cell.boot::before{
+body.roe .dangercell.boot::before{
+  /* 点亮要.boot 只维持到 4:59:80，回落走 .3s 渐变 */
+  transition:background .1s linear,border-color .1s linear,box-shadow .18s;
+}
+/* 红档：开机瞬闪 / 告急 / 獣化 / EVA05 */
+body.roe .dangercell.redboot{
+  --wall:var(--wallRedUp);
+  border-color:rgba(255,120,135,.62);
+  color:#ff3a4c;
+  text-shadow:var(--dstkGlow);
+  box-shadow:var(--wall);
+}
+body.roe .dangercell.redboot::before{
   border-color:rgba(255,120,135,.62);
   background:var(--subBg);
   box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
-  /* 点亮要「啪」地一下（0.4s 窗口里没时间让它慢慢染红），回落仍走 .3s 渐变 */
-  transition:background .1s linear,border-color .1s linear,box-shadow .18s;
 }
-body.roe .mode.active,
-body.roe .powerbox:not(.off){
-  background:linear-gradient(168deg,rgba(150,180,242,.92),rgba(108,142,216,.92));
+/* 蓝档：ROE 点内部 */
+body.roe .dangercell.blueboot{
+  --wall:var(--wallUp);
+  border-color:rgba(198,218,255,.46);
+  color:#ff3a4c;
+  text-shadow:none;
+  box-shadow:var(--wall);
+}
+body.roe .dangercell.blueboot::before{
+  border-color:var(--btnRim);
+  background:var(--panelBlue);
+  box-shadow:var(--wall);
 }
 body.roe .mode.active{
+  background:var(--btnOnBg);
   color:#e8102c;
   text-shadow:0 0 9px rgba(255,40,60,.45),0 0 24px rgba(255,24,44,.28),0 0 56px rgba(255,10,32,.14);
+}
+/* 主電源自己一档底色：ROE 与上面同值，蓝滤镜下两者不同 */
+body.roe .powerbox:not(.off){
+  background:var(--powerOnBg);
 }
 body.roe .powerbox:not(.off) .jp,
 body.roe .powerbox:not(.off) .en{opacity:.96}
@@ -643,27 +704,27 @@ body.roe.beast .subbox:active{
   box-shadow:var(--wall);
 }
 
-/* 予備 / 外部 是同一块按钮（文案随状态切换）：ROE 下激活时走白字白光，
-   红色只留给「内部」和告急系统；獣化那套红字不动（:not(.beast)）。
-   用 ID 提权，才能压过上面那条 .mode.active 的红字与下面各条的整组改写 */
+/* 予備/外部 是同一块按钮：ROE 激活时白字白光，红色只给内部与告急（獣化那套红字不动）。
+   ⛔ 用 ID 提权才压得过上面 .mode.active 的红字与下面各条的整组改写 */
 body.roe:not(.beast) #modeExternal.active{
   color:#f4f8ff;
-  text-shadow:0 0 9px rgba(232,242,255,.66),0 0 24px rgba(184,208,255,.42),0 0 56px rgba(142,176,255,.22);
+  text-shadow:0 0 5px rgba(232,242,255,.5),0 0 24px rgba(184,208,255,.55),0 0 56px rgba(142,176,255,.3);
 }
 body.roe.zero:not(.clk):not(.beast) #modeExternal.active{
-  text-shadow:0 0 7px rgba(232,242,255,.5),0 0 18px rgba(184,208,255,.28);
+  text-shadow:0 0 5px rgba(232,242,255,.5),0 0 18px rgba(184,208,255,.28);
 }
+
 body.roe .mode.inactive:not(.dead){
   opacity:1;color:#b3c9f0;
-  text-shadow:0 0 9px rgba(150,182,250,.31),0 0 24px rgba(96,132,235,.19),0 0 56px rgba(70,105,225,.1);
-  background:linear-gradient(180deg,rgba(150,178,235,.8),rgba(104,128,200,.86));
+  text-shadow:0 0 5px rgba(150,182,250,.3),0 0 24px rgba(96,132,235,.2),0 0 56px rgba(70,105,225,.1);
+  background:var(--btnOffBg);
 }
 /* 归零：字光同样收一档（与 EOE 的 zero 规则同比例） */
 body.roe.zero:not(.clk) .mode.active{
-  text-shadow:0 0 7px rgba(255,40,60,.6),0 0 18px rgba(255,24,44,.3),0 0 38px rgba(255,10,32,.12);
+  text-shadow:0 0 5px rgba(255,40,60,.6),0 0 18px rgba(255,24,44,.3),0 0 38px rgba(255,10,32,.12);
 }
 body.roe.zero:not(.clk) .mode.inactive{
-  text-shadow:0 0 7px rgba(150,182,250,.22),0 0 18px rgba(96,132,235,.12);
+  text-shadow:0 0 5px rgba(150,182,250,.22),0 0 18px rgba(96,132,235,.12);
 }
 body.roe .mode.inactive .zebra{opacity:0}
 
@@ -676,13 +737,12 @@ body.roe .cell:hover{filter:brightness(1.1)}
 body.roe .cell .txt{transition:color .2s}
 body.roe .cell.sel .txt{color:#ff2a42}
 
-/* DANGER：抬起与否只由 .on / .beast 决定（见上面的厚度规则），这里只管材质：
-   · 常态（内部倒计时、告急）→ 只闪底色，不闪文字，厚度一直在，不压回去
-   · 裏コード 模式 → 抬起 + 整块警报闪（dAlert，节奏取自参考 GIF）
-
-   ★ 材质整体挂在 ::before 这块「底板」上，元素本身只留排版 + 抖动：
-     底板可以整块闪没，文字 .dstk 压在底板之上（z-index 1），永不跟着消失。 */
-body.roe .danger-cell{
+/* DANGER：抬起只由 .on / .beast 决定（见上面的厚度规则），这里只管材质 ——
+   常态只闪底色，裏コード 整块警报闪。材质全挂在 ::before 底板上，元素本体只留排版 + 抖动，
+   文字 .dstk 压在底板之上(z-index 1)，永不跟着消失。
+   ⛔ 三条 !important 不能删：.boot / .raised / dAlert 会给本体上 border + shadow，
+     删了元素上多一圈实心边框。视觉必须只由 ::before 提供。 */
+body.roe .dangercell{
   background:none!important;
   border-color:transparent!important;
   box-shadow:none!important;
@@ -692,42 +752,43 @@ body.roe .danger-cell{
   transition:transform .26s cubic-bezier(.2,1.45,.4,1),color .3s;
 }
 /* 底板：inset:-2px 正好补回被让出来的 2px 边框，尺寸与原按钮一致 */
-body.roe .danger-cell::before{
+body.roe .dangercell::before{
   content:"";position:absolute;inset:-2px;z-index:0;
   border:2px solid var(--btnRim);border-radius:inherit;
-  background:linear-gradient(180deg,rgba(146,174,232,.76),rgba(100,124,194,.84));
+  background:var(--panelBlue);
   box-shadow:var(--wall);
   pointer-events:none;
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   transition:background .3s,border-color .3s,box-shadow .26s,opacity .2s;
 }
-body.roe .danger-cell:not(.on){opacity:1}
-body.roe .danger-cell .dstk{position:relative;z-index:1;opacity:0;transition:opacity .2s}
+body.roe .dangercell:not(.on){opacity:1}
+body.roe .dangercell .dstk{position:relative;z-index:1;opacity:0;transition:opacity .2s}
 /* 点亮（开机瞬闪 / 告急 / 獣化）时才显示文字 */
-body.roe .danger-cell.boot .dstk,
-body.roe.danger .danger-cell .dstk,
-body.roe.beast .danger-cell .dstk{opacity:1}
-body.roe:not(.danger):not(.beast) .danger-cell.on{animation:none}
+body.roe .dangercell.boot .dstk,
+body.roe.danger .dangercell .dstk,
+body.roe.beast .dangercell .dstk{opacity:1}
+/* ⛔ dStkJit 只给獣化：普通 ROE 的开机瞬闪 / 告急 / 归零一律不抖 */
+body.roe.beast .dangercell .dstk{animation:dStkJit .88s steps(1,end) infinite}
+body.roe:not(.danger):not(.beast) .dangercell.on{animation:none}
 
-body.roe.beast .danger-cell,
-body.roe.danger .danger-cell.on{
+body.roe.beast .dangercell,
+body.roe.danger .dangercell.on{
   color:#ff3a4c;text-shadow:var(--dstkGlow);
 }
-body.roe.danger .danger-cell.on::before{
+body.roe.danger .dangercell.on::before{
   border-color:rgba(255,120,135,.62);
-  background:linear-gradient(180deg,#3b0712,#1d0309);
+  background:#2b050e;   /* 纯色 */
   animation:dPulse .45s steps(1) infinite;
 }
 /* 告急态：厚度也换成暗红 */
-body.roe.danger .danger-cell.on{
+body.roe.danger .dangercell.on{
   transform:var(--lift);   /* 抬起改由这里与 .boot 负责，.on 本身是平贴的 */
   --wall:var(--wallRedUp);
 }
-/* 裏コード：整块 dAlert 警报闪（替代原来的 dJit + dHide + dPulse 三频叠加）
-   （.on 那一条选择器必须写上，否则会被上面 .danger .danger-cell.on 压过去）
-   ★ 文字与底板一起压暗到 .43，不会整块消失 */
-body.roe.beast .danger-cell,
-body.roe.beast .danger-cell.on{
+/* 裏コード：整块 dAlert 警报闪（文字与底板一起压暗到 .43，不会整块消失）。
+   ⛔ .on 那条选择器必须写上，否则会被上面 .danger .dangercell.on 压过去 */
+body.roe.beast .dangercell,
+body.roe.beast .dangercell.on{
   --wall:var(--wallRed);
   transform:var(--lift);   /* 减少动效时 dAlert 被关掉，靠这条保持抬起 */
   box-shadow:var(--wall);
@@ -736,27 +797,39 @@ body.roe.beast .danger-cell.on{
   --gMid:0 0 8px rgba(255,40,60,.6),0 0 20px rgba(255,20,45,.35);
   --gOff:0 0 5px rgba(255,40,60,.3);
 }
-body.roe.beast .danger-cell::before{
-  /* 獣化「单独」成立时：底板自己不动，明暗全交给元素本体的 dAlert（.88s 逐帧警报闪）。 */
-  animation:none;
+body.roe.beast .dangercell::before{
+  /* 獣化底板：与 dAlert 同周期，最暗后一帧全透明消失，再最暗后一帧回来。 */
+  animation:dVanish .88s steps(1,end) infinite;
   background:var(--subBg);
   border-color:rgba(255,140,152,.72);
   box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
 }
 
-/* 归零（非獣化）：断电前最后一相 —— DANGER 保持抬起，但整块不再跟着方波闪
-   （元素本体与 ::before 底板一起停，文字 .dstk 压在上面，跟着静下来） */
-body.roe.zero:not(.clk):not(.beast) .danger-cell,
-body.roe.zero:not(.clk):not(.beast) .danger-cell.on,
-body.roe.zero:not(.clk):not(.beast) .danger-cell::before{animation:none}
+/* 归零（非獣化）：DANGER 抬起（厚度见下条），本体与 ::before 底板一起停，文字 .dstk 跟着静下来 */
+body.roe.zero:not(.clk):not(.beast) .dangercell,
+body.roe.zero:not(.clk):not(.beast) .dangercell.on,
+body.roe.zero:not(.clk):not(.beast) .dangercell::before{animation:none}
 /* 獣化归零：底板照旧跟方波闪 */
-body.roe.zero:not(.clk).beast .danger-cell::before{animation:zeroA .39s steps(1) infinite}
-/* 抬起的厚度：非告急走蓝壁；告急那支由上面 744 的 --wallRedUp 负责
-   （獣化 / 告急两种情况下红板必须配红壁，所以都要排除） */
-body.roe.zero:not(.clk):not(.beast):not(.danger) .danger-cell.on{
+body.roe.zero:not(.clk).beast .dangercell::before{animation:zeroA .39s steps(1) infinite}
+/* 抬起状态：硬侧壁厚度 + 位移 var(--lift) */
+body.roe.zero:not(.clk):not(.beast):not(.danger) .dangercell.on{
   --wall:var(--wallUp);
   transform:var(--lift);
   box-shadow:var(--wall);
+}
+/* 归零红板：ROE 归零 DANGER 用纯色红底；獣化 / 蓝 / EVA05 各有自己的底色 */
+body.roe.zero:not(.clk):not(.beast):not(.blue):not(.eva05) .dangercell::before{
+  background:var(--subBg);
+  border-color:rgba(230,140,158,.62);
+}
+body.roe.zero:not(.clk):not(.beast):not(.danger):not(.blue):not(.eva05) .dangercell.on{
+  --wall:var(--wallRedUp);
+  box-shadow:var(--wall);
+}
+body.roe.zero:not(.clk):not(.beast):not(.danger):not(.blue):not(.eva05) .dangercell .dstk{
+  opacity:1;
+  color:#ff3a4c;
+  text-shadow:0 0 9px rgba(255,60,80,.5),0 0 24px rgba(255,40,60,.3);
 }
 
 @keyframes dPulse{
@@ -766,32 +839,51 @@ body.roe.zero:not(.clk):not(.beast):not(.danger) .danger-cell.on{
     box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
   }
   50%,100%{
-    background:linear-gradient(180deg,#25040c,#0b0104);
+    background:#18030a;   /* 纯色 */
     border-color:rgba(255,120,135,.22);
     box-shadow:var(--wall);
   }
 }
-/* 獣化 DANGER 警报闪（逐帧实测 GIF：21 帧 / 880ms 一轮，无缝循环）
-   · 常亮 560ms → 抽搐段 320ms → 回常亮
-   · 抽搐段：半暗(40) 亮(40) 灭(80) 亮(40) 灭(40) 亮(40) 半暗(40)——不是等长的 on/off
-   · 「灭」不是全黑：整块（底板+文字）压到约 .43，暗红底光仍在
-   · 发光一直是红色，没有泛白；抽搐段带 1~2px 抖动，常亮段静止
-   · steps(1,end)：每个关键帧保持到下一个关键帧，等价于 GIF 的逐帧跳变 */
+/* 獣化 DANGER dAlert 21 帧 / 880ms 一轮（帧点对齐 GIF 实测）
+   · 0–240ms 稳定亮 → 抽搐段 240–560ms → 560–880ms 稳定亮
+   · 抽搐段 = 半暗40 亮40 灭80 亮40 灭40 亮40 半暗40；「灭」压到 .43 不是全黑。
+   steps(1,end) = 每帧保持到下一帧。 */
 @keyframes dAlert{
-  0%     {opacity:.68;--dGlow:var(--gMid);transform:translate(0,-4px)}
-  4.55%  {opacity:.92;--dGlow:var(--gOn); transform:translate(-2px,-2px)}
-  9.09%  {opacity:.43;--dGlow:var(--gOff);transform:translate(0,-4px)}
-  18.18% {opacity:.92;--dGlow:var(--gOn); transform:translate(-2px,-2px)}
-  22.73% {opacity:.43;--dGlow:var(--gOff);transform:translate(0,-4px)}
-  27.27% {opacity:1;  --dGlow:var(--gOn); transform:var(--lift)}
-  31.82% {opacity:.8; --dGlow:var(--gMid);transform:var(--lift)}
-  36.36%,100%{opacity:1;--dGlow:var(--gOn);transform:var(--lift)}
+  0%,27.26%{opacity:1;--dGlow:var(--gOn);transform:var(--lift)}
+  27.27% {opacity:.68;--dGlow:var(--gMid);transform:var(--lift)}
+  31.82% {opacity:.92;--dGlow:var(--gOn); transform:var(--lift)}
+  36.36% {opacity:.43;--dGlow:var(--gOff);transform:var(--lift)}
+  45.45% {opacity:.92;--dGlow:var(--gOn); transform:var(--lift)}
+  50%    {opacity:.43;--dGlow:var(--gOff);transform:var(--lift)}
+  54.55% {opacity:1;  --dGlow:var(--gOn); transform:var(--lift)}
+  59.09% {opacity:.8; --dGlow:var(--gMid);transform:var(--lift)}
+  63.64%,100%{opacity:1;--dGlow:var(--gOn);transform:var(--lift)}
+}
+/* 文字单独抖：按钮本体与底板保持 lift 静止，只让 DANGER EMERGENCY 位移。 */
+/* 上下 1 次、斜向 2 次；斜向帧压在两段消失帧上，文字在按钮消失时保持斜向位移。 */
+@keyframes dStkJit{
+  0%,27.26%{transform:translate(0,0)}
+  27.27% {transform:translate(0,-2px)}      /* 上下 1 */
+  31.82% {transform:translate(0,0)}
+  36.36% {transform:translate(-4px,-2px)}   /* 斜向 1（消失帧） */
+  45.45% {transform:translate(0,0)}
+  50%    {transform:translate(-4px,-2px)}   /* 斜向 2（消失帧） */
+  54.55%,100%{transform:translate(0,0)}
+}
+/* 獣化底板消失：与 dAlert 的两个全暗帧对齐（320–400ms 长帧 / 440–480ms）。
+   steps(1,end) 区间取起点值，文字与抬起位置都保留。 */
+@keyframes dVanish{
+  0%,36.35%{opacity:1}
+  36.36%,45.44%{opacity:0}
+  45.45%,49.99%{opacity:1}
+  50%,54.54%{opacity:0}
+  54.55%,100%{opacity:1}
 }
 
-/* 裏コード：未激活时与 DANGER 同材质同底色（都平贴），
+/* 裏コード：未激活时与 DANGER 同材质同底色，
    只有獣化被打开后才抬起并转成红色 */
 body.roe .subbox{
-  background:linear-gradient(180deg,rgba(146,174,232,.76),rgba(100,124,194,.84));
+  background:var(--panelBlue);
   color:#dbe6f8;
   text-shadow:0 0 9px rgba(214,228,255,.45),0 0 24px rgba(150,172,232,.24),0 0 56px rgba(120,150,230,.12);
   -webkit-backdrop-filter:none;backdrop-filter:none;
@@ -809,51 +901,44 @@ body.roe.beast .subbox{
 }
 body.roe .subbox:hover{filter:brightness(1.1)}
 
+/* === upstream/src/css/red.css === */
 /* ══════════════════════════════════════════════════════════════
-   19 红皮 Red Skin（body.roe.beast / body.roe.danger）
+   19 Red Skin（body.roe.beast / body.roe.danger）
    ──────────────────────────────────────────────────────────────
-   裏コード（獣化）与告急（倒计时最后 7 秒）贴的是同一套红：同色、同材质、
-   同厚度。所以「颜色」只在这里写一份，选择器统一挂 :is(.beast,.danger)
-   同时认两个状态：
-       beast  → 裏コード           danger → 最后 7 秒
-   19a 只留獣化独有的动效与花屏；原先逐条复制的那份红（旧 19b）已整节删除。
-   ★ 本节一律不写 animation —— 唯一例外是「关掉」pulse 呼吸（见按钮那节），
-     免得和 19a 的帧动画叠在一起。改一个红值 ⇒ 只改这里，两状态同步生效。
-   ══════════════════════════════════════════════════════════════ */
-body{
-  --rb3:linear-gradient(180deg,#0a0206 0 48px,transparent 48px) 0 0/1500px 600px no-repeat,
-        linear-gradient(to top right,#ff3a2a 0,#ff1c28 30%,#f01430 50%,#c80c28 68%,#7c0818 85%,#3c0310 100%) 200px 0/1300px 600px no-repeat;
+   19a 只留獣化独有的动效；本节不写 animation（唯一例外是关掉 pulse 呼吸）。
+   ⛔ 优先级就写在本节选择器里：每条都带 :where(:not(.blue))，蓝滤镜在场即整节失效。
+     :where() 权重为 0，所以加了它特异性不变；别删它改用章节位置来压。
+     新增红滤镜规则照这个格式写，19a 的动效不参与配色优先级、不必带。 */
+body.roe:is(.beast,.danger):where(:not(.blue)){
+  --rb3:linear-gradient(180deg,#0a0206 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#ff3a2a 0,#ff1c28 30%,#f01430 50%,#c80c28 68%,#7c0818 85%,#3c0310 100%) var(--rbMain);
 }
 .charge.red{background:var(--rb3);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .35s ease}
 /* 獣化图层：两张 canvas 与那张静态坏块 SVG 共用同一套铺满 + 淡入 */
-.fx,.fx-fixed{position:absolute;inset:0;width:1500px;height:600px;pointer-events:none;opacity:0;transition:opacity .2s}
-body.beast .fx,body.beast .fx-fixed{opacity:1}
-/* 非獣化时直接移出渲染树：仅靠 opacity:0 时 WebView2(GPU 合成)曾出现
-   静态坏块层未被重绘、残留在渐变背景上的问题（1.2.1 修复）。
-   display:none 是布局级移除，任何合成路径都无法再把它画到屏幕上。 */
-body:not(.beast) :is(.fx,.fx-fixed){display:none}
-.pShadow,.pWall,.pWall2{transition:fill .35s}
+.fx,.fxfixed{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);pointer-events:none;opacity:0;transition:opacity .2s}
+body.beast .fx,body.beast .fxfixed{opacity:1}
 
 /* ── 背景：整屏红滤镜（同一支 --rb3） ─────────────────────── */
-body.beast .charge.red,
-body.roe.danger .charge.red{opacity:1}
+body.beast:where(:not(.blue)) .charge.red,
+body.roe.danger:where(:not(.blue)) .charge.red{opacity:1}
 
 /* ── 背景内衬 ─────────────────────────────────────────────── */
-body.roe:is(.beast,.danger) :is(.inner,.leftbezel,.leftbar){background:#0b0207}
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.inner,.leftbezel,.leftbar){background:#0b0207}
 
-/* ★ 红皮：一个 :is() 同时认「裏コード / 最后 7 秒」，整套红只写一份。
-   下面这条只赋变量，其余是平铺规则 —— 不用 CSS 嵌套，免依赖 Chrome ≥120。 */
-body.roe:is(.beast,.danger){
+/* 一个 :is() 同时认獣化 / 告急，整套红只写一份。本节用平铺规则，不用 CSS 嵌套（免依赖 Chrome ≥120）。 */
+body.roe:is(.beast,.danger):where(:not(.blue)){
   /* ── 配色槽位：只赋值，规则本身在 17 章共用 ───────────────── */
+  /* 文字两档：--redTx 主文字 / --redTxDim 亮一档 / --redSh 共用字光 */
+  --redTx:#ff3a4c; --redTxDim:#ff6a76; --redSh:0 0 8px rgba(255,30,50,.75);
+  --txC:var(--redTx); --txSh:var(--redSh);
   --cyan:#ffd6da;
   --tkC:var(--cyan);
   --tkG:drop-shadow(0 0 3px rgba(255,120,130,.8));
   --glassV:rgba(150,16,34,.5);
   --rimW:rgba(255,120,130,.3);
-  --seg-glow:0 0 7px rgba(255,35,65,.7),2px 3px 0 rgba(40,0,10,.6);
-  --seg-bloom:drop-shadow(2px 3px 1px rgba(40,0,10,.6)) drop-shadow(0 0 5px rgba(255,40,70,.55)) drop-shadow(0 0 14px rgba(255,10,40,.28));
-  /* tkGlow / tkT2Glow / cellTickGlow / bkGlow 在 17 章都是 var(--tkG)，
-     改 --tkG 即跟随；只有 --cyGlow 要更强一档，单独给值 */
+  --segGlow:0 0 7px rgba(255,35,65,.7),2px 3px 0 rgba(40,0,10,.6);
+  --segBloom:drop-shadow(2px 3px 1px rgba(40,0,10,.6)) drop-shadow(0 0 5px rgba(255,40,70,.55)) drop-shadow(0 0 14px rgba(255,10,40,.28));
+  /* tkGlow / tkT2Glow / cellTickGlow / bkGlow 一律 var(--tkG)；只有 --cyGlow 更强一档 */
   --tickC:#ff8a96;
   --tkT2:#ff8a96;
   --cyFill:#ff8a96;
@@ -866,121 +951,138 @@ body.roe:is(.beast,.danger){
   --bkFill:#ff8a96;
   /* 斜纹：只换第一色，第二色沿用 ROE 的 transparent */
   --zl:#ff3a4c;
+  /* 按钮底色（规则在 18 章）：红滤镜下 .mode.active 与 .powerbox 本来就同一条渐变 */
+  --btnOnBg:linear-gradient(168deg,rgba(255,86,98,.9),rgba(198,22,40,.9));
+  --powerOnBg:var(--btnOnBg);
+  --btnOffBg:linear-gradient(180deg,rgba(210,44,64,.55),rgba(132,18,38,.62));
   /* 提示条 */
   --hintC:#ff9aa4;
   --hintGlow:0 0 8px rgba(255,60,80,.5);
   --hintBg:rgba(26,4,10,.9);
   --hintRim:rgba(255,120,130,.45);
   --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(255,50,70,.22);
+  /* 装甲板槽位与分界彩条（消费规则在 17 章） */
+  --plateTop:#2a0a12; --plateMid:#34101a; --plateBot:#4e1222;
+  --plateD0:#16030a;
+  --plateRim:rgba(255,120,130,.28);
+  --glineBg:linear-gradient(90deg,#ff5a6a,#ff2030);
+  --glineSh:0 0 7px rgba(255,40,60,.6);
+  --titleC:#ff3a4c; --titleEnC:#ff3a4c;
+  --titleSh:2px 3px 1px rgba(0,0,0,.98),0 0 8px rgba(255,30,50,.55),0 0 22px rgba(255,20,40,.22);
+  --titleEnSh:var(--titleSh);
+  /* 倒计时点亮段：红档覆盖 17 章的默认 --cdBloom */
+  --cdBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 6px rgba(255,40,60,.85)) drop-shadow(0 0 22px rgba(255,10,40,.5));
+  /* 未选中档位与「告急 × 归零」补丁共用的三层红光 */
+  --redInkGlow:0 0 9px rgba(255,70,90,.5),0 0 24px rgba(255,30,50,.28),0 0 56px rgba(255,10,30,.14);
 }
 
-/* ── 装甲板：三档渐变 + 侧壁 / 描边 / 底色 ─────────────────── */
-body.roe:is(.beast,.danger) #gPanel stop:nth-child(1){stop-color:#2a0a12}
-body.roe:is(.beast,.danger) #gPanel stop:nth-child(2){stop-color:#34101a}
-body.roe:is(.beast,.danger) #gPanel stop:nth-child(3){stop-color:#4e1222}
-body.roe:is(.beast,.danger) .pShadow{fill:#3a0610}
-body.roe:is(.beast,.danger) .pWall{fill:#3a0612}
-body.roe:is(.beast,.danger) .pWall2{fill:#6a0f1e}
-body.roe:is(.beast,.danger) .pRim{stroke:rgba(255,120,130,.28)}
-body.roe:is(.beast,.danger) .deco .blk0{fill:#16030a}
-
-/* 补缝 / 右下侧壁 / 落影：不换成同一档红，拐角处就是硬切 */
-body.roe:is(.beast,.danger) .baseShade line{stroke:rgba(255,120,130,.28)}
-body.roe:is(.beast,.danger) #gSeamX .s0{stop-color:#6a0f1e}
-body.roe:is(.beast,.danger) #gSeamX .s1{stop-color:#3a0612}
-body.roe:is(.beast,.danger) #gSeamX .s2{stop-color:#16030a}
-body.roe:is(.beast,.danger) .blk0Cast .b0s{fill:#3a0610}
-body.roe:is(.beast,.danger) .blk0Cast .b0w{fill:#3a0612}
-body.roe:is(.beast,.danger) .blk0Cast .b0w2{fill:#6a0f1e}
-
-/* 只有 DANGER / 裏コード 那一行的四根（x 1303/1307/1398/1402）留在红：
-     .ye 整组转黑后它们正好落在红灯带旁边，跟着一起黑会断成一截。
-     颜色跟 .bk / .cy 同一支 #ff8a96，光晕也同一副 */
-body.roe:is(.beast,.danger) .ye>.yHot{fill:#ff8a96;filter:drop-shadow(0 0 3px rgba(255,120,130,.85))}
-body.roe:is(.beast,.danger) .gradbar{background:linear-gradient(180deg,#ff6a72,#c0182a);box-shadow:0 0 8px rgba(255,50,70,.45)}
-body.roe:is(.beast,.danger) .gline{background:linear-gradient(90deg,#ff5a6a,#ff2030);box-shadow:0 0 7px rgba(255,40,60,.6)}
+/* 只有 DANGER / 裏コード 那行的四根（x 1303/1307/1398/1402）留红：.ye 转黑后它们贴着红灯带，
+   跟着一起黑会断成一截。色值同 .bk / .cy 的 #ff8a96，光晕同理。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .ye>.yhot,
+body.roe.eva05 .ye>.yhot{fill:#ff8a96;filter:drop-shadow(0 0 3px rgba(255,120,130,.85))}
 
 /* ── 文字：一律 #ff3a4c ────────────────────────────────────── */
-/* ★ 标题必须单独一条：:is() 的权重取参数里最高的那个，把 .jpL 和 .mode .jp
-   混进同一个 :is() 会把单类那批抬到 (0,4,1)，反压下面标题的黑投影。 */
-body.roe:is(.beast,.danger) :is(.jpL,.enL,.atoL){
-  color:#ff3a4c !important;
-  /* 标题的投影是黑的，只让发光层转红（黑投影必须写在最前，否则被红晕糊成红色） */
-  text-shadow:2px 3px 1px rgba(0,0,0,.98),0 0 8px rgba(255,30,50,.55),0 0 22px rgba(255,20,40,.22) !important;
+/* ⛔ 标题不要并进这条 :is()：它取参数里最高的权重，混进 .mode .jp 会把单类那批抬到 (0,4,1)。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
 }
-body.roe:is(.beast,.danger) :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.danger-cell .dstk,.subbox .jp,.subbox .en1,.subbox .en2){
-  color:#ff3a4c !important;
-  text-shadow:0 0 8px rgba(255,30,50,.75) !important;
+/* ⛔ DANGER 文字单列：(0,3,1) 比 19a 的獣化补丁 (0,4,1) 低一档，补丁就不必靠章节位置去覆盖它。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .dstk{
+  color:var(--txC);
+  text-shadow:var(--txSh);
 }
 
 /* ── 数码管：全红（獣化的抖动在 19a，告急不加） ─────────────── */
-body.roe:is(.beast,.danger) .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
-body.roe:is(.beast,.danger) .dot{background:#ff1e3a}
-body.roe:is(.beast,.danger) .seg-wrap .digit .seg.hl{fill:url(#gSegR);stroke:#ffd2d8;stroke-width:1.6;filter:none}
+body.roe:is(.beast,.danger):where(:not(.blue)) .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
+body.roe:is(.beast,.danger):where(:not(.blue)) .dot{background:#ff1e3a}
+body.roe:is(.beast,.danger):where(:not(.blue)) .segwrap .digit .seg.hl{fill:url(#gSegR);stroke:#ffd2d8;stroke-width:1.6;filter:none}
 
 /* ── 按钮 ──────────────────────────────────────────────────── */
-body.roe:is(.beast,.danger) .box{
-  color:#ff6a76;
+body.roe:is(.beast,.danger):where(:not(.blue)) .box{
+  color:var(--redTxDim);
   text-shadow:0 0 9px rgba(255,90,110,.62),0 0 24px rgba(255,50,70,.38),0 0 56px rgba(255,30,50,.18);
 }
 
-/* 抬起的「内部 / 外部」与通电的「主電源」：红玻璃 + 暗红侧壁。
-     ★ 顺带停掉 pulse 呼吸 —— `animation:pulse 1.6s` 的 filter:brightness(1.1↔1.4)
-     会把整块按钮连文字光晕一起提亮，红底上就糊成一团光。
-     只停动画，材质 / 阴影全用现成的，不新增任何亮度值。 */
-body.roe:is(.beast,.danger) .mode.active,
-body.roe:is(.beast,.danger) .powerbox:not(.off){
+/* 抬起的内部/外部与通电的主電源：红玻璃 + 暗红硬侧壁。
+   ⛔ 顺带停掉 pulse 呼吸：animation:pulse 的 filter:brightness(1.1↔1.4) 会把文字光晕一起提亮，
+     红底上糊成一团光。只停动画，材质/阴影全用现成的。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active,
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){
   --wall:var(--wallRedSoft);
   border-color:rgba(255,180,190,.5);
-  background:linear-gradient(168deg,rgba(255,86,98,.9),rgba(198,22,40,.9));
   box-shadow:var(--wall);
   animation:none;
 }
-body.roe:is(.beast,.danger) .mode.active{color:#ff7580}
-body.roe:is(.beast,.danger) .powerbox:not(.off){color:#ff9aa4}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active{color:var(--redTxDim)}
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){color:var(--redTxDim)}
 
 /* 未点的那一块也要读作红色：底色转红、边框转红，而不是只剩字是红的 */
-body.roe:is(.beast,.danger) .mode.inactive{
-  color:#ff8b96;
-  background:linear-gradient(180deg,rgba(210,44,64,.55),rgba(132,18,38,.62));
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.inactive{
+  color:var(--redTxDim);
   border-color:rgba(255,130,142,.34);
-  text-shadow:0 0 9px rgba(255,70,90,.5),0 0 24px rgba(255,30,50,.28),0 0 56px rgba(255,10,30,.14);
+  text-shadow:var(--redInkGlow);
 }
 
-/* 斜纹跟字同色（--zl，予備 的白斜纹也压回红） */
-body.roe:is(.beast,.danger) .cell{color:#ff6a74}
-body.roe:is(.beast,.danger) .cell.sel .txt{color:#ff9aa4}
-body.roe:is(.beast,.danger).pw:not(.zero) :is(.cell[data-bar="2"],.cell[data-bar="3"]) .redbar{opacity:1}
+/* 功能格文字：比标题那档 #ff3a4c 亮一档 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .cell{color:var(--redTxDim)}
+body.roe:is(.beast,.danger):where(:not(.blue)).pw:not(.zero) :is(.cell[data-bar="2"],.cell[data-bar="3"]) .redbar{opacity:1}
+/* RACING 红条：獣化下从内部点击到定格结束保持不亮；定格结束后进入 1.3s 循环 */
+body.roe.beast:where(:not(.blue)):not(.zero):not(.cdrun).pw[data-mode="internal"] .cell[data-bar="3"] .redbar{opacity:0}
+body.roe.beast:where(:not(.blue)):not(.zero).cdrun.pw .cell[data-bar="3"] .redbar{
+  opacity:1;animation:racingCycle 1.3s steps(1,end) infinite;
+}
+@keyframes racingCycle{
+  0%       {opacity:1}
+  38.46%   {opacity:0}
+  46.15%   {opacity:1}
+  53.85%   {opacity:0}
+  61.54%,100%{opacity:1}
+}
 
 /* 裏コード：材质转红；「抬起」仍旧只属于獣化（见 18 章与 19a） */
-body.roe:is(.beast,.danger) .subbox{
+body.roe:is(.beast,.danger):where(:not(.blue)) .subbox{
   background:var(--subBg);
   border-color:rgba(255,140,152,.72);
-  color:#ff3a4c;
+  color:var(--redTx);
   text-shadow:var(--dstkGlow);
 }
 
-/* 告急 × 归零：18 章 `body.roe.zero:not(.clk) .mode.inactive` 会把字光再收一档，
-   它的特异性（0,5,1）正好压过红皮 —— 归零的暗相照样是红底，
-   所以按同一档红再钉一次（与复用前一致；獣化 × 归零仍走归零那档，没动）。 */
-body.roe.danger.zero:not(.clk) .mode.inactive{
-  text-shadow:0 0 9px rgba(255,70,90,.5),0 0 24px rgba(255,30,50,.28),0 0 56px rgba(255,10,30,.14);
+/* 告急 × 归零：18 章 `body.roe.zero:not(.clk) .mode.inactive`(0,5,1) 会压过红滤镜，
+   归零的暗相照样是红底，所以按同一档红再钉一次。 */
+body.roe.danger.zero:not(.clk):where(:not(.blue)) .mode.inactive{
+  text-shadow:var(--redInkGlow);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   19a 獣化 The Beast · 动效与花屏（body.roe.beast）
-   —— 颜色全在 19 章，这里只放「会动的东西」：
-      整屏亮度抖 / 标题字抖 / 数码管抖 / DANGER 警报闪 / 幽灵段 /
-      inactive 噪点 / 花屏与噪点图层。
-   ══════════════════════════════════════════════════════════════ */
-body.roe.beast:not(.zero) :is(.jpL,.enL,.atoL)>span{
+/* ── 磨砂亚克力：字光三层弥散，底板透光、边框柔化 ───────────────── */
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2),
+body.roe:is(.beast,.danger):where(:not(.blue)) .dstk{
+  text-shadow:0 0 4px rgba(255,70,90,.32),0 0 14px rgba(255,40,60,.22),0 0 34px rgba(255,20,40,.1)!important;
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .box{
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active,
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){
+  --btnOnBg:linear-gradient(168deg,rgba(255,110,125,.55),rgba(210,40,60,.62));
+  border-color:rgba(255,170,180,.35);
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.inactive{
+  --btnOffBg:linear-gradient(180deg,rgba(220,60,80,.35),rgba(140,25,45,.42));
+  border-color:rgba(255,140,150,.28);
+}
+
+/* ═══ 19a 獣化 The Beast · 动效与花屏（body.roe.beast） ═══════
+   颜色全在 19 章，这里只有会动的东西：整屏亮度抖 / 标题字抖 / 数码管抖 /
+   DANGER 警报闪 / 幽灵段 / 花屏图层。 */
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span{
   display:inline-block;
   animation:chJitA var(--jd,2.2s) steps(1,end) infinite;
   animation-delay:var(--td,0s);
 }
-body.roe.beast:not(.zero) :is(.jpL,.enL,.atoL)>span.j2{animation-name:chJitB}
-body.roe.beast:not(.zero) :is(.jpL,.enL,.atoL)>span.j3{animation-name:chJitC}
-body.roe.beast:not(.zero) :is(.jpL,.enL,.atoL)>span.dim{
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.j2{animation-name:chJitB}
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.j3{animation-name:chJitC}
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.dim{
   animation:chFade 1.3s ease-in-out 1 both;
 }
 @keyframes chJitA{
@@ -1021,11 +1123,7 @@ body.roe.beast:not(.zero) :is(.jpL,.enL,.atoL)>span.dim{
   100%{-webkit-text-fill-color:#ff3a4c;filter:drop-shadow(0 0 0 rgba(255,240,244,0));translate:0 0}
 }
 
-/* 幽灵段：只在「外部待机」(.idle) 留一点底光；
-   内部 / 予備 / 时钟一律全黑（见 15 章的默认 opacity:0 与 .zero 规则） */
-body.roe.beast.pw:not(.clk):not(.zero) .seg-wrap.idle .cd .seg:not(.on),
-body.roe.beast .seg-wrap.idle .seg:not(.on){opacity:.2}
-body.roe.beast .seg-wrap{animation:segJitter .18s steps(2) infinite}
+body.roe.beast .segwrap{animation:segJitter .18s steps(2) infinite}
 @keyframes segJitter{
   0%{transform:translate(0,0)}
   25%{transform:translate(1px,0)}
@@ -1037,47 +1135,562 @@ body.roe.beast .seg-wrap{animation:segJitter .18s steps(2) infinite}
 /* 内外部文字不闪烁 */
 body.roe.beast .mode.inactive .jp,
 body.roe.beast .mode.inactive .en{
-  animation:none !important;
-  opacity:1 !important;
-}
-body.roe.beast .mode.inactive::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .02  0 0 0 0 .05  0 0 0 .9 -.25'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  animation:none;
+  opacity:1;
 }
 
-/* 獣化下的 DANGER：抬起 + 整块警报闪（见 dAlert），
-   这里只补「文字保持清晰」——不加任何高斯模糊，也不覆盖闪烁用的 opacity。
-   ★ 必须排在 19 章之后：同特异性，靠源码顺序压过那条 8px 的红晕 */
-body.roe.beast .danger-cell .dstk{
+/* 獣化下的 DANGER 文字 
+(0,4,1) 压过上一条的 (0,3,1) 靠的是权重，不是位置。 */
+body.roe.beast .dangercell .dstk{
   filter:none;
-  text-shadow:var(--dGlow,var(--gOn)) !important;
+  text-shadow:var(--dGlow,var(--gOn));
 }
 
-/* 整屏亮度 */
-body.roe.beast .inner{animation:beastFlick .5s steps(1,end) infinite}
-@keyframes beastFlick{
-  0%{filter:brightness(1.08)}6%{filter:brightness(.95)}14%{filter:brightness(1.1)}20%{filter:brightness(.9)}
-  26%{filter:brightness(.8)}34%{filter:brightness(1)}40%{filter:brightness(.92)}46%{filter:brightness(.82)}
-  54%{filter:brightness(1.05)}60%{filter:brightness(.88)}66%{filter:brightness(.84)}74%{filter:brightness(1.1)}
-  80%{filter:brightness(.9)}86%{filter:brightness(.8)}94%{filter:brightness(1)}
-}
 @media (prefers-reduced-motion:reduce){
-  body.roe.beast .danger-cell,body.roe.beast .danger-cell.on{animation:none}
+  body.roe.beast .dangercell,body.roe.beast .dangercell.on{animation:none}
+  body.roe.beast .dangercell .dstk{animation:none}
   body.roe.beast .inner,
-  body.roe.beast .seg-wrap{animation:none}
+  body.roe.beast .segwrap{animation:none}
+  body.roe.beast.cdrun .cell[data-bar="3"] .redbar{animation:none}
 }
 
 /* ══════════════════════════════════════════════════════════════
-   獣化：内部 / 外部 / 主電源 的「花屏」故障效果（参考 beast2.gif）
-   覆盖层 .gl：整板偏粉闪 / 分块明暗 / 小马赛克块 / 长短不一的红条（可溢出）
-   ══════════════════════════════════════════════════════════════ */
-.gl{position:absolute;inset:0;pointer-events:none;display:none;z-index:4}
+   獣化：内部 / 外部 / 主電源 的「花屏」故障效果
+   覆盖层 .gl：整板偏粉闪 / 分块明暗 / 小马赛克块 / 长短不一的红条
+   ══════════════════════════════════════════════════════════════ */.gl{position:absolute;inset:0;pointer-events:none;display:none;z-index:4}
 body.roe.beast .mode:not(.dead) .gl,
 body.roe.beast .powerbox:not(.off) .gl{display:block}
 /* 未激活的那块整体弱一档 */
 body.roe.beast .mode.inactive .gl{opacity:.6}
 .gl i{position:absolute;display:block;opacity:0;pointer-events:none}
-/* 亮度层：整块板的亮度档位硬切（按 GIF 实测：内部≈稳定偏亮、主電源≈偶尔掉一档、外部≈频繁起伏） */
+/* 亮度层：整块板的亮度档位硬切（选中的那块≈稳定偏亮 / 主電源≈偶尔掉一档 / 未选中的那块≈频繁起伏） */
 .glv{position:absolute;inset:0;pointer-events:none;display:none;z-index:3;background:transparent}
 body.roe.beast .mode:not(.dead) .glv,
 body.roe.beast .powerbox:not(.off) .glv{display:block}
+
+/* A/B V5：三色重排（抬起 / 没抬起 / 闪亮最亮），沿用原版 glv 时间档 */
+body.roe.beast:where(:not(.blue)) .mode.active,
+body.roe.beast:where(:not(.blue)) .powerbox:not(.off){
+  --btnOnBg:rgb(186,11,20);
+  --powerOnBg:var(--btnOnBg);
+  border-color:rgba(255,140,152,.72);
+}
+body.roe.beast:where(:not(.blue)) .mode.inactive{
+  --btnOffBg:rgb(93,7,11);
+  border-color:rgba(255,140,152,.42);
+}
+
+/* 獣化归零：DANGER 复用 ROE 归零内部的抬起红板，本体与文字都不再闪、不再抖 */
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell,
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell.on{
+  --wall:var(--wallRedUp);
+  transform:var(--lift);
+  box-shadow:var(--wall);
+  animation:none;
+}
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell::before{
+  animation:none;
+  background:var(--subBg);
+  border-color:rgba(230,140,158,.62);
+  box-shadow:var(--wall);
+}
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell .dstk{
+  animation:none;
+  opacity:1;
+  color:#ff3a4c;
+  text-shadow:0 0 9px rgba(255,60,80,.5),0 0 24px rgba(255,40,60,.3);
+}
+
+/* 獣化 / 告急：抬起侧壁改用同材质暗红亚克力，不再压成近黑 */
+body.roe.beast:where(:not(.blue)) .mode.active,
+body.roe.beast:where(:not(.blue)) .powerbox:not(.off){
+  --wall:2px 3px 0 0 rgba(126,8,17,.88),
+         3px 5px 0 -1px rgba(70,5,12,.72);
+}
+body.roe.danger:where(:not(.blue)) .mode.active,
+body.roe.danger:where(:not(.blue)) .powerbox:not(.off){
+  --wall:2px 3px 0 0 rgba(150,30,48,.82),
+         3px 5px 0 -1px rgba(88,12,24,.7);
+}
+
+/* === upstream/src/css/blue.css === */
+/* ═══ 20 蓝滤镜 Blue Skin（body.roe.blue） ══════════════════════
+   触发：JS blueScope()（予備默认开 / 内部归零默认关 / F 键切）。
+   主体是背景层 .charge.blue + 配色槽位；数码管、按钮、功能格、裏コード另有直接改写的规则。
+   本节不需要让位规则：19 章每条配色规则都自带 :not(.blue)，蓝滤镜在场时那节整体不生效。
+   所以本章放在 19 章前或后都一样，改位置不会改画面。 */
+body.roe.blue{
+  --rb4:linear-gradient(180deg,#02021c 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#5a46ff 0,#4a3eff 24%,#3b3cff 46%,#2c30f0 64%,#1d22c8 82%,#10127a 100%) var(--rbMain);
+}
+.charge.blue{background:var(--rb4);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .35s ease}
+body.roe.blue .charge.blue{opacity:1}
+
+body.roe.blue{
+  /* 原色：亮 / 浅 / 字 / 中；光晕 rgb */
+  --blueHi:#b8c8ff; --blueLt:#9db2ff; --blueTx:#86a0ff; --blueMd:#5d78ff;
+  --blueD0:#05052a;
+  --blueG:70,100,255;
+  /* 复用的组合 */
+  --blueBloom:drop-shadow(2px 3px 1px rgba(0,0,40,.6)) drop-shadow(0 0 5px rgba(var(--blueG),.55)) drop-shadow(0 0 14px rgba(50,70,255,.28));
+  --blueGlow:0 0 7px rgba(70,90,255,.7),2px 3px 0 rgba(0,0,40,.6);
+  --blueBtn:linear-gradient(168deg,#4f72ff,#2f46ea);
+  --bluePanel:linear-gradient(168deg,rgba(60,84,245,.72),rgba(34,46,200,.8));
+  --txC:var(--blueTx); --txSh:0 0 8px rgba(var(--blueG),.7);
+  /* 按钮底色（规则在 18 章）：三档各不相同 */
+  --btnOnBg:var(--blueBtn);
+  --powerOnBg:linear-gradient(168deg,rgba(78,104,255,.85),rgba(40,56,215,.88));
+  --btnOffBg:linear-gradient(180deg,rgba(70,92,235,.7),rgba(40,52,200,.78));
+
+  /* 配色槽位（红滤镜 / ROE 同名变量） */
+  --cyan:var(--blueLt); --tkC:var(--cyan); --hintC:var(--blueLt);
+  --tickC:var(--blueTx); --tkT2:var(--blueTx); --cyFill:var(--blueTx); --cellTick:var(--blueTx); --bkFill:var(--blueTx);
+  --sepFill:var(--blueLt); --zl:var(--blueLt); --zl2:transparent;
+  --yeFill:var(--blueMd);
+  --tkG:drop-shadow(0 0 3px rgba(90,120,255,.85)); --yeGlow:var(--tkG);
+  --cyGlow:drop-shadow(0 0 3px rgba(110,140,255,.85));
+  --sepGlow:0 0 6px rgba(90,120,255,.65);
+  --segGlow:var(--blueGlow); --segBloom:var(--blueBloom);
+  --cdGlow:var(--blueGlow); --cdBloom:var(--blueBloom); --cdDot:#2a30e8;
+  --glassV:rgba(40,52,215,.5); --rimW:rgba(140,165,255,.3); --btnRim:rgba(130,160,255,.4);
+  --hintGlow:0 0 8px rgba(var(--blueG),.5); --hintBg:rgba(4,6,44,.9); --hintRim:rgba(120,150,255,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(60,90,255,.22);
+  /* 装甲板槽位与分界彩条（消费规则在 17 章） */
+  --plateTop:#0c0c52; --plateMid:#13136a; --plateBot:#1c1c8a;
+  --plateD0:var(--blueD0);
+  --plateRim:rgba(140,165,255,.28);
+  --glineBg:linear-gradient(90deg,var(--blueTx),#3a4cff);
+  --glineSh:0 0 7px rgba(60,90,255,.6);
+  --titleC:var(--blueLt); --titleEnC:var(--blueLt);
+  --titleSh:2px 3px 1px rgba(0,0,40,.9),0 0 8px rgba(var(--blueG),.55),0 0 22px rgba(50,80,255,.25);
+  --titleEnSh:var(--titleSh);
+}
+body.roe.blue :is(.inner,.leftbezel,.leftbar){background:#03032a}
+body.roe.blue :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+
+/* 数码管：蓝黑半透明（予備本来就有 resvFade 明灭）。发光 / 点色走 --cd* 槽位（17 章） */
+body.roe.blue :is(.seg,.segwrap.live .cd .seg){fill:#2326d8;stroke:rgba(130,155,255,.4)}
+body.roe.blue .dot{background:#2a30e8}
+
+/* 按钮：当前选中的（予備 / 内部）最亮；其余压暗一档 */
+body.roe.blue :is(#modeExternal,#modeInternal).active{
+  border-color:rgba(160,185,255,.5);
+  animation:none;
+}
+body.roe.blue .mode.inactive:not(.dead){
+  color:var(--blueTx);
+  border-color:rgba(130,160,255,.34);
+  text-shadow:0 0 9px rgba(var(--blueG),.5),0 0 24px rgba(50,80,255,.28);
+}
+body.roe.blue .powerbox:not(.off){
+  color:var(--blueLt);
+  animation:none;
+}
+/* 右下角两格、STOP/SLOW… 功能格与亮条 */
+body.roe.blue .dangercell::before{background:var(--bluePanel)}
+body.roe.blue .subbox{background:var(--bluePanel);border-color:rgba(130,160,255,.4);box-shadow:none}
+body.roe.blue .cell{color:var(--blueTx)}
+body.roe.blue .cell.sel .txt{color:var(--blueHi)}
+body.roe.blue .cell .redbar{
+  background:linear-gradient(180deg,var(--blueLt) 0 2px,transparent 2px calc(100% - 2px),var(--blueLt) calc(100% - 2px));
+  filter:drop-shadow(0 0 7px #5a78ff) drop-shadow(0 0 16px rgba(var(--blueG),.5));
+}
+body.roe.blue .cell .redbar::before{background:var(--blueTx)}
+
+/* === upstream/src/css/eva05.css === */
+/* ══════════════════════════════════════════════════════════════
+   21 ROE EVA05 配色（body.roe.eva05）
+   ──────────────────────────────────────────────────────────────
+   = ROE 的全部结构（玻璃板 / 立体弹起 / DANGER 弹出 / 斜纹 / 形状）+ 另一套配色槽位。
+   JS 保证 eva05 下：无獣化、无予備、无蓝滤镜、body 不加 danger（改加 edanger，只驱动 DANGER 格）。
+   黑底 + 黄色圆点（渐变只从点里透出，点在板子下面）；数码管黄→橙渐变；全英文标签。 */
+body.roe.eva05{
+  --subBg:#b61c25;   /* DANGER / subbox 红：纯色 */
+  --evaFont:var(--enFont);
+  /* 刻度 / 分隔 */
+  --cyan:#e6e88a;
+  --tkC:var(--cyan);
+  --tkG:drop-shadow(0 0 3px rgba(230,232,120,.8));
+  --cyFill:#eef08e;
+  --yeFill:#ffd44a;
+  --sepFill:#ffe27a;
+  --sepGlow:0 0 6px rgba(255,200,60,.65);
+  /* 数码管 / 冒号 */
+  --segGlow:0 0 0 1.5px rgba(255,250,170,.9),0 0 8px rgba(255,170,40,.8);
+  --segBloom:drop-shadow(0 0 3px rgba(255,214,70,.75)) drop-shadow(0 0 10px rgba(255,130,20,.45));
+  --cdBloom:drop-shadow(0 0 3px rgba(255,214,70,.75)) drop-shadow(0 0 10px rgba(255,130,20,.45));
+  --cdGlow:0 0 0 1.5px rgba(255,250,170,.9),0 0 8px rgba(255,170,40,.8);
+  --cdDot:linear-gradient(135deg,#ffe84a,#ff9a18);   /* 冒号点直接用时钟冒号的样式：线性渐变、无暗心（点太小，不做段位那种径向暗心） */
+  /* 功能格：黑色玻璃 + 黄边，四格同一套 */
+  --glassV:linear-gradient(180deg,rgba(255,200,60,.5),rgba(255,140,36,.42));
+  --rimW:rgba(255,236,160,.65);   /* 亮黄描边：材质沿用 ROE 的玻璃 + 描边结构，只换颜色 */
+  --btnRim:rgba(255,226,120,.5);
+  /* 抬起厚度槽位：同一块玻璃转过去露出的侧面，透明度由透视遮蔽决定 */
+  --wallUp:2px 3px 0 0 rgba(255,190,70,.26),
+           3px 5px 0 -1px rgba(96,56,8,.2);
+  --wallEvaRed:2px 3px 0 0 rgba(182,28,37,.62),
+               3px 5px 0 -1px rgba(255,138,150,.34);
+  /* 按钮底色 */
+  --boxBg:linear-gradient(135deg,rgba(150,96,24,.3),rgba(110,60,16,.34));
+  --btnOnBg:linear-gradient(135deg,rgba(255,190,70,.3),rgba(255,120,30,.24));
+  --powerOnBg:linear-gradient(135deg,rgba(255,190,70,.32),rgba(255,120,30,.26));
+  --btnOffBg:linear-gradient(135deg,rgba(255,90,50,.22),rgba(220,50,30,.18));
+  /* 装甲板：暗暖色；D0 = 底部条（半透明，和别的板一样透出圆点） */
+  --plateTop:#2a0a06; --plateMid:#2c1c06; --plateBot:#3c3a0a;
+  --plateCast:#0a0300;
+  --plateRim:rgba(0,0,0,0);   /* 描边改由 .blk 负责（见下） */
+
+  /* 提示条 */
+  --hintC:#ffd978; --hintGlow:0 0 8px rgba(255,170,40,.5);
+  --hintBg:rgba(24,14,2,.92); --hintRim:rgba(255,220,120,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(255,160,30,.25);
+}
+
+/* .yhot 的同一档红已并入 19 章（告急 / 獣化 / EVA05 共用） */
+
+/* ── 背景：黑底 + 渐变色圆点（16px 黑色瓦片挖两个洞，交错排布），走同一套充能遮罩 ── */
+body.roe.eva05{
+  --rbEva:linear-gradient(180deg,#0b0a02 0 48px,transparent 48px) var(--rbStrip),
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill='%23050400' fill-rule='evenodd' d='M0 0H16V16H0Z M1.2 4a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0Z M9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0Z'/></svg>") 0 0/16px 16px repeat,
+          radial-gradient(ellipse 45% 70% at 0 0,rgba(14,14,0,.9),transparent) var(--rbMain),
+          radial-gradient(ellipse 30% 55% at 100% 0,rgba(44,6,2,.9),transparent) var(--rbMain),
+          linear-gradient(100deg,#7a7a10 0,#c8c020 16%,#ffb826 36%,#ff8422 56%,#f4401e 78%,#9a1a0c 100%) var(--rbMain);
+}
+.charge.eva05{background:var(--rbEva);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .45s ease}
+body.roe.eva05 .charge.eva05{opacity:1}
+body.roe.eva05 .charge:not(.eva05){opacity:0}
+body.roe.eva05 :is(.inner,.leftbezel,.leftbar){background:#0b0a02}
+
+/* ── 装甲板：略透一点，圆点在板子下面隐约可见；框线浅黄 ── */
+body.roe.eva05 #gPanel .gp0{stop-opacity:.7}
+body.roe.eva05 #gPanel .gp1{stop-opacity:.64}
+body.roe.eva05 #gPanel .gp2{stop-opacity:.58}
+body.roe.eva05 .deco polygon.floorPlate{fill:#000}        /* 底部条：纯黑，与 ROE 一致 */
+body.roe.eva05 .deco .dangerPlate{opacity:1;fill:#000}      /* 右下 DANGER 底板：纯黑 */
+/* 装甲描边：ROE 把 .blk 的描边设成透明，这里点亮成浅黄绿细线（板内填充仍由 .plate 玻璃负责） */
+body.roe.eva05 .deco .blk{
+  stroke:rgba(226,230,122,.9);stroke-width:1.5;
+  filter:drop-shadow(0 0 3px rgba(230,232,120,.7));
+}
+body.roe.eva05 .deco .themehot:hover{stroke:#fff6b0;fill:rgba(255,220,120,.12)}
+body.roe.eva05 .deco .themehot:focus-visible{stroke:#ffe27a}
+body.roe.eva05 .themetag{font-size:20px;letter-spacing:.06em;text-shadow:0 2px 5px rgba(40,20,0,.6)}
+
+/* ── 标题：英文空心发光字；ACTIVE TIME 的字高 / 字宽 = ROE 的「活動限界まで」 ── */
+body.roe.eva05 :is(.titlejp,.titleen,.titleato){
+  font-family:var(--evaFont);font-weight:700;
+  color:rgba(255,238,150,.26);-webkit-text-stroke:1px rgba(255,248,190,.8);
+  text-shadow:0 0 7px rgba(255,225,110,.45);
+}
+body.roe.eva05 .titlejp{transform:scale(.91,1.363);transform-origin:0 50%;font-size:38px;letter-spacing:0}
+body.roe.eva05.clk .titlejp{transform:scale(.74,1.363)}   /* CURRENT TIME 更长，再收一点 */
+
+/* ── 数码管：黄→橙渐变 + 浅黄描边（段形仍是六边形） ── */
+body.roe.eva05 .segwrap .digit .seg{fill:#ffb818;stroke:rgba(255,250,170,.92);stroke-width:1.2;stroke-linejoin:round}
+body.roe.eva05 .segwrap .digit[data-g="0"] .seg{fill:url(#evaG0)}
+body.roe.eva05 .segwrap .digit[data-g="1"] .seg{fill:url(#evaG1)}
+body.roe.eva05 .segwrap .digit[data-g="2"] .seg{fill:url(#evaG2)}
+body.roe.eva05 .segwrap .digit[data-g="3"] .seg{fill:url(#evaG3)}
+body.roe.eva05 .segwrap .digit[data-g="4"] .seg{fill:url(#evaG4)}
+body.roe.eva05 .segwrap .digit[data-g="5"] .seg{fill:url(#evaG5)}
+body.roe.eva05 .dot{background:linear-gradient(135deg,#ffe84a,#ff9a18)}
+body.roe.eva05 .segwrap.idle .seg{opacity:0!important}   /* 待机：不留幽灵段 */
+
+/* ── 右列：同一套 ROE 玻璃立体按钮，字改英文空心字 ── */
+body.roe.eva05 .box{
+  -webkit-backdrop-filter:none;backdrop-filter:none;   /* 内部 / 外部：不糊底，圆点淡淡露出，比中间装甲弱一档（多叠了一层厚度） */
+  --txC:rgba(255,232,150,.3);--txSh:0 0 6px rgba(255,225,110,.55);
+  --ts:#fff6c4;--zf:var(--txC);--zs:var(--ts);
+}
+body.roe.eva05 .box :is(.jp,.en){
+  font-family:var(--evaFont);font-weight:700;color:var(--txC);white-space:nowrap;
+  -webkit-text-stroke:1px var(--ts);text-shadow:var(--txSh);
+}
+/* 按钮内字体配置 */
+body.roe.eva05 .mode .jp{font-size:52px;line-height:52px;top:2px;transform:scaleX(.48);transform-origin:0 50%;-webkit-text-stroke-width:1.6px}
+body.roe.eva05 #modeExternal .jp{transform:scaleX(.45)}
+body.roe.eva05 .mode .en{font-size:20px;line-height:22px;bottom:3px;transform:scaleX(.75);transform-origin:0 100%}
+body.roe.eva05 #modeExternal .en{transform:scaleX(.55)}
+body.roe.eva05 .powerbox .jp{font-size:20px;line-height:19px;top:1px;transform:scaleX(.9);transform-origin:0 50%}
+body.roe.eva05 .powerbox .en{font-size:20px;line-height:19px;bottom:1px;transform:scaleX(.9);transform-origin:0 100%}
+/* 选中档 / 通电主電源：亮奶黄 + 弹起；未选中：偏红的暗面板 */
+body.roe.eva05 .mode.active,
+body.roe.eva05 .powerbox:not(.off){
+  --txC:rgba(255,226,120,.45);--ts:#fff3b0;
+  border-color:#ffec9a;
+}
+body.roe.eva05 .mode.inactive:not(.dead){
+  --txC:rgba(255,120,80,.22);--ts:rgba(255,160,120,.85);
+  --zf:rgba(255,120,80,.08);--zs:rgba(255,170,130,.38);   /* 未激活的斑马更淡 */
+  border-color:rgba(255,140,100,.55);
+}
+/* 斜纹：形状不变；填充 = 字的透明黄，浅黄白描边（每条带两侧各一根 1px 线）。
+   选中 / 未选中都显示，颜色跟着各自的字色（--tf / --ts） */
+body.roe.eva05 .mode .zebra{
+  background:linear-gradient(-45deg,
+    var(--zs) 0 1px,var(--zf) 1px calc(12.5% - 1px),var(--zs) calc(12.5% - 1px) 12.5%,transparent 12.5% 25%,
+    var(--zs) 25% calc(25% + 1px),var(--zf) calc(25% + 1px) calc(37.5% - 1px),var(--zs) calc(37.5% - 1px) 37.5%,transparent 37.5% 50%,
+    var(--zs) 50% calc(50% + 1px),var(--zf) calc(50% + 1px) calc(62.5% - 1px),var(--zs) calc(62.5% - 1px) 62.5%,transparent 62.5% 75%,
+    var(--zs) 75% calc(75% + 1px),var(--zf) calc(75% + 1px) calc(87.5% - 1px),var(--zs) calc(87.5% - 1px) 87.5%,transparent 87.5%);
+}
+body.roe.eva05 .mode.inactive:not(.dead) .zebra{opacity:1}
+
+/* ── 功能格：材质 / 亮描边与 ROE 同构（边框由 --rimW 提供），只换四格黄橙渐变与字色 ── */
+/* STOP~RACING：半透明黄橙玻璃 + 亮黄描边；选中字白 + 白色 redbar */
+body.roe.eva05 .cell{
+  color:#fff;box-shadow:none;
+  -webkit-backdrop-filter:blur(6px) brightness(1.45) saturate(1.1);
+  backdrop-filter:blur(6px) brightness(1.45) saturate(1.1);   /* 玻璃质感：糊掉圆点，保留一点通透 */
+}
+body.roe.eva05 .cell[data-bar="0"]{--glassV:linear-gradient(180deg,rgba(255,220,72,.56),rgba(255,176,42,.46))}
+body.roe.eva05 .cell[data-bar="1"]{--glassV:linear-gradient(180deg,rgba(255,196,56,.56),rgba(255,146,38,.46))}
+body.roe.eva05 .cell[data-bar="2"]{--glassV:linear-gradient(180deg,rgba(255,170,48,.56),rgba(250,116,36,.46))}
+body.roe.eva05 .cell[data-bar="3"]{--glassV:linear-gradient(180deg,rgba(255,140,44,.56),rgba(244,88,40,.46))}
+body.roe.eva05 .cell.sel{--glassV:linear-gradient(180deg,rgba(255,240,214,.5),rgba(255,200,140,.4))}
+body.roe.eva05 .cell .txt{opacity:.6;text-shadow:0 0 8px rgba(255,210,90,.75)}   /* 白字，被黄色柔光染淡 */
+body.roe.eva05 .cell.sel .txt{opacity:1;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.9)}
+body.roe.eva05 .cell .redbar{
+  background:linear-gradient(180deg,#fff 0 2px,transparent 2px calc(100% - 2px),#fff calc(100% - 2px));
+  filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 16px rgba(255,255,255,.45));
+}
+body.roe.eva05 .cell .redbar::before{background:#fff}
+
+/* ── 右下两格：形状 / 位置原样，颜色取告急态的红；弹起、开机瞬闪同 ROE ── */
+body.roe.eva05 .dangercell{--wallUp:var(--wallEvaRed)}   /* 红板配 EVA05 自己的红侧壁 */
+body.roe.eva05 .dangercell::before{
+  background:var(--subBg);border-color:rgba(255,140,152,.72);
+}
+body.roe.eva05 .subbox{display:none}   /* EVA05 下不显示 subbox（獣化已关，也不再留可点热区） */
+/* 告急（最后 7 秒 / 归零）：只驱动 DANGER 格，不是整屏变红。规则照抄 ROE 的 .danger 那几条，改挂 .edanger */
+body.roe.eva05.edanger .dangercell .dstk{opacity:1}
+body.roe.eva05.edanger .dangercell.on{
+  color:#ff3a4c;text-shadow:var(--dstkGlow);
+  transform:var(--lift);--wall:var(--wallEvaRed);
+  animation:dangerblink .45s steps(1) infinite;
+}
+body.roe.eva05.edanger .dangercell.on::before{
+  border-color:rgba(255,120,135,.62);
+  background:#2b050e;
+  animation:dPulse .45s steps(1) infinite;
+}
+body.roe.eva05.edanger.zero:not(.clk) .dangercell.on{animation:none}
+body.roe.eva05.edanger.zero:not(.clk) .dangercell.on::before{
+  animation:none;background:var(--subBg);border-color:rgba(255,140,152,.72);
+}
+
+/* ── 补丁：玻璃盖板、充能线、yhot、冒号点 ── */
+
+/* 透明玻璃盖板 eva05Glass：ROE 断电态下比其他地方暗的那一整块（大板底以下、斜腿右侧）。
+   上贴大板底边 y=420、右贴右下底板玻璃左边 x=1195、下沿 floorPlate 左上斜边到 y=600、左沿斜腿右边与 themeHot 右边。
+   比数码管底下的大板低一层：更透、没有侧壁；同一套 #gPanel 玻璃色 */
+.deco .eva05Glass{display:none}
+body.roe.eva05 .deco .eva05Glass{display:block;fill:url(#gPanel);opacity:.9;stroke:none}
+
+/* 充能线：外面一圈黄线描边，中间是和 themeHot 一样的玻璃（装甲玻璃色叠在纯黑上） */
+body.roe.eva05 .gline{box-sizing:border-box;background:rgba(60,58,10,.58);border:1px solid rgba(255,226,70,.92);box-shadow:none}
+
+/* yhot：.ye 整组本来带一圈黄绿 drop-shadow，会把 yhot 自己的粉红光晕染黄 → 整组关掉，改给非 yhot 的刻度各自发光 */
+body.roe.eva05 .ye{filter:none}
+body.roe.eva05 .ye>use:not(.yhot){filter:var(--yeGlow)}
+
+/* 冒号点：中心正常发光（不发黑），边缘更亮 + 亮黄白内描边；第一组冒号偏黄绿，第二组偏橙 */
+body.roe.eva05 .segwrap .dot{--dc:rgba(228,238,56,.96);--dm:rgba(244,232,44,.96);--de:#fffbb4}
+body.roe.eva05 .segwrap .dot:nth-of-type(n+3){--dc:rgba(255,150,30,.96);--dm:rgba(255,178,44,.96);--de:#ffeeaa}
+body.roe.eva05 .segwrap .dot,
+body.roe.eva05 .segwrap.live .dot.cd{
+  background:radial-gradient(circle at 50% 50%,var(--dc) 0,var(--dm) 45%,var(--de) 78%);
+  box-shadow:inset 0 0 0 1.4px rgba(255,250,170,.95),0 0 8px rgba(255,180,40,.8);
+}
+
+/* ROE 全模式（含预备蓝滤镜）：内部 / 外部 / 主電源 无可见描边（保留边框占位与立体侧壁） */
+body.roe :is(#modeInternal,#modeExternal,#powerBox){border-color:transparent}
+/* 蓝滤镜下 .active / .inactive 那两条权重更高，同权重在后面再压一次 */
+body.roe.blue :is(#modeInternal,#modeExternal).active,
+body.roe.blue .mode.inactive:not(.dead){border-color:transparent}
+
+/* 非 EVA05：DANGER / 裏コード 无可见描边。
+   ⛔ EVA05 的 DANGER 底板描边是主题本身的黄红利线，必须保留，不能并进上面那条。 */
+body.roe:where(:not(.eva05)) :is(#dangerCell,#subBox),
+body.roe:where(:not(.eva05)) :is(#dangerCell,#subBox)::before{border-color:transparent}
+
+/* === upstream/src/css/dusk.css === */
+/* ═══ 22 紫红渐变滤镜 Dusk Skin（body.roe.dusk）· 红滤镜（19 章）的改版 ═══════════
+   触发：JS duskScope() —— 仅 ROE、非獣化、非 EVA05；G 键切换。离开范围自动清零。
+   与蓝滤镜互斥：dusk 开着时 blueActive() 恒为 false，F 键被忽略。
+   告急（最后 7 秒）：不整屏变红，只让 DANGER 格弹出（.ddanger，同 EVA05 的 .edanger）。
+
+   ── 怎么理解它 ─────────────────────────────────────────────────
+   结构、材质、规则 = 19 章红滤镜（磨砂亚克力：按钮 blur(9px) / 三层弥散字光 /
+   半透明渐变底 / 暗色硬侧壁 / 停 pulse）；只把「一种红」换成「一条色相带」：
+   参考图整屏的色相随位置连续变化（实测）：
+       左墙 / 左下  ≈288°  薰衣草紫
+       数码管 5 位  298° → 314° → 328° → 343° → 351°
+       内部 336° · 主電源 347° · 外部 353° · DANGER 357°（按钮列自上而下越来越红）
+       底部功能带   332° → 343° → 352°，STOP 335° → RACING 352°
+   文字 = 所在底板同色相、亮一档（tone-on-tone），不是统一的 #ff3a4c，也不是发白的粉。 */
+
+/* ── 背景：同一块连续的色相场 ──────────────────────────────────
+   ① 主层 to top right：左墙 / 顶带 / 右框，与 ROE 充能扫的方向一致
+   ② ::before 功能带层：向右 粉 → 红；横向、纵向都做了羽化，
+      左端淡入左墙的薰衣草、上沿淡入板底、一直铺到底（含斜腿右侧那一块），
+      所以墙和功能带之间没有硬边。坐标是 .inner 坐标（与装甲 SVG 同一套 1500×600） */
+body.roe.dusk{
+  --rbDusk:
+    linear-gradient(180deg,#0b0409 0 48px,transparent 48px) var(--rbStrip),
+    linear-gradient(90deg,rgba(26,2,8,.35),rgba(20,2,8,.88)) 1400px 0/100px 600px no-repeat,
+    linear-gradient(180deg,rgba(10,2,10,.42) 0,transparent 26%) var(--rbMain),
+    radial-gradient(ellipse 52% 85% at 100% 0,rgba(16,2,10,.92),transparent) var(--rbMain),
+    linear-gradient(to top right,#995da8 0,#9d5da8 15%,#a15ba8 30%,#a851a0 45%,#a84385 62%,#a33468 75%,#802141 85%,#571120 93%,#33080e 100%) var(--rbMain);
+}
+.charge.dusk{background:var(--rbDusk);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .4s ease}
+.charge.dusk::before{
+  content:"";position:absolute;inset:0;
+  /* 横向 x 240–1405：332° 粉 → 343° → 348° → 右端压暗（对应 x 380 / 705 / 1055 / 1195） */
+  background:linear-gradient(90deg,#a9427f 0,#b83d76 12%,#ad234a 40%,#a81a36 70%,#7a0f20 82%,#4e0914 100%) 240px 0/1165px 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 240px,#000 480px,#000 1370px,transparent 1415px),
+                     linear-gradient(180deg,transparent 350px,#000 440px);
+  mask-image:linear-gradient(90deg,transparent 240px,#000 480px,#000 1370px,transparent 1415px),
+             linear-gradient(180deg,transparent 350px,#000 440px);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+body.roe.dusk .charge.dusk{opacity:1}
+body.roe.dusk .charge:not(.dusk){opacity:0}
+body.roe.dusk :is(.inner,.leftbezel,.leftbar){background:#0b0409}
+
+/* ── 配色槽位：只赋值，规则在 17 / 18 章共用（与 19 章同一份清单）────── */
+body.roe.dusk{
+  /* 文字两档（按底板色相取）：--duTx 主 / --duTxDim 亮一档 / --duSh 字光 */
+  --duTx:#e0558a; --duTxDim:#ec78a4; --duSh:0 0 8px rgba(240,70,130,.6);
+  --txC:var(--duTx); --txSh:var(--duSh);
+  --cyan:#f4dcf0;
+  --tkC:var(--cyan);
+  --tkG:drop-shadow(0 0 3px rgba(236,140,214,.85));
+  --glassV:rgba(128,18,62,.5);
+  --rimW:rgba(255,170,210,.2);
+  --btnRim:rgba(240,150,200,.34);
+  --segGlow:0 0 7px rgba(255,170,226,.7),2px 3px 0 rgba(26,0,16,.75);
+  --segBloom:drop-shadow(2px 3px 1px rgba(26,0,16,.72)) drop-shadow(0 0 5px rgba(236,130,210,.5)) drop-shadow(0 0 16px rgba(200,70,160,.3));
+  --tickC:#f0b4d8; --tkT2:#f0b4d8; --cyFill:#f4dcf0;
+  --cyGlow:drop-shadow(0 0 3px rgba(240,150,214,.85));
+  --yeFill:#e69ac6; --yeGlow:var(--tkG);
+  --cellTick:#f0b4d8; --bkFill:#f0b4d8;
+  --sepFill:#ffa4bc; --sepGlow:0 0 6px rgba(255,110,150,.65);
+  --zl:#f02a4c; --zl2:transparent;
+  /* 按钮底色：磨砂半透明（形制同 19 章，红 → 随位置变色相的洋红 / 玫红 / 暗红） */
+  --btnOnBg:linear-gradient(168deg,rgba(226,76,138,.58),rgba(164,28,88,.66));
+  --powerOnBg:linear-gradient(168deg,rgba(222,56,96,.5),rgba(146,18,50,.62));
+  --btnOffBg:linear-gradient(180deg,rgba(204,24,40,.42),rgba(116,8,20,.52));
+  --boxBg:linear-gradient(180deg,rgba(176,56,112,.46),rgba(116,24,66,.54));
+  --panelBlue:linear-gradient(180deg,rgba(178,60,112,.7),rgba(122,26,68,.8));
+  --subBg:#b00e1c;
+  --dstkGlow:0 0 6px rgba(255,40,50,.95),0 0 18px rgba(255,20,40,.65),0 0 40px rgba(230,10,30,.4);
+  /* 抬起侧壁：同 19 章的暗色硬侧壁，换成洋红 / 玫红两档 */
+  --wallMag:2px 3px 0 0 rgba(128,26,70,.86),3px 5px 0 -1px rgba(70,10,38,.74);
+  --wallRose:2px 3px 0 0 rgba(120,18,48,.86),3px 5px 0 -1px rgba(64,8,28,.74);
+  --wallUp:var(--wallMag);
+  /* 黑色装甲：暖紫黑 → 红黑 */
+  --plateTop:#0e0408; --plateMid:#1b0a16; --plateBot:#33183a;
+  --plateD0:#0c0409;
+  --plateCast:#14000c;
+  --plateRim:rgba(255,170,222,.26);
+  --glineBg:linear-gradient(90deg,#e6a6ea,#ff6aa8 55%,#ff3a4c);
+  --glineSh:0 0 7px rgba(255,90,150,.55);
+  --titleC:#f6e8f4; --titleEnC:#ead4ea;
+  --titleSh:0 0 6px rgba(240,150,220,.5),2px 3px 1px rgba(0,0,0,.95);
+  --titleEnSh:0 0 5px rgba(240,150,220,.35);
+  --hintC:#f2b4da; --hintGlow:0 0 8px rgba(236,110,190,.5);
+  --hintBg:rgba(26,6,22,.92); --hintRim:rgba(240,140,200,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(220,70,160,.24);
+}
+body.roe.dusk #gPanel .gp0{stop-opacity:.96}
+body.roe.dusk #gPanel .gp1{stop-opacity:.94}
+body.roe.dusk #gPanel .gp2{stop-opacity:.9}
+body.roe.dusk .deco polygon.floorPlate{fill:#0c0409}
+
+/* ── 数码管：每位一条对角渐变（#duskG0~5 在 HTML 的 defs 里），冒号点同理 ── */
+/* 填色走 JS 给每位挂的 --duskFill（整块共用一条对角渐变，见 HTML 里 DUSK_DIGIT_STOPS）；
+   光晕按位置取近似色（左紫 → 右红） */
+body.roe.dusk .segwrap .digit[data-g="0"]{--gc:166,90,168}
+body.roe.dusk .segwrap .digit[data-g="1"]{--gc:172,76,150}
+body.roe.dusk .segwrap .digit[data-g="2"]{--gc:184,56,110}
+body.roe.dusk .segwrap .digit[data-g="3"]{--gc:190,44,88}
+body.roe.dusk .segwrap .digit[data-g="4"]{--gc:196,34,66}
+body.roe.dusk .segwrap .digit[data-g="5"]{--gc:214,21,46}
+body.roe.dusk .segwrap .digit[data-g] .seg{fill:var(--duskFill);stroke:rgba(255,206,230,.4);stroke-width:.8;stroke-linejoin:round}
+body.roe.dusk .segwrap .digit[data-g]{
+  filter:drop-shadow(2px 3px 1px rgba(26,0,16,.72)) drop-shadow(0 0 5px rgba(var(--gc),.6)) drop-shadow(0 0 16px rgba(var(--gc),.32));
+}
+body.roe.dusk .segwrap .dot,
+body.roe.dusk .segwrap .dot.cd{background:#efc6ee}
+body.roe.dusk .segwrap .dot:nth-of-type(n+3),
+body.roe.dusk .segwrap .dot.cd:nth-of-type(n+3){background:#ffc4d2}
+
+/* ── 文字：同 19 章的写法，但颜色跟着所在底板的色相走 ─────────────
+   参考图：内部 336° 粉 / 主電源 347° 玫红 / 外部 353° 暗红 / 功能格 335° → 352° / DANGER 357° 纯红。
+   字光 = 19 章「磨砂亚克力」三层弥散，光晕 rgb 取 --tg。 */
+body.roe.dusk :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+body.roe.dusk .dstk{color:var(--txC);text-shadow:var(--txSh)}
+/* 内部 / 外部（选中那块）：粉，比底板亮一档 */
+body.roe.dusk .mode.active{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk:not(.beast) #modeExternal.active{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk .powerbox:not(.off){--txC:#dc4a6c;--tg:236,60,100}
+body.roe.dusk .mode.inactive:not(.dead){--txC:#a01a30;--tg:230,40,70}
+body.roe.dusk .subbox,
+body.roe.dusk .dangercell{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2),
+body.roe.dusk .dstk{
+  text-shadow:0 0 4px rgba(var(--tg,240,80,140),.34),0 0 14px rgba(var(--tg,240,80,140),.22),0 0 34px rgba(var(--tg,240,80,140),.1)!important;
+}
+/* 按钮容器本身的 color 也跟（ROE 的 .box 有一条冰蓝字光） */
+body.roe.dusk .box{color:var(--txC);text-shadow:none}
+
+/* ── 按钮：磨砂亚克力（同 19 章）+ 暗色硬侧壁，颜色取洋红 / 玫红 / 暗红 ──
+   停 pulse：brightness(1.1↔1.4) 会把字光一起提亮，粉底上糊成一团。 */
+body.roe.dusk .box{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+body.roe.dusk .mode.active,
+body.roe.dusk .powerbox:not(.off){
+  --wall:var(--wallMag);
+  border-color:rgba(255,170,210,.32);
+  box-shadow:var(--wall);
+  animation:none;
+}
+body.roe.dusk .powerbox:not(.off){--wall:var(--wallRose)}
+body.roe.dusk .mode.inactive{
+  border-color:rgba(255,120,140,.28);
+}
+body.roe.dusk.reserve:not(.beast):not(.danger) .mode.active{--zl:#ffd2e6}
+
+/* ── 功能格：玻璃随位置变色相（STOP 335° → RACING 352°），字同色相亮一档 ── */
+body.roe.dusk .cell{--rimW:rgba(255,170,210,.16)}
+body.roe.dusk .cell[data-bar="0"]{--glassV:rgba(150,38,94,.5);color:#c2487c}
+body.roe.dusk .cell[data-bar="1"]{--glassV:rgba(146,28,76,.5);color:#c44274}
+body.roe.dusk .cell[data-bar="2"]{--glassV:rgba(134,18,56,.52);color:#c83a60}
+body.roe.dusk .cell[data-bar="3"]{--glassV:rgba(108,10,32,.56);color:#d0304e}
+body.roe.dusk .cell .txt{color:inherit;opacity:.78}
+body.roe.dusk .cell.sel .txt{color:#ff6a84;opacity:1}
+body.roe.dusk .cell .redbar.on{opacity:.62}
+
+/* ── 告急（最后 7 秒）：只让 DANGER 格弹出变红（规则照抄 ROE 的 .danger，改挂 .ddanger）── */
+body.roe.dusk.ddanger .dangercell .dstk{opacity:1}
+body.roe.dusk.ddanger .dangercell.on{
+  --txC:#ff3a4c;color:#ff3a4c;
+  transform:var(--lift);--wall:var(--wallRedUp);
+  animation:dangerblink .45s steps(1) infinite;
+}
+body.roe.dusk.ddanger .dangercell.on .dstk{--txC:#ff3a4c;--tg:255,40,60;text-shadow:var(--dstkGlow)!important}
+body.roe.dusk.ddanger .dangercell.on::before{
+  border-color:rgba(255,120,135,.62);
+  background:#5a0814;
+  animation:dPulse .45s steps(1) infinite;
+}
+body.roe.dusk.ddanger.zero:not(.clk) .dangercell.on{animation:none}
+body.roe.dusk.ddanger.zero:not(.clk) .dangercell.on::before{
+  animation:none;background:var(--subBg);border-color:rgba(230,140,158,.62);
+}

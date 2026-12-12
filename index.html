@@ -20,6 +20,12 @@
 <div id="evaClip"><main id="evaView" aria-label="EVA 原版面板">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <radialGradient id="evaG0" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a2f09" stop-opacity=".38"/><stop offset=".5" stop-color="#7b891a" stop-opacity=".55"/><stop offset="1" stop-color="#dcef45" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f3008" stop-opacity=".38"/><stop offset=".5" stop-color="#888a17" stop-opacity=".55"/><stop offset="1" stop-color="#eef142" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#322d07" stop-opacity=".38"/><stop offset=".5" stop-color="#928214" stop-opacity=".55"/><stop offset="1" stop-color="#fce53d" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#332806" stop-opacity=".38"/><stop offset=".5" stop-color="#947411" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23a" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#332005" stop-opacity=".38"/><stop offset=".5" stop-color="#945c0f" stop-opacity=".55"/><stop offset="1" stop-color="#ffaf36" stop-opacity=".96"/></radialGradient>
+  <radialGradient id="evaG5" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#331905" stop-opacity=".38"/><stop offset=".5" stop-color="#94480e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9335" stop-opacity=".96"/></radialGradient>
   <filter id="fxTearA" x="-8%" y="-10%" width="116%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence id="fxTurbA" type="fractalNoise" baseFrequency="0 .07" numOctaves="1" seed="3" result="n"/>
     <feComponentTransfer in="n" result="m"><feFuncR type="discrete" tableValues=".5 .5 .5 0 .5 .5 1 .5 .5 .5"/><feFuncB type="table" tableValues=".5 .5"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer>
@@ -38,11 +44,14 @@
   <div class="charge"></div>
   <div class="charge alt"></div>
   <div class="charge red"></div>
+  <div class="charge blue"></div>
+  <div class="charge dusk"></div>
+  <div class="charge eva05"></div>
   <div class="leftbezel"></div>
   <div class="leftbar"></div>
 
   <!-- 獣化：静态固定坏块（SVG） -->
-  <svg class="fx-fixed" viewBox="0 0 1500 600" aria-hidden="true">
+  <svg class="fxfixed" viewBox="0 0 1500 600" aria-hidden="true">
     <g fill="#0b0206">
       <rect x="330" y="68" width="20" height="20"/><rect x="350" y="88" width="20" height="20"/>
       <rect x="330" y="108" width="20" height="20"/><rect x="370" y="68" width="20" height="20"/>
@@ -62,16 +71,19 @@
   </svg>
 
   <!-- 獣化：动态随机坏块（Canvas） -->
-  <canvas class="fx" id="fxBg" width="1500" height="600" aria-hidden="true"></canvas>
+  <canvas class="fx" id="fxBg" aria-hidden="true"></canvas>
 
   <!-- ═══ ROE 装甲板 ═══ -->
   <svg class="plate" viewBox="0 0 1500 600" aria-hidden="true">
     <defs>
       <path id="platePath" d="M488,122 A4,4 0 0 1 492,118 L742,118 L759.4,146.7 L1405,146.7 L1405,420 L515,420 L437,530.5 L352,502.5 L515,222 L515,170 L490.96,163.8 A4,4 0 0 1 488,159.93 Z M348,509.5 L433,537.5 L388.9,600 L295.4,600 Z"/>
+      <!-- 斜腿右侧一带的剪影：mWall / mCast / mCastLeg 共用，只在这里改形状 -->
+      <polygon id="legCut" points="470,405 560,405 560,600 380,600 380,540 352,509 358,498"/>
       <linearGradient id="gPanel" gradientUnits="userSpaceOnUse" x1="1405" y1="146" x2="352" y2="520">
-        <stop offset="0"   stop-color="#0a0a2c" stop-opacity=".94"/>
-        <stop offset=".55" stop-color="#10103e" stop-opacity=".9"/>
-        <stop offset="1"   stop-color="#22227e" stop-opacity=".82"/>
+        <!-- class 供 --plateTop/Mid/Bot 槽位点名（17 章）；这块板只在 body.roe 下显形，属性值 = ROE 默认色 -->
+        <stop class="gp0" offset="0"   stop-color="#0a0a2c" stop-opacity=".94"/>
+        <stop class="gp1" offset=".55" stop-color="#10103e" stop-opacity=".9"/>
+        <stop class="gp2" offset="1"   stop-color="#22227e" stop-opacity=".82"/>
       </linearGradient>
       <linearGradient id="gSegW" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#f4f7ff"/>
@@ -79,31 +91,55 @@
       <linearGradient id="gSegR" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#ff1e3a"/>
       </linearGradient>
-      <linearGradient id="gFeather" gradientUnits="userSpaceOnUse" x1="508" y1="0" x2="534" y2="0">
-        <stop offset="0" stop-color="#000" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity="1"/>
-      </linearGradient>
-      <mask id="mShadow" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
-        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
-        <use href="#platePath" fill="#000"/>
-        <rect x="508" y="419" width="897" height="52" fill="url(#gFeather)"/>
-      </mask>
+      <!-- 侧壁的遮罩：白色区域内才画侧壁影子。底板往下重叠 1 单位，遮罩在大板 y=420 的拼缝处不会漏出细线 -->
       <mask id="mWall" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
         <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
         <use href="#platePath" fill="#000"/>
-        <rect x="518" y="419" width="887" height="13" fill="#000"/>
+        <use href="#dangerGlass" fill="#000" transform="translate(0 -1)"/>
+        <rect x="518" y="419" width="677" height="70" fill="#000"/>
+        <use href="#legCut" fill="#000"/>
       </mask>
-      <filter id="fBlur"><feGaussianBlur stdDeviation="8"/></filter>
+      <!-- 右下底板的玻璃形体：与 .deco 里 .dangerPlate 同一轮廓，y 取 420（大板在 ROE 无描边） -->
+      <path id="dangerGlass" d="M1195,420 H1405 V489 H1195 Z M1195,420 V426 A6,6 0 0 0 1189,420 Z M1195,488 H1189 A6,6 0 0 0 1195,482 Z M1405,488 V482 A6,6 0 0 0 1411,488 Z"/>
+      <!-- 玻璃体 = 大板 + 右下底板；两块不重叠，半透明停靠不会叠双份 -->
+      <g id="panelBody"><use href="#platePath"/><use href="#dangerGlass"/></g>
+      <filter id="fCast" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4.5"/></filter>
+      <linearGradient id="gCastX" gradientUnits="userSpaceOnUse" x1="505" y1="0" x2="540" y2="0">
+        <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <mask id="mCast" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#000"/>
+        <rect x="505" y="418" width="700" height="71" fill="url(#gCastX)"/>
+        <use href="#legCut" fill="#fff"/>   <!-- 斜腿右侧一带：暗影在这里也显示，与条带顶边的暗影连成一圈 -->
+        <use href="#panelBody" fill="#000"/>
+      </mask>
+      <linearGradient id="gLegFade" gradientUnits="userSpaceOnUse" x1="520" y1="0" x2="558" y2="0">
+        <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <mask id="mCastLeg" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#000"/>
+        <use href="#legCut" fill="url(#gLegFade)"/>
+        <use href="#panelBody" fill="#000"/>
+      </mask>
+      <mask id="mRimOff" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
+        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
+        <rect x="505" y="417" width="910" height="7" fill="#000"/>
+        <path d="M515,222 L352,502.5 L437,530.5 L515,420 M742,118 L759.4,146.7 M348,509.5 L433,537.5 L388.9,600 L295.4,600 Z"
+              fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      </mask>
     </defs>
-    <g mask="url(#mShadow)">
-      <use class="pShadow" href="#platePath" transform="translate(10 2)" fill="#1a1c70" opacity=".38" filter="url(#fBlur)"/>
-    </g>
+    <!-- 侧壁 = #panelBody 自身的 drop-shadow（与装甲板 .blk 同一套 CSS 手段：单一线廓，不会在两块板的拼缝处露线） -->
     <g mask="url(#mWall)">
-      <use class="pWall" href="#platePath" transform="translate(5 7)" fill="#1c2066"/>
-      <use class="pWall2" href="#platePath" transform="translate(2 3)" fill="#343a9c"/>
+      <use class="wallSrc" href="#panelBody" fill="#000"/>
     </g>
-    <use href="#platePath" fill="url(#gPanel)"/>
-    <use class="pRim" href="#platePath" fill="none" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
+    <g mask="url(#mCast)">
+      <use class="castShadow" href="#panelBody" transform="translate(0 2)" fill="#00001c" opacity=".62" filter="url(#fCast)"/>
+    </g>
+    <g mask="url(#mCastLeg)">
+      <use class="castShadowLeg" href="#panelBody" transform="translate(4 2)" fill="#00001c" opacity=".7" filter="url(#fCast)"/>
+    </g>
+    <use href="#panelBody" fill="url(#gPanel)"/>
+    <use class="prim" mask="url(#mRimOff)" href="#platePath" fill="none" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
   </svg>
 
   <!-- ═══ 装甲 ═══ -->
@@ -113,39 +149,20 @@
       <rect id="barY" width="2" height="10"/>
       <rect id="barH" width="7" height="2"/>
       <rect id="barR" x="-1.5" y="-3.5" width="2" height="7" transform="rotate(30)"/>
-      <linearGradient id="gSeamX" gradientUnits="userSpaceOnUse" x1="513" y1="0" x2="600" y2="0">
-        <stop class="s0" offset="0"   stop-color="#343a9c"/>
-        <stop class="s1" offset=".32" stop-color="#1c2066"/>
-        <stop class="s2" offset="1"   stop-color="#0a0a34"/>
-      </linearGradient>
-      <mask id="mShadeBot" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="800">
-        <rect x="-100" y="-100" width="1700" height="800" fill="#fff"/>
-        <use href="#platePath" fill="#000"/>
-      </mask>
-      <rect id="blk0Edge" x="1195" y="420" width="210" height="69"/>
-      <filter id="fBlurX" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-      <mask id="mEdgeStrip" maskUnits="userSpaceOnUse" x="1300" y="400" width="200" height="120">
-        <rect x="1403" y="420" width="97" height="69" fill="#fff"/>
-      </mask>
     </defs>
 
-    <polygon class="blk0" aria-hidden="true" points="440,600 560,488 1500,488 1500,600"/>
+    <polygon class="floorPlate" aria-hidden="true" points="440,600 560,488 1500,488 1500,600"/>
     <polygon class="blk"  aria-hidden="true" points="515,222 583,222 583,420 515,420 437,530.5 352,502.5"/>
-    <polygon id="themeHot" class="blk themeHot" role="button" tabindex="0" aria-label="切换配色：EOE / ROE"
+    <polygon id="themeHot" class="blk themehot" role="button" tabindex="0" aria-label="切换配色：EOE / ROE / ROE EVA-05"
              points="348,509.5 433,537.5 388.9,600 295.4,600"/>
     <path id="clockHot" class="blk clk" d="M488 122A4 4 0 0 1 492 118L514 118L514 170L490.96 163.8A4 4 0 0 1 488 159.93Z"
           role="button" tabindex="0" aria-label="切换视图：倒计时 / 24H / 12H"/>
     <polygon class="blk"  aria-hidden="true" points="515,118 742,118 759.4,146.7 1405,146.7 1405,420 583,420 583,222 515,222"/>
-    <g class="blk0Cast" aria-hidden="true" mask="url(#mEdgeStrip)">
-      <use class="b0s"  href="#blk0Edge" transform="translate(10 2)" fill="#1a1c70" opacity=".38" filter="url(#fBlurX)"/>
-      <use class="b0w"  href="#blk0Edge" transform="translate(5 7)"  fill="#1c2066"/>
-      <use class="b0w2" href="#blk0Edge" transform="translate(2 3)"  fill="#343a9c"/>
-    </g>
-    <polygon class="blk0" aria-hidden="true" points="1195,422 1405,422 1405,489 1195,489"/>
-    <g class="baseShade" aria-hidden="true">
-      <rect mask="url(#mShadeBot)" x="505" y="420" width="900" height="2.5" fill="url(#gSeamX)"/>
-      <line x1="515" y1="420" x2="1405" y2="420" stroke="rgba(160,175,255,.28)" stroke-width="1"/>
-    </g>
+    <path class="eva05Glass" aria-hidden="true" d="M515,421 H1195 V488 H560 L440,600 H388.9 L433,537.5 L437,530.5 Z"/>
+    <path class="dangerPlate" aria-hidden="true" d="M1195,421 H1405 V489 H1195 Z
+         M1195,421 V427 A6,6 0 0 0 1189,421 Z
+         M1195,488 H1189 A6,6 0 0 0 1195,482 Z
+         M1405,488 V482 A6,6 0 0 0 1411,488 Z"/>   <!-- y=421：EOE 大板有 2px 描边，这块贴描边外沿；ROE 用 .plate 里 #dangerGlass 的 420 版 -->
 
     <g class="bk" aria-hidden="true">
       <use href="#barH" x="230" y="72"/>
@@ -170,7 +187,7 @@
       <use href="#bar" x="760" y="136"/>
       <use href="#bar" x="1011" y="136"/>
       <use href="#bar" x="1216" y="136"/>
-      <use href="#bar" x="1396" y="136"/>
+      <use href="#bar" x="1388" y="136"/>
       <use href="#bar" x="476" y="152"/>
       <use href="#bar" x="481" y="152"/>
       <use href="#bar" x="503" y="212"/>
@@ -195,11 +212,11 @@
       <use href="#barY" x="1029"/>
       <use href="#barY" x="1173"/>
       <use href="#barY" x="1178"/>
-      <!-- 这四根落在 DANGER / 裏コード 那一行，獣化下要留红，见 .yHot -->
-      <use class="yHot" href="#barY" x="1303"/>
-      <use class="yHot" href="#barY" x="1307"/>
-      <use class="yHot" href="#barY" x="1398"/>
-      <use class="yHot" href="#barY" x="1402"/>
+      <!-- 这四根落在 DANGER / 裏コード 那一行，獣化下要留红，见 .yhot -->
+      <use class="yhot" href="#barY" x="1303"/>
+      <use class="yhot" href="#barY" x="1307"/>
+      <use class="yhot" href="#barY" x="1398"/>
+      <use class="yhot" href="#barY" x="1402"/>
     </g>
     <!-- 青色刻度-->
     <g class="cy" aria-hidden="true">
@@ -248,13 +265,13 @@
   <div class="gradbar"></div>
 
   <!-- ═══ 标题 ═══ -->
-  <div class="abs glow jpL">活動限界まで</div>
-  <div class="abs glow enL">ACTIVE TIME REMAINING:</div>
-  <div class="abs glow atoL">あと</div>
+  <div class="abs glow titlejp">活動限界まで</div>
+  <div class="abs glow titleen">ACTIVE TIME REMAINING:</div>
+  <div class="abs glow titleato">あと</div>
 
   <!-- ═══ 数码管 ═══ -->
-  <div class="abs seg-wrap idle" id="segWrap"><div class="clock-dig" id="clockDig"></div></div>
-  <canvas class="fx" id="fxTop" width="1500" height="600" aria-hidden="true"></canvas>
+  <div class="abs segwrap idle" id="segWrap"><div class="clockdig" id="clockDig"></div></div>
+  <canvas class="fx" id="fxTop" aria-hidden="true"></canvas>
 
   <!-- ═══ 右列 ═══ -->
   <div class="sep" style="top:172px;--d:380ms"><i class="l"></i><i class="r"></i></div>
@@ -269,7 +286,7 @@
   <div class="box mode inactive dead" id="modeExternal" role="button" tabindex="0">
     <div class="jp">外部</div><div class="en">EXTERNAL</div><i class="zebra"></i>
   </div>
-  <div class="sep sm" style="top:413px;--d:260ms"><i class="l"></i><i class="r"></i></div>
+  <div class="sep" style="top:410px;--d:260ms"><i class="l"></i><i class="r"></i></div>
 
   <!-- ═══ 功能按钮 ═══ -->
   <div class="cell" data-bar="0" style="left:628px"  role="button" tabindex="0"><span class="txt">STOP</span><div class="redbar"></div></div>
@@ -277,10 +294,10 @@
   <div class="cell" data-bar="2" style="left:908px"  role="button" tabindex="0"><span class="txt">NORMAL</span><div class="redbar"></div></div>
   <div class="cell" data-bar="3" style="left:1048px" role="button" tabindex="0"><span class="txt">RACING</span><div class="redbar"></div></div>
 
-  <div class="themeTag" id="themeTag" aria-hidden="true">ROE</div>
+  <div class="themetag" id="themeTag" aria-hidden="true">ROE</div>
 
   <!-- ═══ 红色预警 ═══ -->
-  <div class="danger-cell" id="dangerCell"><div class="dstk">
+  <div class="dangercell" id="dangerCell"><div class="dstk">
     <div><span>D</span><span>A</span><span>N</span><span>G</span><span>E</span><span>R</span></div>
     <div><span>E</span><span>M</span><span>E</span><span>R</span><span>G</span><span>E</span><span>N</span><span>C</span><span>Y</span></div>
   </div></div>
@@ -298,8 +315,6 @@
   </div>
 
 </div></div>
-
-<!-- 底部热区-->
 </main></div>
 <!-- EVA-UPSTREAM:END -->
     <section id="rotateNotice" aria-label="EVA 横屏提示" hidden>

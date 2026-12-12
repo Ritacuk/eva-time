@@ -1,4 +1,4 @@
-const CACHE = "eva-chrono-release-dev-1.2.0-704d0f99ce98",
+const CACHE = "eva-chrono-release-dev-1.3.0-rc.1-ae4c81c2aa5a",
   ASSETS = ["./","./index.html","./manifest.webmanifest","./LICENSE","./app/care.js","./app/chrono.css","./app/core/backup.js","./app/core/db.js","./app/core/fonts.js","./app/core/format.js","./app/core/media.js","./app/core/power.js","./app/core/scenes.js","./app/core/time-engine.js","./app/eva.css","./app/eva.js","./app/eva/adapter.js","./app/main.js","./app/platform/pwa.js","./app/platform/runtime.js","./app/storage.js","./app/version.js","./public/icon-192.png","./public/icon-512.png","./public/icon.svg","./vendor/moveable.min.js","./vendor/provenance.json"];
 self.addEventListener("install", (event) =>
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS))),

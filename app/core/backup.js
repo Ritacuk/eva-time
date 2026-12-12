@@ -40,7 +40,7 @@ export async function exportBackup(settings, timer) {
     JSON.stringify({
       format: "EVA Chrono",
       version: 2,
-      appVersion: "1.1.0",
+      appVersion: "1.3.0",
       settings,
       timer,
       files,

@@ -1,6 +1,9 @@
 {
   "repository": "https://gitee.com/AmadeusC204/eva-ui-pannel.git",
-  "commit": "eae8b90afc0bdb8d600d7fea34ee433e0db50761",
-  "sha256": "b7fc7c2f391f682b0eefa4c5aa76c563b81da7e19d07c5f149c98580fdfef19e",
-  "contract": 1
+  "branch": "main",
+  "version": "1.8",
+  "commit": "4019b7f61aabe14908f2cc0d7b8b5c0657d932ba",
+  "entry": "src/活動限界まで.html",
+  "sha256": "f52a976d326a2de1f4ec90a52835a3e9bf631a96f6b6a68956949e6bb718875a",
+  "contract": 2
 }

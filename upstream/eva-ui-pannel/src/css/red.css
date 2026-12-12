@@ -1,0 +1,310 @@
+/* ══════════════════════════════════════════════════════════════
+   19 Red Skin（body.roe.beast / body.roe.danger）
+   ──────────────────────────────────────────────────────────────
+   19a 只留獣化独有的动效；本节不写 animation（唯一例外是关掉 pulse 呼吸）。
+   ⛔ 优先级就写在本节选择器里：每条都带 :where(:not(.blue))，蓝滤镜在场即整节失效。
+     :where() 权重为 0，所以加了它特异性不变；别删它改用章节位置来压。
+     新增红滤镜规则照这个格式写，19a 的动效不参与配色优先级、不必带。 */
+body.roe:is(.beast,.danger):where(:not(.blue)){
+  --rb3:linear-gradient(180deg,#0a0206 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#ff3a2a 0,#ff1c28 30%,#f01430 50%,#c80c28 68%,#7c0818 85%,#3c0310 100%) var(--rbMain);
+}
+.charge.red{background:var(--rb3);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .35s ease}
+/* 獣化图层：两张 canvas 与那张静态坏块 SVG 共用同一套铺满 + 淡入 */
+.fx,.fxfixed{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);pointer-events:none;opacity:0;transition:opacity .2s}
+body.beast .fx,body.beast .fxfixed{opacity:1}
+
+/* ── 背景：整屏红滤镜（同一支 --rb3） ─────────────────────── */
+body.beast:where(:not(.blue)) .charge.red,
+body.roe.danger:where(:not(.blue)) .charge.red{opacity:1}
+
+/* ── 背景内衬 ─────────────────────────────────────────────── */
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.inner,.leftbezel,.leftbar){background:#0b0207}
+
+/* 一个 :is() 同时认獣化 / 告急，整套红只写一份。本节用平铺规则，不用 CSS 嵌套（免依赖 Chrome ≥120）。 */
+body.roe:is(.beast,.danger):where(:not(.blue)){
+  /* ── 配色槽位：只赋值，规则本身在 17 章共用 ───────────────── */
+  /* 文字两档：--redTx 主文字 / --redTxDim 亮一档 / --redSh 共用字光 */
+  --redTx:#ff3a4c; --redTxDim:#ff6a76; --redSh:0 0 8px rgba(255,30,50,.75);
+  --txC:var(--redTx); --txSh:var(--redSh);
+  --cyan:#ffd6da;
+  --tkC:var(--cyan);
+  --tkG:drop-shadow(0 0 3px rgba(255,120,130,.8));
+  --glassV:rgba(150,16,34,.5);
+  --rimW:rgba(255,120,130,.3);
+  --segGlow:0 0 7px rgba(255,35,65,.7),2px 3px 0 rgba(40,0,10,.6);
+  --segBloom:drop-shadow(2px 3px 1px rgba(40,0,10,.6)) drop-shadow(0 0 5px rgba(255,40,70,.55)) drop-shadow(0 0 14px rgba(255,10,40,.28));
+  /* tkGlow / tkT2Glow / cellTickGlow / bkGlow 一律 var(--tkG)；只有 --cyGlow 更强一档 */
+  --tickC:#ff8a96;
+  --tkT2:#ff8a96;
+  --cyFill:#ff8a96;
+  --cyGlow:drop-shadow(0 0 3px rgba(255,130,140,.85));
+  --yeFill:#000;
+  --yeGlow:none;
+  --cellTick:#ff8a96;
+  --sepFill:#ff9aa4;
+  --sepGlow:0 0 6px rgba(255,90,110,.65);
+  --bkFill:#ff8a96;
+  /* 斜纹：只换第一色，第二色沿用 ROE 的 transparent */
+  --zl:#ff3a4c;
+  /* 按钮底色（规则在 18 章）：红滤镜下 .mode.active 与 .powerbox 本来就同一条渐变 */
+  --btnOnBg:linear-gradient(168deg,rgba(255,86,98,.9),rgba(198,22,40,.9));
+  --powerOnBg:var(--btnOnBg);
+  --btnOffBg:linear-gradient(180deg,rgba(210,44,64,.55),rgba(132,18,38,.62));
+  /* 提示条 */
+  --hintC:#ff9aa4;
+  --hintGlow:0 0 8px rgba(255,60,80,.5);
+  --hintBg:rgba(26,4,10,.9);
+  --hintRim:rgba(255,120,130,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(255,50,70,.22);
+  /* 装甲板槽位与分界彩条（消费规则在 17 章） */
+  --plateTop:#2a0a12; --plateMid:#34101a; --plateBot:#4e1222;
+  --plateD0:#16030a;
+  --plateRim:rgba(255,120,130,.28);
+  --glineBg:linear-gradient(90deg,#ff5a6a,#ff2030);
+  --glineSh:0 0 7px rgba(255,40,60,.6);
+  --titleC:#ff3a4c; --titleEnC:#ff3a4c;
+  --titleSh:2px 3px 1px rgba(0,0,0,.98),0 0 8px rgba(255,30,50,.55),0 0 22px rgba(255,20,40,.22);
+  --titleEnSh:var(--titleSh);
+  /* 倒计时点亮段：红档覆盖 17 章的默认 --cdBloom */
+  --cdBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 6px rgba(255,40,60,.85)) drop-shadow(0 0 22px rgba(255,10,40,.5));
+  /* 未选中档位与「告急 × 归零」补丁共用的三层红光 */
+  --redInkGlow:0 0 9px rgba(255,70,90,.5),0 0 24px rgba(255,30,50,.28),0 0 56px rgba(255,10,30,.14);
+}
+
+/* 只有 DANGER / 裏コード 那行的四根（x 1303/1307/1398/1402）留红：.ye 转黑后它们贴着红灯带，
+   跟着一起黑会断成一截。色值同 .bk / .cy 的 #ff8a96，光晕同理。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .ye>.yhot,
+body.roe.eva05 .ye>.yhot{fill:#ff8a96;filter:drop-shadow(0 0 3px rgba(255,120,130,.85))}
+
+/* ── 文字：一律 #ff3a4c ────────────────────────────────────── */
+/* ⛔ 标题不要并进这条 :is()：它取参数里最高的权重，混进 .mode .jp 会把单类那批抬到 (0,4,1)。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+/* ⛔ DANGER 文字单列：(0,3,1) 比 19a 的獣化补丁 (0,4,1) 低一档，补丁就不必靠章节位置去覆盖它。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .dstk{
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+
+/* ── 数码管：全红（獣化的抖动在 19a，告急不加） ─────────────── */
+body.roe:is(.beast,.danger):where(:not(.blue)) .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
+body.roe:is(.beast,.danger):where(:not(.blue)) .dot{background:#ff1e3a}
+body.roe:is(.beast,.danger):where(:not(.blue)) .segwrap .digit .seg.hl{fill:url(#gSegR);stroke:#ffd2d8;stroke-width:1.6;filter:none}
+
+/* ── 按钮 ──────────────────────────────────────────────────── */
+body.roe:is(.beast,.danger):where(:not(.blue)) .box{
+  color:var(--redTxDim);
+  text-shadow:0 0 9px rgba(255,90,110,.62),0 0 24px rgba(255,50,70,.38),0 0 56px rgba(255,30,50,.18);
+}
+
+/* 抬起的内部/外部与通电的主電源：红玻璃 + 暗红硬侧壁。
+   ⛔ 顺带停掉 pulse 呼吸：animation:pulse 的 filter:brightness(1.1↔1.4) 会把文字光晕一起提亮，
+     红底上糊成一团光。只停动画，材质/阴影全用现成的。 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active,
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){
+  --wall:var(--wallRedSoft);
+  border-color:rgba(255,180,190,.5);
+  box-shadow:var(--wall);
+  animation:none;
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active{color:var(--redTxDim)}
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){color:var(--redTxDim)}
+
+/* 未点的那一块也要读作红色：底色转红、边框转红，而不是只剩字是红的 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.inactive{
+  color:var(--redTxDim);
+  border-color:rgba(255,130,142,.34);
+  text-shadow:var(--redInkGlow);
+}
+
+/* 功能格文字：比标题那档 #ff3a4c 亮一档 */
+body.roe:is(.beast,.danger):where(:not(.blue)) .cell{color:var(--redTxDim)}
+body.roe:is(.beast,.danger):where(:not(.blue)).pw:not(.zero) :is(.cell[data-bar="2"],.cell[data-bar="3"]) .redbar{opacity:1}
+/* RACING 红条：獣化下从内部点击到定格结束保持不亮；定格结束后进入 1.3s 循环 */
+body.roe.beast:where(:not(.blue)):not(.zero):not(.cdrun).pw[data-mode="internal"] .cell[data-bar="3"] .redbar{opacity:0}
+body.roe.beast:where(:not(.blue)):not(.zero).cdrun.pw .cell[data-bar="3"] .redbar{
+  opacity:1;animation:racingCycle 1.3s steps(1,end) infinite;
+}
+@keyframes racingCycle{
+  0%       {opacity:1}
+  38.46%   {opacity:0}
+  46.15%   {opacity:1}
+  53.85%   {opacity:0}
+  61.54%,100%{opacity:1}
+}
+
+/* 裏コード：材质转红；「抬起」仍旧只属于獣化（见 18 章与 19a） */
+body.roe:is(.beast,.danger):where(:not(.blue)) .subbox{
+  background:var(--subBg);
+  border-color:rgba(255,140,152,.72);
+  color:var(--redTx);
+  text-shadow:var(--dstkGlow);
+}
+
+/* 告急 × 归零：18 章 `body.roe.zero:not(.clk) .mode.inactive`(0,5,1) 会压过红滤镜，
+   归零的暗相照样是红底，所以按同一档红再钉一次。 */
+body.roe.danger.zero:not(.clk):where(:not(.blue)) .mode.inactive{
+  text-shadow:var(--redInkGlow);
+}
+
+/* ── 磨砂亚克力：字光三层弥散，底板透光、边框柔化 ───────────────── */
+body.roe:is(.beast,.danger):where(:not(.blue)) :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2),
+body.roe:is(.beast,.danger):where(:not(.blue)) .dstk{
+  text-shadow:0 0 4px rgba(255,70,90,.32),0 0 14px rgba(255,40,60,.22),0 0 34px rgba(255,20,40,.1)!important;
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .box{
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.active,
+body.roe:is(.beast,.danger):where(:not(.blue)) .powerbox:not(.off){
+  --btnOnBg:linear-gradient(168deg,rgba(255,110,125,.55),rgba(210,40,60,.62));
+  border-color:rgba(255,170,180,.35);
+}
+body.roe:is(.beast,.danger):where(:not(.blue)) .mode.inactive{
+  --btnOffBg:linear-gradient(180deg,rgba(220,60,80,.35),rgba(140,25,45,.42));
+  border-color:rgba(255,140,150,.28);
+}
+
+/* ═══ 19a 獣化 The Beast · 动效与花屏（body.roe.beast） ═══════
+   颜色全在 19 章，这里只有会动的东西：整屏亮度抖 / 标题字抖 / 数码管抖 /
+   DANGER 警报闪 / 幽灵段 / 花屏图层。 */
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span{
+  display:inline-block;
+  animation:chJitA var(--jd,2.2s) steps(1,end) infinite;
+  animation-delay:var(--td,0s);
+}
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.j2{animation-name:chJitB}
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.j3{animation-name:chJitC}
+body.roe.beast:not(.zero) :is(.titlejp,.titleen,.titleato)>span.dim{
+  animation:chFade 1.3s ease-in-out 1 both;
+}
+@keyframes chJitA{
+  0%,100%{translate:0 0}
+  11%{translate:.5px -.35px}
+  23%{translate:-.6px .3px}
+  34%{translate:.4px .5px}
+  46%{translate:-.45px -.5px}
+  58%{translate:.6px .2px}
+  71%{translate:-.5px .4px}
+  83%{translate:.3px -.4px}
+}
+@keyframes chJitB{
+  0%,100%{translate:0 0}
+  9%{translate:0 -.7px}
+  18%{translate:0 .3px}
+  29%{translate:-.35px -.6px}
+  41%{translate:0 .5px}
+  53%{translate:.3px 0}
+  64%{translate:0 -.75px}
+  76%{translate:-.3px .4px}
+  88%{translate:0 .3px}
+}
+@keyframes chJitC{
+  0%,100%{translate:0 0}
+  14%{translate:.7px .3px}
+  26%{translate:.2px -.3px}
+  38%{translate:-.65px .45px}
+  47%{translate:.55px .5px}
+  62%{translate:-.5px -.4px}
+  74%{translate:.6px -.2px}
+  86%{translate:-.25px .3px}
+}
+@keyframes chFade{
+  0%{-webkit-text-fill-color:#ff3a4c;filter:drop-shadow(0 0 0 rgba(255,240,244,0));translate:0 0}
+  34%{-webkit-text-fill-color:#ffa0ae;filter:drop-shadow(0 0 3px rgba(255,210,220,.6));translate:.8px -.9px}
+  66%{-webkit-text-fill-color:#ff5f70;filter:drop-shadow(0 0 2px rgba(255,150,165,.4));translate:-.7px .6px}
+  100%{-webkit-text-fill-color:#ff3a4c;filter:drop-shadow(0 0 0 rgba(255,240,244,0));translate:0 0}
+}
+
+body.roe.beast .segwrap{animation:segJitter .18s steps(2) infinite}
+@keyframes segJitter{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(1px,0)}
+  50%{transform:translate(-1px,1px)}
+  75%{transform:translate(0,-1px)}
+  100%{transform:translate(1px,0)}
+}
+
+/* 内外部文字不闪烁 */
+body.roe.beast .mode.inactive .jp,
+body.roe.beast .mode.inactive .en{
+  animation:none;
+  opacity:1;
+}
+
+/* 獣化下的 DANGER 文字 
+(0,4,1) 压过上一条的 (0,3,1) 靠的是权重，不是位置。 */
+body.roe.beast .dangercell .dstk{
+  filter:none;
+  text-shadow:var(--dGlow,var(--gOn));
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.roe.beast .dangercell,body.roe.beast .dangercell.on{animation:none}
+  body.roe.beast .dangercell .dstk{animation:none}
+  body.roe.beast .inner,
+  body.roe.beast .segwrap{animation:none}
+  body.roe.beast.cdrun .cell[data-bar="3"] .redbar{animation:none}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   獣化：内部 / 外部 / 主電源 的「花屏」故障效果
+   覆盖层 .gl：整板偏粉闪 / 分块明暗 / 小马赛克块 / 长短不一的红条
+   ══════════════════════════════════════════════════════════════ */.gl{position:absolute;inset:0;pointer-events:none;display:none;z-index:4}
+body.roe.beast .mode:not(.dead) .gl,
+body.roe.beast .powerbox:not(.off) .gl{display:block}
+/* 未激活的那块整体弱一档 */
+body.roe.beast .mode.inactive .gl{opacity:.6}
+.gl i{position:absolute;display:block;opacity:0;pointer-events:none}
+/* 亮度层：整块板的亮度档位硬切（选中的那块≈稳定偏亮 / 主電源≈偶尔掉一档 / 未选中的那块≈频繁起伏） */
+.glv{position:absolute;inset:0;pointer-events:none;display:none;z-index:3;background:transparent}
+body.roe.beast .mode:not(.dead) .glv,
+body.roe.beast .powerbox:not(.off) .glv{display:block}
+
+/* A/B V5：三色重排（抬起 / 没抬起 / 闪亮最亮），沿用原版 glv 时间档 */
+body.roe.beast:where(:not(.blue)) .mode.active,
+body.roe.beast:where(:not(.blue)) .powerbox:not(.off){
+  --btnOnBg:rgb(186,11,20);
+  --powerOnBg:var(--btnOnBg);
+  border-color:rgba(255,140,152,.72);
+}
+body.roe.beast:where(:not(.blue)) .mode.inactive{
+  --btnOffBg:rgb(93,7,11);
+  border-color:rgba(255,140,152,.42);
+}
+
+/* 獣化归零：DANGER 复用 ROE 归零内部的抬起红板，本体与文字都不再闪、不再抖 */
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell,
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell.on{
+  --wall:var(--wallRedUp);
+  transform:var(--lift);
+  box-shadow:var(--wall);
+  animation:none;
+}
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell::before{
+  animation:none;
+  background:var(--subBg);
+  border-color:rgba(230,140,158,.62);
+  box-shadow:var(--wall);
+}
+body.roe.zero:not(.clk).beast:where(:not(.blue)) .dangercell .dstk{
+  animation:none;
+  opacity:1;
+  color:#ff3a4c;
+  text-shadow:0 0 9px rgba(255,60,80,.5),0 0 24px rgba(255,40,60,.3);
+}
+
+/* 獣化 / 告急：抬起侧壁改用同材质暗红亚克力，不再压成近黑 */
+body.roe.beast:where(:not(.blue)) .mode.active,
+body.roe.beast:where(:not(.blue)) .powerbox:not(.off){
+  --wall:2px 3px 0 0 rgba(126,8,17,.88),
+         3px 5px 0 -1px rgba(70,5,12,.72);
+}
+body.roe.danger:where(:not(.blue)) .mode.active,
+body.roe.danger:where(:not(.blue)) .powerbox:not(.off){
+  --wall:2px 3px 0 0 rgba(150,30,48,.82),
+         3px 5px 0 -1px rgba(88,12,24,.7);
+}
