@@ -2,11 +2,14 @@
   "config": {
     "argv": [
       "/usr/bin/node",
-      "/mnt/MintData1/AI/eva-time/node_modules/@playwright/test/cli.js",
-      "test"
+      "/mnt/MintData1/AI/03_gongzuo_xiangmu/eva_time/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/pwa-update.spec.js",
+      "tests/e2e/upstream-1.8.spec.js",
+      "tests/e2e/updater.spec.js"
     ],
-    "configFile": "/mnt/MintData1/AI/eva-time/playwright.config.js",
-    "rootDir": "/mnt/MintData1/AI/eva-time/tests/e2e",
+    "configFile": "/mnt/MintData1/AI/03_gongzuo_xiangmu/eva_time/playwright.config.js",
+    "rootDir": "/mnt/MintData1/AI/03_gongzuo_xiangmu/eva_time/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +25,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/mnt/MintData1/AI/eva-time/test-results",
+        "outputDir": "/mnt/MintData1/AI/03_gongzuo_xiangmu/eva_time/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +33,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/mnt/MintData1/AI/eva-time/tests/e2e",
+        "testDir": "/mnt/MintData1/AI/03_gongzuo_xiangmu/eva_time/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -68,923 +71,13 @@
     "updateSourceMethod": "patch",
     "version": "1.61.1",
     "workers": 1,
-    "webServer": null
+    "webServer": {
+      "command": "node scripts/serve.mjs . --port 4173",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true
+    }
   },
   "suites": [
-    {
-      "title": "chrono.spec.js",
-      "file": "chrono.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "original power, charging, square keyboard cycle, colors, reserve and speed indicators",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2871,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:05.921Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-44863bd8eda846ee0e58",
-          "file": "chrono.spec.js",
-          "line": 36,
-          "column": 1
-        },
-        {
-          "title": "countdown shares deadline across themes, danger, pause reload, background catch-up and zero",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4082,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:08.953Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-644cd80c75d72a61b6fa",
-          "file": "chrono.spec.js",
-          "line": 72,
-          "column": 1
-        },
-        {
-          "title": "original square freezes then resumes countdown; theme switch does not",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2413,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:13.061Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-c79511548421a2c83e1e",
-          "file": "chrono.spec.js",
-          "line": 103,
-          "column": 1
-        },
-        {
-          "title": "EVA and photo fit 375x812",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1989,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:15.498Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-91c854c64d4bd8f1c717",
-          "file": "chrono.spec.js",
-          "line": 125,
-          "column": 3
-        },
-        {
-          "title": "EVA and photo fit 390x844",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1873,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:17.514Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-2cf8fe04c029d85f11c0",
-          "file": "chrono.spec.js",
-          "line": 125,
-          "column": 3
-        },
-        {
-          "title": "EVA and photo fit 844x390",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2296,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:19.415Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-dab56d92c23ba595235f",
-          "file": "chrono.spec.js",
-          "line": 125,
-          "column": 3
-        },
-        {
-          "title": "EVA and photo fit 1366x768",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2615,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:21.736Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-e7510075da77e9f57a4f",
-          "file": "chrono.spec.js",
-          "line": 125,
-          "column": 3
-        },
-        {
-          "title": "EVA and photo fit 1920x1080",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2937,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:24.369Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-9e694c4d8d9020e3c8bd",
-          "file": "chrono.spec.js",
-          "line": 125,
-          "column": 3
-        },
-        {
-          "title": "upload, independent background properties, image replacement, reload and deletion",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2454,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:27.322Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-1016c97d77a4da534820",
-          "file": "chrono.spec.js",
-          "line": 177,
-          "column": 1
-        },
-        {
-          "title": "font, box appearance, mouse drag, resize handles and display lock persist",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3140,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:29.799Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-41597ecd2372eb3d9636",
-          "file": "chrono.spec.js",
-          "line": 218,
-          "column": 1
-        },
-        {
-          "title": "native touch drag and two finger pinch use Moveable",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2693,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:32.964Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-5923d15e88e6c38f664e",
-          "file": "chrono.spec.js",
-          "line": 276,
-          "column": 1
-        },
-        {
-          "title": "drift bounds, editing reset, and disabling preserve saved layout",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1896,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:35.674Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-795fc109ae3300996261",
-          "file": "chrono.spec.js",
-          "line": 329,
-          "column": 1
-        },
-        {
-          "title": "auto black overlay wakes by touch, brightness is visual only",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1440,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:37.587Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-5bb1aa46eb96f8787037",
-          "file": "chrono.spec.js",
-          "line": 375,
-          "column": 1
-        },
-        {
-          "title": "offline reload retains images, settings and complete local app assets",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2239,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:39.046Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-a884d177e0d60e21e838",
-          "file": "chrono.spec.js",
-          "line": 392,
-          "column": 1
-        },
-        {
-          "title": "corrupt and unavailable storage safely degrade",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1912,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:41.312Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-d0b6ebad78fb50a708ea",
-          "file": "chrono.spec.js",
-          "line": 417,
-          "column": 1
-        },
-        {
-          "title": "repeated mode/editor switches keep listeners, timers and DOM bounded; no external requests or console errors",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 10926,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:43.248Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "resource-stability",
-                      "contentType": "application/json",
-                      "body": "ewogICJiZWZvcmUiOiB7CiAgICAiZG9jdW1lbnRzIjogMywKICAgICJub2RlcyI6IDM4MjcsCiAgICAianNFdmVudExpc3RlbmVycyI6IDE5MAogIH0sCiAgImFmdGVyIjogewogICAgImRvY3VtZW50cyI6IDMsCiAgICAibm9kZXMiOiAzODI3LAogICAgImpzRXZlbnRMaXN0ZW5lcnMiOiAxOTAKICB9LAogICJoZWFwQmVmb3JlIjogewogICAgInVzZWRTaXplIjogMzU3ODA0MCwKICAgICJ0b3RhbFNpemUiOiA0ODI1MDg4LAogICAgImVtYmVkZGVySGVhcFVzZWRTaXplIjogMjk5OTI4OCwKICAgICJiYWNraW5nU3RvcmFnZVNpemUiOiA0MTQyNDIKICB9LAogICJoZWFwQWZ0ZXIiOiB7CiAgICAidXNlZFNpemUiOiA0MTc5NDMyLAogICAgInRvdGFsU2l6ZSI6IDQ1NjI5NDQsCiAgICAiZW1iZWRkZXJIZWFwVXNlZFNpemUiOiAyNzI0MTg0LAogICAgImJhY2tpbmdTdG9yYWdlU2l6ZSI6IDQxNDI2OQogIH0sCiAgInRpbWVyc0JlZm9yZSI6IDEsCiAgInRpbWVyc0FmdGVyIjogMQp9"
-                    }
-                  ]
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-23cf0987e71417ea4f48",
-          "file": "chrono.spec.js",
-          "line": 452,
-          "column": 1
-        },
-        {
-          "title": "background slideshow advances and rotation keeps separate base layouts",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 12980,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:44:54.198Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-8e1e19fadb304a54d889",
-          "file": "chrono.spec.js",
-          "line": 538,
-          "column": 1
-        },
-        {
-          "title": "clock stays retrievable at edges; 12h display, large styles, align, defaults",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2779,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:07.205Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-01704dc52d60e5910292",
-          "file": "chrono.spec.js",
-          "line": 594,
-          "column": 1
-        },
-        {
-          "title": "48 hour accelerated clock run and hidden-page deadline recovery",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4072,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:10.008Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-a7b2aa3177c44f307663",
-          "file": "chrono.spec.js",
-          "line": 622,
-          "column": 1
-        },
-        {
-          "title": "duration edits apply to the next run without changing the active shared countdown",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2463,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:14.108Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-cda6e39b8ba41194b02d",
-          "file": "chrono.spec.js",
-          "line": 664,
-          "column": 1
-        },
-        {
-          "title": "desktop fullscreen responds and missing system APIs degrade with a message",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1756,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:16.600Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-72f4bebcf7ec63f2aec8",
-          "file": "chrono.spec.js",
-          "line": 683,
-          "column": 1
-        },
-        {
-          "title": "zero remains zero and red after editing next duration and reloading",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2487,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:18.386Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-45ff91e1bad3ba806ce7",
-          "file": "chrono.spec.js",
-          "line": 707,
-          "column": 1
-        },
-        {
-          "title": "resume from clock updates EVA view classes; clock after zero stops countdown flashing",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2486,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:20.906Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-3ee87fbdc7fda3df283f",
-          "file": "chrono.spec.js",
-          "line": 726,
-          "column": 1
-        },
-        {
-          "title": "hidden EVA beast canvases stop painting in photo mode and resume on return",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3001,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:23.423Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "cf0a5e5320e2b4917527-658cf3d5bfafa4404b77",
-          "file": "chrono.spec.js",
-          "line": 760,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "contract.spec.js",
-      "file": "contract.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "EVA adapter disposal and remount retain one subscription, one button command and original digit count",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 898,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:26.451Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b7d722044703359ef7e1-768997742cb23bc04428",
-          "file": "contract.spec.js",
-          "line": 2,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "orientation.spec.js",
-      "file": "orientation.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "mobile EVA requests landscape without changing deadline; portrait offers pictures and original wide armor returns after rotation",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2721,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:27.380Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "dd41c42407717c0d7c97-ba9da161d1c7454782af",
-          "file": "orientation.spec.js",
-          "line": 2,
-          "column": 1
-        }
-      ]
-    },
     {
       "title": "pwa-update.spec.js",
       "file": "pwa-update.spec.js",
@@ -1007,12 +100,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3483,
+                  "duration": 6829,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-07T16:45:30.129Z",
+                  "startTime": "2026-12-12T08:06:54.482Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1028,13 +121,13 @@
       ]
     },
     {
-      "title": "upgrade.spec.js",
-      "file": "upgrade.spec.js",
+      "title": "updater.spec.js",
+      "file": "updater.spec.js",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "each image retains independent time/date style, layout and background across restart",
+          "title": "updater stays strictly offline by default and handles up-to-date, update-available (XSS-safe), dismiss, and network error",
           "ok": true,
           "tags": [],
           "tests": [
@@ -1049,12 +142,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2668,
+                  "duration": 3511,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-07T16:45:33.646Z",
+                  "startTime": "2026-12-12T08:07:01.515Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1062,13 +155,55 @@
               "status": "expected"
             }
           ],
-          "id": "3f8ad85b03b914d28022-c728ab51c9fa0cb909ef",
-          "file": "upgrade.spec.js",
-          "line": 28,
+          "id": "fbdbfd5106b343b82654-7824f6a8c011b1c40fe9",
+          "file": "updater.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "upstream-1.8.spec.js",
+      "file": "upstream-1.8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "upstream 1.8 themes: EOE -> ROE -> EVA-05 cycle, English labels, no reserve/beast in EVA-05",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25225,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T08:07:05.070Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9eb2231ab90ec0d697d-82350c4c9d4c2f95ce16",
+          "file": "upstream-1.8.spec.js",
+          "line": 8,
           "column": 1
         },
         {
-          "title": "scene copy, reorder, fixed/random/manual playback do not reset a running timer",
+          "title": "upstream 1.5/1.8 filters: Blue (F) and A.T. Field Dusk (G), ironDanger precedence, and Settings drawer controls",
           "ok": true,
           "tags": [],
           "tests": [
@@ -1083,12 +218,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3254,
+                  "duration": 15936,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-07T16:45:36.346Z",
+                  "startTime": "2026-12-12T08:07:30.327Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1096,13 +231,13 @@
               "status": "expected"
             }
           ],
-          "id": "3f8ad85b03b914d28022-949388c63ae4c5203aa2",
-          "file": "upgrade.spec.js",
-          "line": 58,
+          "id": "a9eb2231ab90ec0d697d-a089131a1d8e76922639",
+          "file": "upstream-1.8.spec.js",
+          "line": 46,
           "column": 1
         },
         {
-          "title": "local TTF/OTF/WOFF/WOFF2 imports persist, deduplicate, fall back on damage and unload on deletion",
+          "title": "upstream 1.8 wide countdown (>=10 min), cdrun, rules, reset defaults, and Tab a11y navigation",
           "ok": true,
           "tags": [],
           "tests": [
@@ -1117,12 +252,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2387,
+                  "duration": 4924,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-07T16:45:39.631Z",
+                  "startTime": "2026-12-12T08:07:46.301Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1130,13 +265,13 @@
               "status": "expected"
             }
           ],
-          "id": "3f8ad85b03b914d28022-2c015e43b81feef542c1",
-          "file": "upgrade.spec.js",
-          "line": 97,
+          "id": "a9eb2231ab90ec0d697d-aee733bf237a0c77f830",
+          "file": "upstream-1.8.spec.js",
+          "line": 88,
           "column": 1
         },
         {
-          "title": "date presets and safe custom format preview independent of time format",
+          "title": "legacy eva -> eva05 migration and EVA.set/state/reset debug API",
           "ok": true,
           "tags": [],
           "tests": [
@@ -1151,12 +286,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1392,
+                  "duration": 2935,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-07T16:45:42.050Z",
+                  "startTime": "2026-12-12T08:07:51.251Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1164,179 +299,9 @@
               "status": "expected"
             }
           ],
-          "id": "3f8ad85b03b914d28022-fd12a7b1374227c408de",
-          "file": "upgrade.spec.js",
-          "line": 143,
-          "column": 1
-        },
-        {
-          "title": "complete local backup restores scenes/fonts and corruption leaves originals untouched",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3229,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:43.466Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3f8ad85b03b914d28022-bc3045b374e6bd164def",
-          "file": "upgrade.spec.js",
-          "line": 162,
-          "column": 1
-        },
-        {
-          "title": "1.0 local configuration and image bytes migrate without altering the rollback database",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 739,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:46.714Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3f8ad85b03b914d28022-748a53ff343a260ae148",
-          "file": "upgrade.spec.js",
-          "line": 208,
-          "column": 1
-        },
-        {
-          "title": "power modes and image resources remain bounded under many scene changes",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4021,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:47.475Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3f8ad85b03b914d28022-3fca9731ec0b2607e045",
-          "file": "upgrade.spec.js",
-          "line": 279,
-          "column": 1
-        },
-        {
-          "title": "newer synchronous configuration survives a pending IndexedDB write and structuredClone absence",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1511,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:51.524Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3f8ad85b03b914d28022-54ac66bcaaf46d9c30ee",
-          "file": "upgrade.spec.js",
-          "line": 309,
-          "column": 1
-        },
-        {
-          "title": "scene order responds to native touch handle dragging on a phone viewport",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1699,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-07T16:45:53.062Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3f8ad85b03b914d28022-dad7d9478508fd50a881",
-          "file": "upgrade.spec.js",
-          "line": 335,
+          "id": "a9eb2231ab90ec0d697d-8495475c5e2a394de519",
+          "file": "upstream-1.8.spec.js",
+          "line": 128,
           "column": 1
         }
       ]
@@ -1344,9 +309,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-07T16:44:05.164Z",
-    "duration": 109810.017,
-    "expected": 36,
+    "startTime": "2026-12-12T08:06:52.810Z",
+    "duration": 61551.496,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

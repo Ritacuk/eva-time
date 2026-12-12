@@ -36,8 +36,9 @@ export async function copyRuntime(target, info) {
     await copyFile(file, target + "/" + file);
   for (const dir of ["app", "vendor", "public"])
     await cp(dir, target + "/" + dir, { recursive: true });
-  await writeFile(
-    target + "/app/version.js",
-    `export const APP_VERSION=${JSON.stringify(info.version)};\nexport const RELEASE_ID=${JSON.stringify(info.id)};\n`,
+  const versionSrc = (await readFile("app/version.js", "utf8")).replace(
+    /export const RELEASE_ID\s*=\s*"[^"]*";/,
+    `export const RELEASE_ID = ${JSON.stringify(info.id)};`,
   );
+  await writeFile(target + "/app/version.js", versionSrc);
 }

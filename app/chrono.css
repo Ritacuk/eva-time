@@ -550,7 +550,8 @@ body.editing.box-selected .moveable-control-box {
     display: none;
   }
 }
-body.portrait .seg-wrap {
+body.portrait .seg-wrap,
+body.portrait .segwrap {
   background: #000;
 }
 body.portrait .box {
@@ -563,6 +564,7 @@ body.portrait .cell {
   bottom: 8%;
 }
 body.portrait .danger-cell,
+body.portrait .dangercell,
 body.portrait .subbox {
   bottom: 1%;
 }
@@ -575,6 +577,17 @@ body.portrait .charge.red {
    Original amber/cyan SVG glows and warning filters are unchanged. */
 .panel {
   filter: none;
+}
+/* P0/1.8 perf: gate inactive full-panel overlay/mask layers out of raster/composite when off */
+body:not(.roe) .charge.alt,
+body:not(.roe) .plate,
+body:not(.beast):not(.danger) .charge.red,
+body:not(.blue) .charge.blue,
+body:not(.dusk) .charge.dusk,
+body:not(.eva05) .charge.eva05,
+body:not(.beast) .fx,
+body:not(.beast) .fxfixed {
+  display: none;
 }
 .scene-card {
   position: relative;
@@ -630,7 +643,8 @@ body.power-eco .mode.active,
 body.power-eco .powerbox.off {
   animation-duration: 3.2s;
 }
-body.power-eco .fx-fixed {
+body.power-eco .fx-fixed,
+body.power-eco .fxfixed {
   opacity: 0.7;
 }
 
@@ -693,4 +707,110 @@ body.power-eco .fx-fixed {
 body.eva-rotation-required #evaClip {
   visibility: hidden;
   pointer-events: none;
+}
+.eva-rule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ffffff10;
+}
+.eva-rule-row select {
+  width: auto !important;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 4px 6px !important;
+}
+.eva-rule-hms {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.eva-rule-hms input {
+  width: 44px !important;
+  padding: 4px !important;
+  text-align: center;
+}
+.eva-rule-acts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: #c1c1bc;
+}
+.eva-rule-acts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.eva-rule-acts input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+}
+.eva-rule-del {
+  min-height: 30px !important;
+  padding: 2px 8px !important;
+  margin-left: auto;
+}
+.eva-toggle-btn[aria-pressed="true"] {
+  border-color: #e9a94d;
+  background: #3a3122;
+  color: #ffe3b0;
+}
+#controls button.has-update {
+  position: relative;
+}
+#controls button.has-update::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e9a94d;
+  box-shadow: 0 0 8px #e9a94d;
+}
+.update-card {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #ffffff1c;
+  border-radius: 10px;
+  background: #121517;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #dcd9d0;
+}
+.update-card strong {
+  color: #f3c478;
+}
+.update-notes {
+  margin: 8px 0;
+  padding: 8px;
+  max-height: 140px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #0b0d0e;
+  border: 1px solid #ffffff10;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #b7bcb9;
+}
+.about-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: #c1c1bc;
+  margin: 6px 0 10px;
+}
+.about-meta dt {
+  color: #8f9694;
+}
+.about-meta dd {
+  margin: 0;
+  text-align: right;
+  word-break: break-all;
 }

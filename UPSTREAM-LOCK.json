@@ -1,0 +1,77 @@
+{
+  "repository": "https://gitee.com/AmadeusC204/eva-ui-pannel.git",
+  "branch": "main",
+  "stableVersion": "1.8",
+  "stableCommit": "4019b7f61aabe14908f2cc0d7b8b5c0657d932ba",
+  "stableCommitDate": "2026-12-08T20:11:19+08:00",
+  "syncDate": "2026-12-12",
+  "snapshotDir": "upstream/eva-ui-pannel",
+  "entry": "src/活動限界まで.html",
+  "contract": 2,
+  "files": {
+    "src/活動限界まで.html": "f52a976d326a2de1f4ec90a52835a3e9bf631a96f6b6a68956949e6bb718875a",
+    "src/css/base.css": "41b7392fb0b1bf2bb63bec292d9e72392b182178d3ae6c3e3b1e4ffe78b5d28f",
+    "src/css/roe.css": "6431482d36472eeac62d2da3ab814ef64913b75ea1488f38cbde33b6339e6d42",
+    "src/css/red.css": "d5c05afe58bd3940cd20f1311f7739dfd61ab42dfdd4fa017b89ee97e5d749dd",
+    "src/css/blue.css": "bba0a9e626cd96ef35f65f93303cae13626c299732383697d68da0e816a19396",
+    "src/css/eva05.css": "7d1580996f8914620d1736438929502866c20311553e01906d22006be346a920",
+    "src/css/dusk.css": "11b9ca1010522909ee85f1fca453d58532049f60815489770219e64419686187",
+    "src/js/random.js": "a9ecccb3d5aed87a4260e85d8667bf49423af4b9f80fd51d4d61e6865f8a661e",
+    "src/js/glitch.js": "ead5c6cc5ae731caf2959096b3f153807b70812bd209c3c1b427428e6221f382",
+    "src/js/config.js": "4d25e73ac196dbdea0bca3c3da946c84a779f4f10a79316593158a5c0ec97768"
+  },
+  "extraCommits": [
+    {
+      "sha": "0687fecb9d12341e7f85fb27cde4cdd505e00684",
+      "date": "2026-12-11T02:12:57+08:00",
+      "subject": "fix:缩放修复",
+      "scope": "仅引入 base.css 中 body.cd-wide:not(.clk) 的 6 位数码管显示修复规则，使 10 分钟以上宽档倒计时正确显示。"
+    }
+  ],
+  "adoptedFeatures": [
+    "1.5: 关闭电源左下角遮罩漏光修复 (--maskOnY: -2.1) 与 ROE 装甲板形状/拼缝修复 (#panelBody/#dangerGlass)",
+    "1.5: 蓝滤镜 (body.roe.blue, F 键与设置面板切换, 予備默认开/归零默认关)",
+    "1.6: 第三主题 ROE EVA-05 (全英文标题/黄橙渐变数码管/圆点背景/edanger/无予備无獣化)",
+    "1.6: 状态机入口收敛与控制台调试 API (EVA.set / EVA.state / EVA.reset)",
+    "1.7: 装甲侧壁单廓阴影、獣化 DANGER 21 帧 880ms 动效、移除整屏 beastFlick 与 inactive 噪点",
+    "1.7: 獣化 RACING 红条由 body.cdrun 驱动 1.3s 循环、暗红亚克力侧壁、glitch.js 正档固定暗底 rgb(7,6,3)",
+    "1.7: ROE 内部/外部/主電源/DANGER/裏コード 透明描边、EVA-05 DANGER 边框保留、ROE 蓝/红开机瞬闪",
+    "1.8: A.T. Field 紫红渐变滤镜 (body.roe.dusk, G 键与设置面板切换, 45° 对角渐变数码管, ddanger)",
+    "1.8: 宽档倒计时 (1秒~24小时, short 5位 / mid 6位 MM:SS.cc / long 6位 HH:MM:SS) 与定时触发规则 (countdown/clock)",
+    "1.8+: 0687fec 宽档倒计时 body.cd-wide:not(.clk) CSS 修复"
+  ],
+  "notAdoptedFeatures": [
+    {
+      "feature": "src/js/config.js 独立左侧抽屉与全局劫持 Tab 键",
+      "reason": "避免双设置系统并保留标准键盘 Tab 焦点导航与无障碍能力；所有有效配置已整合至 EVA-Time 统一设置抽屉。"
+    },
+    {
+      "feature": "Ctrl/Cmd/Shift 点击裏コード打开 B 站外链",
+      "reason": "遵守 EVA-Time 完全离线、零外部网络请求的产品原则。"
+    },
+    {
+      "feature": "src/font/ 商业字体文件打包",
+      "reason": "禁止打包未经授权的商业 EVA/Helvetica 字体；采用 local() 本机字体检测与系统回退。"
+    },
+    {
+      "feature": "463ad35 src/js/wallpaper-bridge.js (Wallpaper Engine 桥接)",
+      "reason": "仅适用于 Steam Wallpaper Engine，EVA-Time 为独立 Web/PWA/桌面/Android 应用。"
+    },
+    {
+      "feature": "实验分支 origin/3dfun、origin/battery、origin/EOE",
+      "reason": "上游未合入主线的实验性或归档分支，不适合合并至生产版本。"
+    }
+  ],
+  "adapterFiles": [
+    "index.html",
+    "app/eva.css",
+    "app/chrono.css",
+    "app/eva/adapter.js",
+    "app/core/time-engine.js",
+    "app/core/scenes.js",
+    "app/core/backup.js",
+    "app/main.js",
+    "scripts/upstream/check.mjs",
+    "scripts/upstream/refresh-view.mjs"
+  ]
+}

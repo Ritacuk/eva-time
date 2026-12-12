@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TimeEngine } from "../app/core/time-engine.js";
+import {
+  TimeEngine,
+  countdownTier,
+  formatCountdownDigits,
+  formatCountdownText,
+} from "../app/core/time-engine.js";
 function fixture(saved = null) {
   let t = 100000;
   const engine = new TimeEngine(saved, {
@@ -71,4 +76,29 @@ test("snapshot calculations do not mutate DOM or start an independent decrement 
   assert.equal(again.snapshot().viewMode, 0);
   e.destroy();
   again.destroy();
+});
+test("wide countdown tiers, racingLive and exitReserve work on unified TimeEngine", () => {
+  assert.equal(countdownTier(300000), "short");
+  assert.equal(countdownTier(599000), "short");
+  assert.equal(countdownTier(600000), "mid");
+  assert.equal(countdownTier(3599000), "mid");
+  assert.equal(countdownTier(3600000), "long");
+  assert.equal(formatCountdownText(300000, 300000), "5:00.00");
+  assert.equal(formatCountdownText(615420, 900000), "10:15.42");
+  assert.equal(formatCountdownText(3665000, 7200000), "01:01:05");
+  assert.equal(formatCountdownDigits(615420, 900000).count, 6);
+
+  const { engine: e, step } = fixture();
+  e.power();
+  e.setDuration(900000); // 15 min
+  assert.equal(e.snapshot().tier, "mid");
+  e.external(); // reserve
+  assert.equal(e.snapshot().reserve, true);
+  e.exitReserve();
+  assert.equal(e.snapshot().reserve, false);
+  e.internal();
+  assert.equal(e.snapshot().racingLive, false);
+  step(1100);
+  assert.equal(e.snapshot().racingLive, true);
+  e.destroy();
 });

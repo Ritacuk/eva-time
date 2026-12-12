@@ -1,0 +1,466 @@
+/* ══════════════════════════════════════════════════════════════
+   17 ROE 配色（body.roe）
+   ══════════════════════════════════════════════════════════════ */
+body.roe{
+  --rb2:linear-gradient(180deg,#03031a 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#f58a55 0,#f0687a 14%,#e2509e 30%,#c850d8 46%,#9a48e0 62%,#6240e4 78%,#3d3bd6 90%,#2c2aa8 100%) var(--rbMain);
+}
+
+.charge.alt{background:var(--rb2);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .45s ease}
+body.roe .charge.alt{opacity:1}
+.leftbezel,.leftbar,.inner{transition:background-color .45s}
+body.roe .inner,body.roe .leftbezel,body.roe .leftbar{background:#03031a}
+
+.plate{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);overflow:visible;pointer-events:none;opacity:0;transition:opacity .45s ease}
+body.roe .plate{opacity:1}
+
+/* 立体感：玻璃体整圈向外发一层黑色柔光，参数与 .castShadow 一致
+   （#00001c / 不透明度 .62 / σ=4.5≈9px / 下移 2），右缘与斜腿那边的阴影同一个质感。
+   ⛔ 不要再改回 translate 副本：两块板的轮廓在拼缝处会各画一份，接缝必然露线。 */
+body.roe .plate .wallSrc{
+  filter:drop-shadow(0 2px 9px rgba(0,0,28,.62));
+}
+
+.deco .themehot{cursor:pointer;outline:none}
+.deco .themehot:hover{stroke:#ffe8b4;filter:drop-shadow(0 0 8px rgba(255,190,70,.95))}
+.deco .themehot:focus-visible{stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(63,216,255,.55))}
+.themetag{
+  position:absolute;left:324px;top:545px;width:84px;height:30px;z-index:30;
+  transform:rotate(18deg);text-align:center;pointer-events:none;
+  font:700 24px/30px Arial,"Helvetica Neue",sans-serif;letter-spacing:.12em;
+  color:var(--amber);text-shadow:var(--glow);
+  opacity:0;transition:opacity .15s;
+}
+.themetag.show{opacity:1}
+body.roe .themetag{color:#fff;text-shadow:0 2px 5px rgba(10,10,70,.5)}
+
+.deco .blk{transition:fill .45s,stroke .45s}
+body.roe .deco .blk{fill:rgba(0,0,0,0);stroke:rgba(0,0,0,0);filter:none}
+body.roe .deco .floorPlate{fill:var(--plateD0)}
+body.roe .deco .themehot:hover{fill:rgba(150,160,255,.10)}
+body.roe .deco .themehot:focus-visible{stroke:#a8c0ff;stroke-width:2.5}
+
+/* ROE 的全部配色槽位集中在这里；下面各章只覆写用到的那几个 */
+body.roe{
+  /* 刻度：--cyan 是基准，--tkC 由它派生；两者同值时只改 --cyan 一处 */
+  --cyan:#e2e9ff;
+  --tkC:var(--cyan);
+  --tkG:drop-shadow(0 0 3px rgba(170,195,255,.85));
+  /* 数码管：未点亮是白光段 + 深蓝黑侧壁 */
+  --segGlow:0 0 7px rgba(190,212,255,.75),2px 3px 0 rgba(8,0,30,.75);
+  --segBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(190,212,255,.5)) drop-shadow(0 0 16px rgba(120,150,255,.3));
+  /* 玻璃材质：.cell 的底（--glassV）与边框（--rimW） */
+  --glassV:rgba(124,104,208,.46);
+  --rimW:rgba(255,255,255,.26);
+  /* 按钮外框：.box / 未抬起的 .mode·.powerbox·.dangercell·.subbox / ::before 共用 */
+  --btnRim:rgba(166,190,244,.36);
+  /* 抬起厚度槽位：只保留前两层硬侧壁（2px 3px 受光面 + 3px 5px 暗侧），后两层接触影与环境遮蔽为零 */
+  --wallUp:2px 3px 0 0 rgba(62,86,158,1),
+           3px 5px 0 -1px rgba(14,20,58,.95);
+  --wallRedUp:2px 3px 0 0 rgba(88,10,26,.98),
+              3px 5px 0 -1px rgba(28,2,10,.95);
+  --wallRed:2px 3px 0 0 rgba(96,10,26,.98),
+            3px 5px 0 -1px rgba(34,2,10,.95);
+  --wallRedSoft:2px 3px 0 0 rgba(64,6,18,.95),
+                3px 5px 0 -1px rgba(38,2,10,.92);
+  /* ── 刻度：只赋值，不重写规则 ── */
+  --tickC:var(--tkC);
+  --tkT1:var(--tkC);
+  --tkT2:var(--tkC);
+  --tkGlow:var(--tkG);
+  --tkT2Glow:var(--tkG);
+  --cyFill:#e2e9ff;
+  --cyGlow:var(--tkG);
+  --bkFill:var(--tkC);
+  --bkGlow:var(--tkG);
+  --yeFill:#8fa9ff;
+  --yeGlow:var(--tkG);
+  --cellTick:var(--tkC);
+  --cellTickGlow:var(--tkG);
+  --sepFill:#ff8d9c;
+  --sepGlow:0 0 6px rgba(255,100,130,.65);
+  /* 斜纹：ROE 起第二色改成透明，只留一条红 */
+  --zl:#e6122e;
+  --zl2:transparent;
+  /* 提示条（规则在 01–16 章，这里只换值） */
+  --hintC:#aab9ff;
+  --hintGlow:0 0 8px rgba(120,150,255,.5);
+  --hintBg:rgba(10,12,40,.9);
+  --hintRim:rgba(150,175,255,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(90,130,255,.22);
+
+  /* 装甲槽位：四套皮肤只填这 6 个，消费规则在 17 章末。
+     ⛔ EOE 下这些规则不匹配（都带 body.roe 前缀），SVG 上的 fill= / stop-color= 才是 EOE 的值，别删。 */
+  --plateTop:#0a0a2c;   /* #gPanel stop1：右上端，最暗 */
+  --plateMid:#10103e;   /* #gPanel stop2：中部 */
+  --plateBot:#22227e;   /* #gPanel stop3：左下斜槽端，最亮 */
+  --plateCast:#00001c;  /* 玻璃投影 .castShadow / .castShadowLeg：ROE / 红皮 / 蓝皮同值，EVA05 单独覆盖 */
+  --plateRim:rgba(160,175,255,.28);   /* .prim 描边 */
+  /* 分界彩条 */
+  --glineBg:linear-gradient(90deg,#ff7ccf,#b17cff 60%,#7a8cff);
+  --glineSh:0 0 7px rgba(200,120,255,.55);
+  /* 按钮 / DANGER / 裏コード 共用的浅蓝玻璃底 */
+  --panelBlue:linear-gradient(180deg,rgba(146,174,232,.76),rgba(100,124,194,.84));
+  /* 按钮底色：--btnOnBg 给选中档位，--powerOnBg 单独给主電源（ROE 同色、蓝滤镜不同，故不合并） */
+  --boxBg:linear-gradient(180deg,rgba(128,160,230,.5),rgba(78,102,178,.58));
+  --btnOnBg:linear-gradient(168deg,rgba(150,180,242,.92),rgba(108,142,216,.92));
+  --powerOnBg:var(--btnOnBg);
+  --btnOffBg:linear-gradient(180deg,rgba(150,178,235,.8),rgba(104,128,200,.86));
+  /* 标题：jp/ato 一档、en 一档（ROE 基础态两者不同值） */
+  --titleC:#f4f6ff;
+  --titleSh:0 0 6px rgba(170,195,255,.6),2px 3px 1px rgba(0,0,0,.95);
+  --titleEnC:#dde3f7;
+  --titleEnSh:none;
+  /* 倒计时点亮的发光 / 点色：默认红；红皮在 19 章、蓝滤镜在 20 章各覆盖变量 */
+  --cdBloom:drop-shadow(2px 3px 1px rgba(8,0,30,.72)) drop-shadow(0 0 5px rgba(255,30,60,.55)) drop-shadow(0 0 16px rgba(255,10,40,.3));
+  --cdGlow:0 0 7px rgba(255,35,65,.75),2px 3px 0 rgba(8,0,30,.75);
+  --cdDot:#ff1e3a;   /* 与 .seg 的 gSegR 同一档红 */
+}
+/* #barH 是 <defs> 里的原型，每个 <use> 各复制一份，光晕按实例叠加 */
+body.roe:not(.beast) #barH{filter:var(--tkG)}
+body.roe:not(.beast) .cut{stroke:var(--tkC);filter:var(--tkG)}
+/* 断电不亮：.bk 衬底刻度与 .cut 斜槽短切线跟着 .pw 走（这两样在 EOE 里本来就是黑的） */
+body.roe:not(.pw) .bk,
+body.roe:not(.pw) .cut{opacity:0}
+
+/* ── 装甲槽位消费：19 / 20 / 21 章只负责填值 ────────────────
+   ⛔ 主面板与右下底板共用 #panelBody 这一份填充，不能拆成两条规则。 */
+body.roe #gPanel .gp0{stop-color:var(--plateTop)}
+body.roe #gPanel .gp1{stop-color:var(--plateMid)}
+body.roe #gPanel .gp2{stop-color:var(--plateBot)}
+body.roe .castShadow,
+body.roe .castShadowLeg{fill:var(--plateCast)}
+body.roe .prim{stroke:var(--plateRim)}
+
+body.roe .gline{background:var(--glineBg);box-shadow:var(--glineSh)}
+
+.glow{transition:color .35s}
+body.roe .titlejp,body.roe .titleato{color:var(--titleC);text-shadow:var(--titleSh)}
+body.roe .titleen{color:var(--titleEnC);text-shadow:var(--titleEnSh)}
+
+body.roe .seg{fill:url(#gSegW);stroke:rgba(255,255,255,.45);stroke-width:.6;stroke-linejoin:round}
+body.roe .dot{background:#f4f7ff}
+body.roe .segwrap.live .digit.cd{filter:var(--cdBloom)}
+body.roe .segwrap.live .dot.cd{--segGlow:var(--cdGlow);background:var(--cdDot)}
+body.roe .segwrap.live .cd .seg{fill:url(#gSegR);stroke:rgba(255,150,170,.32)}
+body.roe.zero:not(.clk) .titlejp,
+body.roe.zero:not(.clk) .titleen,
+body.roe.zero:not(.clk) .titleato{animation:none}
+@keyframes zeroSeg{0%{opacity:1}20%{opacity:1}20.01%{opacity:0}100%{opacity:0}}
+body.roe.zero:not(.clk) .segwrap{animation:zeroSeg .39s steps(1) infinite}
+body.roe.zero:not(.clk) .seg:not(.on){opacity:0}
+
+body.roe .box,body.roe .cell,body.roe .dangercell,body.roe .subbox{
+  isolation:isolate;border-style:solid;border-width:2px;text-shadow:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+
+/* 隐藏上侧与斜槽四角的青色刻度（g.cy 第 1/2 与 19–22）、按钮行上下的衬底刻度（g.bk 第 28–34） */
+body.roe .cy>use:is(:nth-child(1),:nth-child(2),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22)){display:none}
+body.roe .bk>use:nth-child(n+28):nth-child(-n+34){display:none}
+
+/* ══════════════════════════════════════════════════════════════
+   18 ROE 立体与按钮（抬起 / 平贴 / 告急 / 归零）
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 立体系统：单一光源（左上）· 统一厚度 ─────────────────
+   · 抬起 = 一道硬侧壁当厚度 + 接触投影 + 环境遮蔽
+   · 「内部 / 外部」= 选中的抬、另一块平贴
+   · 「主電源」= 通电(:not(.off))抬；断电(.off) 平贴
+   · 「DANGER」= .on（内部 + 倒计时）只负责点亮，本体平贴；外部 / 予備 平贴且不显示文字；
+                 抬起来自 .boot（开机瞬闪）/ .raised（灭灯那 60ms）/ .danger+.on / .beast / .zero
+   · 「裏コード」= 獣化激活时才抬起并转红，平时平贴
+   ──────────────────────────────────────────────────────────── */
+body.roe .box{
+  border-color:var(--btnRim);
+  background:var(--boxBg);
+  color:#cfe0ff;
+  box-shadow:none;
+  text-shadow:0 0 9px rgba(150,182,250,.62),0 0 24px rgba(96,132,235,.38),0 0 56px rgba(70,105,225,.18);
+  transition:transform .26s cubic-bezier(.2,1.45,.4,1),box-shadow .26s,
+             color .3s,opacity .3s,filter .3s,background .3s,border-color .3s;
+}
+
+/* 未按下 = 一块浅蓝玻璃压在甲板上：底色浅、边框也是浅蓝，
+   不造厚度、不描黑边，仍能和背后甲板分开 */
+body.roe .mode,
+body.roe .powerbox,
+body.roe .dangercell,
+body.roe .subbox{
+  --wall:0 0 0 0 rgba(0,0,0,0);
+  transform:none;
+  border-color:var(--btnRim);
+  box-shadow:var(--wall);
+}
+
+/* 抬起：生效的档位 / 通电的主電源 / 激活的裏コード
+   —— 硬侧壁当厚度，接触影与环境遮蔽为零 */
+body.roe .mode.active,
+body.roe .powerbox:not(.off),
+body.roe .dangercell.raised,
+body.roe.beast .subbox{
+  --wall:var(--wallUp);
+  transform:var(--lift);
+  border-color:rgba(198,218,255,.46);
+  box-shadow:var(--wall);
+}
+
+/* DANGER 开机瞬闪：乱码起就抬起点亮(.boot) → 4:59:80 灭灯 → 4:59:74 落回 → 剩 7 秒再抬。
+   ⛔ .on 本身不抬起：抬起只由 .boot / .raised / .danger / .beast / .zero 决定 */
+body.roe .dangercell.on{
+  transition:transform .26s cubic-bezier(.55,0,.85,.3),box-shadow .26s,
+             border-color .26s,color .18s;
+}
+body.roe .dangercell.boot{
+  transform:var(--lift);
+  transition:transform .18s cubic-bezier(.2,1.5,.4,1),box-shadow .18s,
+             border-color .18s,color .18s;
+}
+body.roe .dangercell.boot::before{
+  /* 点亮要.boot 只维持到 4:59:80，回落走 .3s 渐变 */
+  transition:background .1s linear,border-color .1s linear,box-shadow .18s;
+}
+/* 红档：开机瞬闪 / 告急 / 獣化 / EVA05 */
+body.roe .dangercell.redboot{
+  --wall:var(--wallRedUp);
+  border-color:rgba(255,120,135,.62);
+  color:#ff3a4c;
+  text-shadow:var(--dstkGlow);
+  box-shadow:var(--wall);
+}
+body.roe .dangercell.redboot::before{
+  border-color:rgba(255,120,135,.62);
+  background:var(--subBg);
+  box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
+}
+/* 蓝档：ROE 点内部 */
+body.roe .dangercell.blueboot{
+  --wall:var(--wallUp);
+  border-color:rgba(198,218,255,.46);
+  color:#ff3a4c;
+  text-shadow:none;
+  box-shadow:var(--wall);
+}
+body.roe .dangercell.blueboot::before{
+  border-color:var(--btnRim);
+  background:var(--panelBlue);
+  box-shadow:var(--wall);
+}
+body.roe .mode.active{
+  background:var(--btnOnBg);
+  color:#e8102c;
+  text-shadow:0 0 9px rgba(255,40,60,.45),0 0 24px rgba(255,24,44,.28),0 0 56px rgba(255,10,32,.14);
+}
+/* 主電源自己一档底色：ROE 与上面同值，蓝滤镜下两者不同 */
+body.roe .powerbox:not(.off){
+  background:var(--powerOnBg);
+}
+body.roe .powerbox:not(.off) .jp,
+body.roe .powerbox:not(.off) .en{opacity:.96}
+
+/* 按下去：厚度整套收掉，整块落回甲板 */
+body.roe .mode.active:active,
+body.roe .powerbox:active,
+body.roe.beast .subbox:active{
+  --wall:0 0 0 0 rgba(0,0,0,0);
+  transform:translate(1px,1px);
+  transition-duration:.07s;
+  box-shadow:var(--wall);
+}
+
+/* 予備/外部 是同一块按钮：ROE 激活时白字白光，红色只给内部与告急（獣化那套红字不动）。
+   ⛔ 用 ID 提权才压得过上面 .mode.active 的红字与下面各条的整组改写 */
+body.roe:not(.beast) #modeExternal.active{
+  color:#f4f8ff;
+  text-shadow:0 0 5px rgba(232,242,255,.5),0 0 24px rgba(184,208,255,.55),0 0 56px rgba(142,176,255,.3);
+}
+body.roe.zero:not(.clk):not(.beast) #modeExternal.active{
+  text-shadow:0 0 5px rgba(232,242,255,.5),0 0 18px rgba(184,208,255,.28);
+}
+
+body.roe .mode.inactive:not(.dead){
+  opacity:1;color:#b3c9f0;
+  text-shadow:0 0 5px rgba(150,182,250,.3),0 0 24px rgba(96,132,235,.2),0 0 56px rgba(70,105,225,.1);
+  background:var(--btnOffBg);
+}
+/* 归零：字光同样收一档（与 EOE 的 zero 规则同比例） */
+body.roe.zero:not(.clk) .mode.active{
+  text-shadow:0 0 5px rgba(255,40,60,.6),0 0 18px rgba(255,24,44,.3),0 0 38px rgba(255,10,32,.12);
+}
+body.roe.zero:not(.clk) .mode.inactive{
+  text-shadow:0 0 5px rgba(150,182,250,.22),0 0 18px rgba(96,132,235,.12);
+}
+body.roe .mode.inactive .zebra{opacity:0}
+
+body.roe .cell{
+  border-color:var(--rimW);background:var(--glassV);color:#d2f1ff;
+  box-shadow:none;
+  transition:opacity .28s,color .2s,filter .15s;
+}
+body.roe .cell:hover{filter:brightness(1.1)}
+body.roe .cell .txt{transition:color .2s}
+body.roe .cell.sel .txt{color:#ff2a42}
+
+/* DANGER：抬起只由 .on / .beast 决定（见上面的厚度规则），这里只管材质 ——
+   常态只闪底色，裏コード 整块警报闪。材质全挂在 ::before 底板上，元素本体只留排版 + 抖动，
+   文字 .dstk 压在底板之上(z-index 1)，永不跟着消失。
+   ⛔ 三条 !important 不能删：.boot / .raised / dAlert 会给本体上 border + shadow，
+     删了元素上多一圈实心边框。视觉必须只由 ::before 提供。 */
+body.roe .dangercell{
+  background:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  color:#dbe6f8;
+  text-shadow:0 0 9px rgba(214,228,255,.45),0 0 24px rgba(150,172,232,.24),0 0 56px rgba(120,150,230,.12);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:transform .26s cubic-bezier(.2,1.45,.4,1),color .3s;
+}
+/* 底板：inset:-2px 正好补回被让出来的 2px 边框，尺寸与原按钮一致 */
+body.roe .dangercell::before{
+  content:"";position:absolute;inset:-2px;z-index:0;
+  border:2px solid var(--btnRim);border-radius:inherit;
+  background:var(--panelBlue);
+  box-shadow:var(--wall);
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .3s,border-color .3s,box-shadow .26s,opacity .2s;
+}
+body.roe .dangercell:not(.on){opacity:1}
+body.roe .dangercell .dstk{position:relative;z-index:1;opacity:0;transition:opacity .2s}
+/* 点亮（开机瞬闪 / 告急 / 獣化）时才显示文字 */
+body.roe .dangercell.boot .dstk,
+body.roe.danger .dangercell .dstk,
+body.roe.beast .dangercell .dstk{opacity:1}
+/* ⛔ dStkJit 只给獣化：普通 ROE 的开机瞬闪 / 告急 / 归零一律不抖 */
+body.roe.beast .dangercell .dstk{animation:dStkJit .88s steps(1,end) infinite}
+body.roe:not(.danger):not(.beast) .dangercell.on{animation:none}
+
+body.roe.beast .dangercell,
+body.roe.danger .dangercell.on{
+  color:#ff3a4c;text-shadow:var(--dstkGlow);
+}
+body.roe.danger .dangercell.on::before{
+  border-color:rgba(255,120,135,.62);
+  background:#2b050e;   /* 纯色 */
+  animation:dPulse .45s steps(1) infinite;
+}
+/* 告急态：厚度也换成暗红 */
+body.roe.danger .dangercell.on{
+  transform:var(--lift);   /* 抬起改由这里与 .boot 负责，.on 本身是平贴的 */
+  --wall:var(--wallRedUp);
+}
+/* 裏コード：整块 dAlert 警报闪（文字与底板一起压暗到 .43，不会整块消失）。
+   ⛔ .on 那条选择器必须写上，否则会被上面 .danger .dangercell.on 压过去 */
+body.roe.beast .dangercell,
+body.roe.beast .dangercell.on{
+  --wall:var(--wallRed);
+  transform:var(--lift);   /* 减少动效时 dAlert 被关掉，靠这条保持抬起 */
+  box-shadow:var(--wall);
+  animation:dAlert .88s steps(1,end) infinite;   /* 整块（底板 + 文字）一起按 GIF 节奏闪 */
+  --gOn:0 0 10px rgba(255,40,60,.95),0 0 26px rgba(255,20,45,.65),0 0 56px rgba(255,10,32,.35);
+  --gMid:0 0 8px rgba(255,40,60,.6),0 0 20px rgba(255,20,45,.35);
+  --gOff:0 0 5px rgba(255,40,60,.3);
+}
+body.roe.beast .dangercell::before{
+  /* 獣化底板：与 dAlert 同周期，最暗后一帧全透明消失，再最暗后一帧回来。 */
+  animation:dVanish .88s steps(1,end) infinite;
+  background:var(--subBg);
+  border-color:rgba(255,140,152,.72);
+  box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
+}
+
+/* 归零（非獣化）：DANGER 抬起（厚度见下条），本体与 ::before 底板一起停，文字 .dstk 跟着静下来 */
+body.roe.zero:not(.clk):not(.beast) .dangercell,
+body.roe.zero:not(.clk):not(.beast) .dangercell.on,
+body.roe.zero:not(.clk):not(.beast) .dangercell::before{animation:none}
+/* 獣化归零：底板照旧跟方波闪 */
+body.roe.zero:not(.clk).beast .dangercell::before{animation:zeroA .39s steps(1) infinite}
+/* 抬起状态：硬侧壁厚度 + 位移 var(--lift) */
+body.roe.zero:not(.clk):not(.beast):not(.danger) .dangercell.on{
+  --wall:var(--wallUp);
+  transform:var(--lift);
+  box-shadow:var(--wall);
+}
+/* 归零红板：ROE 归零 DANGER 用纯色红底；獣化 / 蓝 / EVA05 各有自己的底色 */
+body.roe.zero:not(.clk):not(.beast):not(.blue):not(.eva05) .dangercell::before{
+  background:var(--subBg);
+  border-color:rgba(230,140,158,.62);
+}
+body.roe.zero:not(.clk):not(.beast):not(.danger):not(.blue):not(.eva05) .dangercell.on{
+  --wall:var(--wallRedUp);
+  box-shadow:var(--wall);
+}
+body.roe.zero:not(.clk):not(.beast):not(.danger):not(.blue):not(.eva05) .dangercell .dstk{
+  opacity:1;
+  color:#ff3a4c;
+  text-shadow:0 0 9px rgba(255,60,80,.5),0 0 24px rgba(255,40,60,.3);
+}
+
+@keyframes dPulse{
+  0%,49.9%{
+    background:var(--subBg);
+    border-color:rgba(255,140,152,.72);
+    box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
+  }
+  50%,100%{
+    background:#18030a;   /* 纯色 */
+    border-color:rgba(255,120,135,.22);
+    box-shadow:var(--wall);
+  }
+}
+/* 獣化 DANGER dAlert 21 帧 / 880ms 一轮（帧点对齐 GIF 实测）
+   · 0–240ms 稳定亮 → 抽搐段 240–560ms → 560–880ms 稳定亮
+   · 抽搐段 = 半暗40 亮40 灭80 亮40 灭40 亮40 半暗40；「灭」压到 .43 不是全黑。
+   steps(1,end) = 每帧保持到下一帧。 */
+@keyframes dAlert{
+  0%,27.26%{opacity:1;--dGlow:var(--gOn);transform:var(--lift)}
+  27.27% {opacity:.68;--dGlow:var(--gMid);transform:var(--lift)}
+  31.82% {opacity:.92;--dGlow:var(--gOn); transform:var(--lift)}
+  36.36% {opacity:.43;--dGlow:var(--gOff);transform:var(--lift)}
+  45.45% {opacity:.92;--dGlow:var(--gOn); transform:var(--lift)}
+  50%    {opacity:.43;--dGlow:var(--gOff);transform:var(--lift)}
+  54.55% {opacity:1;  --dGlow:var(--gOn); transform:var(--lift)}
+  59.09% {opacity:.8; --dGlow:var(--gMid);transform:var(--lift)}
+  63.64%,100%{opacity:1;--dGlow:var(--gOn);transform:var(--lift)}
+}
+/* 文字单独抖：按钮本体与底板保持 lift 静止，只让 DANGER EMERGENCY 位移。 */
+/* 上下 1 次、斜向 2 次；斜向帧压在两段消失帧上，文字在按钮消失时保持斜向位移。 */
+@keyframes dStkJit{
+  0%,27.26%{transform:translate(0,0)}
+  27.27% {transform:translate(0,-2px)}      /* 上下 1 */
+  31.82% {transform:translate(0,0)}
+  36.36% {transform:translate(-4px,-2px)}   /* 斜向 1（消失帧） */
+  45.45% {transform:translate(0,0)}
+  50%    {transform:translate(-4px,-2px)}   /* 斜向 2（消失帧） */
+  54.55%,100%{transform:translate(0,0)}
+}
+/* 獣化底板消失：与 dAlert 的两个全暗帧对齐（320–400ms 长帧 / 440–480ms）。
+   steps(1,end) 区间取起点值，文字与抬起位置都保留。 */
+@keyframes dVanish{
+  0%,36.35%{opacity:1}
+  36.36%,45.44%{opacity:0}
+  45.45%,49.99%{opacity:1}
+  50%,54.54%{opacity:0}
+  54.55%,100%{opacity:1}
+}
+
+/* 裏コード：未激活时与 DANGER 同材质同底色，
+   只有獣化被打开后才抬起并转成红色 */
+body.roe .subbox{
+  background:var(--panelBlue);
+  color:#dbe6f8;
+  text-shadow:0 0 9px rgba(214,228,255,.45),0 0 24px rgba(150,172,232,.24),0 0 56px rgba(120,150,230,.12);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:filter .2s,transform .26s cubic-bezier(.2,1.45,.4,1),
+             box-shadow .26s,background .3s,color .3s,border-color .3s,text-shadow .3s;
+}
+body.roe.beast .subbox{
+  --wall:var(--wallRed);
+  transform:var(--lift);
+  background:var(--subBg);
+  border-color:rgba(255,140,152,.72);
+  color:#ff3a4c;
+  text-shadow:var(--dstkGlow);
+  box-shadow:var(--wall),0 0 16px rgba(255,30,50,.5);
+}
+body.roe .subbox:hover{filter:brightness(1.1)}

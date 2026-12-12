@@ -21,6 +21,58 @@ export const DATE_DEFAULT = {
   gap: 10,
   uppercase: false,
 };
+export const EVA_DEFAULT = {
+  variant: "eoe",
+  blueReserve: true,
+  blueZero: false,
+  dusk: false,
+  rules: [],
+};
+export function normalizeEva(input) {
+  const out = {
+    variant: "eoe",
+    blueReserve: true,
+    blueZero: false,
+    dusk: false,
+    rules: [],
+  };
+  if (!input || typeof input !== "object") return out;
+  if (input.variant === "eva05" || input.variant === "eva")
+    out.variant = "eva05";
+  else if (input.variant === "roe") out.variant = "roe";
+  else if (input.variant === "eoe") out.variant = "eoe";
+  if (typeof input.blueReserve === "boolean")
+    out.blueReserve = input.blueReserve;
+  if (typeof input.blueZero === "boolean") out.blueZero = input.blueZero;
+  if (typeof input.dusk === "boolean")
+    out.dusk = input.dusk && out.variant === "roe";
+  if (Array.isArray(input.rules)) {
+    for (const r of input.rules) {
+      if (
+        !r ||
+        (r.axis !== "countdown" && r.axis !== "clock") ||
+        !Number.isFinite(Number(r.at)) ||
+        Number(r.at) <= 0 ||
+        !r.act ||
+        typeof r.act !== "object"
+      )
+        continue;
+      out.rules.push({
+        id: String(r.id || uid()).slice(0, 64),
+        axis: r.axis,
+        at: Math.max(1 / 60, Math.min(1440, Number(r.at))),
+        act: {
+          danger: !!r.act.danger,
+          blue: !!r.act.blue,
+          dusk: !!r.act.dusk,
+          beast: !!r.act.beast,
+        },
+      });
+      if (out.rules.length >= 50) break;
+    }
+  }
+  return out;
+}
 export function uid() {
   return typeof crypto.randomUUID === "function"
     ? crypto.randomUUID()
@@ -152,6 +204,14 @@ export function normalize(input = loadLegacy()) {
       mode: ["auto", "standard", "eco"].includes(input.performance?.mode)
         ? input.performance.mode
         : "auto",
+    },
+    eva: normalizeEva(input.eva),
+    updater: {
+      autoCheck: !!input.updater?.autoCheck,
+      dismissedVersion:
+        typeof input.updater?.dismissedVersion === "string"
+          ? input.updater.dismissedVersion.slice(0, 64)
+          : "",
     },
   };
   s.playback = shape(

@@ -1,6 +1,11 @@
 {
-  "lockedCommit": "eae8b90afc0bdb8d600d7fea34ee433e0db50761",
+  "lockedVersion": "1.8",
+  "lockedCommit": "4019b7f61aabe14908f2cc0d7b8b5c0657d932ba",
+  "extraCommits": [
+    "0687fecb9d12341e7f85fb27cde4cdd505e00684"
+  ],
   "lockedHashValid": true,
+  "filesVerified": 10,
   "candidate": "locked source",
   "missingIds": [],
   "compatibleShape": true,

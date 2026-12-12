@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-12T06:37:03.546Z",
+  "upstreamVersion": "1.8 (4019b7f)",
+  "cases": [
+    {
+      "name": "power-off",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/power-off-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/power-off-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.005,
+      "meanChannelDiff": 0.004
+    },
+    {
+      "name": "eoe-external",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/eoe-external-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/eoe-external-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 1.913,
+      "meanChannelDiff": 0.255
+    },
+    {
+      "name": "eoe-danger",
+      "viewport": "1366x768",
+      "deterministic": false,
+      "upstreamPng": "docs/screenshots/upstream-1.8/eoe-danger-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/eoe-danger-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.464,
+      "meanChannelDiff": 0.132
+    },
+    {
+      "name": "eoe-zero",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/eoe-zero-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/eoe-zero-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 15.33,
+      "meanChannelDiff": 7.999
+    },
+    {
+      "name": "roe-external",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/roe-external-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/roe-external-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 2.4,
+      "meanChannelDiff": 0.459
+    },
+    {
+      "name": "roe-blue-reserve",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/roe-blue-reserve-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/roe-blue-reserve-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.011,
+      "meanChannelDiff": 0.182
+    },
+    {
+      "name": "roe-dusk-atfield",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/roe-dusk-atfield-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/roe-dusk-atfield-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.013,
+      "meanChannelDiff": 0.283
+    },
+    {
+      "name": "roe-beast",
+      "viewport": "1366x768",
+      "deterministic": false,
+      "upstreamPng": "docs/screenshots/upstream-1.8/roe-beast-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/roe-beast-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 11.999,
+      "meanChannelDiff": 4.836
+    },
+    {
+      "name": "eva05-external",
+      "viewport": "1366x768",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/eva05-external-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/eva05-external-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.021,
+      "meanChannelDiff": 0.206
+    },
+    {
+      "name": "eva05-danger",
+      "viewport": "1366x768",
+      "deterministic": false,
+      "upstreamPng": "docs/screenshots/upstream-1.8/eva05-danger-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/eva05-danger-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 0.349,
+      "meanChannelDiff": 0.182
+    },
+    {
+      "name": "android-landscape-roe",
+      "viewport": "844x390",
+      "deterministic": true,
+      "upstreamPng": "docs/screenshots/upstream-1.8/android-landscape-roe-upstream.png",
+      "evatimePng": "docs/screenshots/upstream-1.8/android-landscape-roe-evatime.png",
+      "size": [
+        780,
+        360
+      ],
+      "diffPct": 4.734,
+      "meanChannelDiff": 3.418
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+  /* ══════════════════════════════════════════════════════════════
+   EVA 活动限界倒计时面板 · 样式
+   ──────────────────────────────────────────────────────────────
+   base.css   01–16   EOE / ROE 共用的底座
+   roe.css    17–18   ROE 配色层与立体按钮
+   red.css    19/19a  红色 Red Skin 与獣化动效
+   blue.css   20      蓝滤镜（body.roe.blue，见 blueScope()）
+   eva05.css  21      ROE EVA-05 配色
+   ══════════════════════════════════════════════════════════════ */
+/* ── 01 字体 ─────────────────────────────────────────────── */
+@font-face{
+  font-family:"EVA Matisse";
+  src:url("../font/EVA-Matisse_Classic.ttf")format("truetype");
+  font-display:block;
+}
+@font-face{
+  font-family:"Helvetica Neue";
+  src:url("../font/HelveticaNeue-Bold.otf")format("opentype");
+  font-weight:700;
+  font-display:block;
+}
+@font-face{
+  font-family:"EVA Helvetica";
+  src:url("../font/Helvetica.ttf")format("truetype");
+  font-display:block;
+}
+
+/* ── 02 重置 ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+
+/* ── 03 设计令牌 ─────────────────────────────────────────── */
+:root{
+  --stageW:1300px; --stageH:600px;
+  --btnR:3px;
+  --bleed:200px;
+  --enFont:"Helvetica Neue",Arial,sans-serif;   /* 英文：Helvetica Neue Bold，缺字回退 Arial */
+  --enThin:"EVA Helvetica",Arial,sans-serif;    /* en 小字：Helvetica 常规体 */
+  --innerW:calc(var(--stageW) + var(--bleed));
+  --colW:182px;      /* 右列方块宽 */
+  --colSubW:84px;    /* 裏コード方块宽 */
+  --colTickR:1398px; /* 右缘竖刻度：跟方块右缘 */
+  /* 皮肤渐变的两层布局：顶部 48px 黑带铺满 inner，主渐变只铺可见舞台 */
+  --rbStrip:0 0/var(--innerW) var(--stageH) no-repeat;
+  --rbMain:var(--bleed) 0/var(--stageW) var(--stageH) no-repeat;
+}
+body{
+  --amber:#ffac1e;
+  --red:#ff2415;
+  --cyan:#3fd8ff;
+  --glow:0 0 5px rgba(255,150,20,.9),0 0 24px rgba(255,110,10,.55),0 0 56px rgba(255,90,0,.3);
+  --segGlow:0 0 6px rgba(255,165,35,.6),0 0 14px rgba(255,110,10,.28);
+  --segBloom:drop-shadow(0 0 4px rgba(255,170,40,.5)) drop-shadow(0 0 12px rgba(255,110,10,.28));
+  /* 刻度 / 底纹配色槽位：各主题只换这些值，下面的规则只有一份 */
+  --tick:linear-gradient(var(--tickC),var(--tickC));
+  --tickC:var(--cyan);          /* .tk.b1/.b2 的短刻度 */
+  --tkT1:var(--cyan);           /* .tk.t1 细密纹 */
+  --tkT2:#000;                  /* .tk.t2 凹槽 */
+  --tkGlow:drop-shadow(0 0 3px rgba(63,216,255,.7));
+  --tkT2Glow:none;
+  --cyFill:var(--cyan);         /* .cy 点亮的刻度 */
+  --cyGlow:drop-shadow(0 0 3px rgba(63,216,255,.7));
+  --bkFill:#000;                /* .bk 衬底刻度 */
+  --bkGlow:none;
+  --yeFill:var(--amber);        /* .ye 甲板刻度 */
+  --yeGlow:drop-shadow(0 0 3px rgba(255,176,30,.5));
+  --cellTick:#000;              /* .cell 下方那两根短竖线 */
+  --cellTickGlow:none;
+  --sepFill:var(--cyan);        /* .sep 两端的小方块 */
+  --sepGlow:0 0 6px rgba(63,216,255,.5);
+  /* 斜纹只有两色：EOE 实色交替，ROE 起第二色透明 */
+  --zl:#e8000e;
+  --zl2:#150202;
+  /* 抬起量：所有「抬起来」的位移只写这一份（侧壁厚度才是 --wall* 的活儿） */
+  --lift:translate(-1px,-3px);
+  /* 红底板：DANGER 点亮 / 裏コード 抬起 / dPulse 亮相同一块，改一次全同步 */
+  --subBg:#7d0e1b;   /* 纯色，无渐变 */
+  --dstkGlow:0 0 10px rgba(255,40,60,.9);
+  /* 提示条：字 / 字光 / 底 / 边框 / 外发光 */
+  --hintC:var(--amber);
+  --hintGlow:0 0 8px rgba(255,150,20,.4);
+  --hintBg:rgba(20,14,6,.9);
+  --hintRim:rgba(255,170,40,.42);
+  --hintTab:0 8px 24px rgba(0,0,0,.6),0 0 14px rgba(255,150,20,.18);
+  --rb:linear-gradient(180deg,#000 0 48px,transparent 48px) var(--rbStrip),
+       linear-gradient(to top right,#b2403c 0,#b58a3a 20%,#a9be4a 30%,#81ba5d 38%,#55995a 64%,#3f8aa0 80%,#3f68ae 92%,#4b4fb0 100%) var(--rbMain);
+  font-family:"EVA Matisse",serif;
+  user-select:none;
+}
+
+/* 告急（仅 EOE）：整块面板转红（琥珀 → 红），刻度光晕同步换色
+   ⛔ :where(:not(.roe)) 守住主题边界：ROE 告急由 19 章接管，删守卫会让两套红同时命中。 */
+body.danger:where(:not(.roe)){
+  --amber:#ff2415;
+  --glow:0 0 5px rgba(255,40,20,.5),0 0 24px rgba(255,20,10,.55),0 0 56px rgba(255,10,0,.3);
+  --segGlow:0 0 6px rgba(255,60,30,.65),0 0 14px rgba(255,20,10,.3);
+  --segBloom:drop-shadow(0 0 4px rgba(255,60,30,.55)) drop-shadow(0 0 12px rgba(255,20,10,.3));
+  --yeGlow:drop-shadow(0 0 3px rgba(255,40,20,.6));
+}
+
+/* ── 04 舞台 画布 ───────────────────────────────────── */
+.panel{
+  position:absolute;
+  left:50%;top:50%;
+  width:var(--stageW);height:var(--stageH);
+  transform:translate(-50%,-50%);
+  transform-origin:center;
+  overflow:hidden;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.85));
+}
+.inner{position:absolute;left:calc(var(--bleed) * -1);top:0;width:var(--innerW);height:var(--stageH);background:#000}
+
+.abs{position:absolute}
+
+/* ── 05 充能层 ───────────────────────────────────────────── */
+.charge,.chargelayer{
+  --maskOffY:calc(var(--stageH) * .25);    /* 断电：整块越过过渡带，全透明（+150px） */
+  --maskOnY:calc(var(--stageH) * -2.1);    /* 通电：右上角留 60px 余量，全不透明 */
+  position:absolute;inset:0;pointer-events:none;
+  mask-image:linear-gradient(to top right,#000 0 50%,transparent 52%);
+  mask-repeat:no-repeat;mask-size:calc(var(--innerW) * 4) calc(var(--stageH) * 4);mask-position:calc(var(--innerW) * -1) var(--maskOffY);
+  transition:mask-position .5s cubic-bezier(.35,.1,.25,1);
+}
+.charge{background:var(--rb)}
+body.pw .charge,body.pw .chargelayer{mask-position:calc(var(--innerW) * -1) var(--maskOnY)}
+
+/* ── 06 左侧黑边 ─────────────────────────────────────────── */
+.leftbezel{position:absolute;left:var(--bleed);top:0;width:10px;height:var(--stageH);background:#000}
+.leftbar{position:absolute;left:calc(var(--bleed) + 20px);top:0;width:5px;height:var(--stageH);background:#000}
+
+/* ── 07 装甲 SVG ─────────────────────────────────────────── */
+.deco{position:absolute;inset:0;width:var(--innerW);height:var(--stageH);overflow:visible}
+.deco .blk{
+  fill:#000;stroke:var(--amber);stroke-width:2;stroke-linejoin:miter;
+  filter:drop-shadow(0 0 4px rgba(255,150,20,.5));
+}
+.deco .floorPlate,.deco .dangerPlate{fill:#000;stroke:none}
+.deco .dangerPlate{transition:opacity .45s ease}
+body.roe .deco .dangerPlate{opacity:0}   /* ROE：由 .plate 里的 #panelBody 接管，与大板同一形体 */
+body.roe:where(:not(.beast):not(.danger):not(.blue)) .deco polygon.floorPlate{fill:#000}
+body.danger:where(:not(.roe)) .deco .blk{filter:drop-shadow(0 0 4px rgba(255,40,20,.6))}
+
+.deco .clk{cursor:pointer;outline:none;stroke:none;filter:none}
+.deco .clk:focus-visible{stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(63,216,255,.55))}
+
+/* ── 08 刻度 ─────────────────────────────────────────────── */
+.tk{position:absolute;pointer-events:none;filter:var(--tkGlow)}
+.tk.t1{
+  left:70px;top:36px;width:1430px;height:9px;
+  background:repeating-linear-gradient(90deg,var(--tkT1) 0 3px,transparent 3px 12px,var(--tkT1) 12px 15px,transparent 15px 100px);
+}
+.tk.t2{
+  left:76px;top:50px;width:1424px;height:11px;filter:var(--tkT2Glow);
+  background:repeating-linear-gradient(90deg,var(--tkT2) 0 3px,transparent 3px 100px);
+}
+.tk.b1{
+  left:0;top:490px;width:var(--innerW);height:8px;
+  background:
+    var(--tick) 568px 0/3px 100% no-repeat,
+    var(--tick) 629px 0/3px 100% no-repeat,
+    var(--tick) 724px 0/3px 100% no-repeat,
+    var(--tick) 769px 0/3px 100% no-repeat,
+    var(--tick) 864px 0/3px 100% no-repeat,
+    var(--tick) 909px 0/3px 100% no-repeat,
+    var(--tick) 1004px 0/3px 100% no-repeat,
+    var(--tick) 1049px 0/3px 100% no-repeat,
+    var(--tick) 1144px 0/3px 100% no-repeat,
+    var(--tick) 1199px 0/3px 100% no-repeat,
+    var(--tick) 1303px 0/3px 100% no-repeat,
+    var(--tick) var(--colTickR) 0/3px 100% no-repeat;
+}
+.tk.b2{
+  left:0;top:506px;width:var(--innerW);height:8px;
+  background:
+    var(--tick) 568px 0/3px 100% no-repeat,
+    var(--tick) 629px 0/3px 100% no-repeat,
+    var(--tick) 746.5px 0/3px 100% no-repeat,
+    var(--tick) 886.5px 0/3px 100% no-repeat,
+    var(--tick) 1026.5px 0/3px 100% no-repeat,
+    var(--tick) 1171.5px 0/3px 100% no-repeat,
+    var(--tick) 1303px 0/3px 100% no-repeat,
+    var(--tick) var(--colTickR) 0/3px 100% no-repeat;
+}
+
+.tk.t1,.tk.t2,.tk.b1,.tk.b2{opacity:0;transition:opacity .14s linear}
+body.pw :is(.tk.t1,.tk.t2,.tk.b1,.tk.b2){opacity:1}   /* 缓亮同 .ye；显形方向仍由充能遮罩从左下到右上扫出 */
+
+.cy{fill:var(--cyFill)}
+.cy>use{filter:var(--cyGlow);opacity:0;transition:opacity .14s linear}
+body.pw .cy>use{opacity:1;transition-delay:var(--d,0ms)}
+
+.bk{fill:var(--bkFill);filter:var(--bkGlow)}
+
+.ye{fill:var(--yeFill);filter:var(--yeGlow)}
+.ye>use{opacity:0;transition:opacity .14s linear}
+body.pw .ye>use{opacity:1}
+body.pw .ye>use:nth-child(n+3){transition-delay:16ms}    /* 开机由左向右逐根亮起，节奏同 .cy */
+body.pw .ye>use:nth-child(n+5){transition-delay:32ms}
+body.pw .ye>use:nth-child(n+7){transition-delay:48ms}
+body.pw .ye>use:nth-child(n+9){transition-delay:64ms}
+body.pw .ye>use:nth-child(n+11){transition-delay:80ms}
+
+.gline{
+  left:568px;top:500px;width:840px;height:4px;
+  background:linear-gradient(90deg,#ffe600,#6fcf3a);
+  box-shadow:0 0 6px rgba(255,200,40,.45);
+  transition:background .4s,box-shadow .4s,opacity .14s linear;
+}
+body:not(.pw) .gline{opacity:0}   /* 同 .leftbar：关机先淡出，再随充能层扫走 */
+body.danger:where(:not(.roe)) .gline{background:linear-gradient(90deg,#ff2a14,#ff6a2a);box-shadow:0 0 6px rgba(255,40,20,.6)}
+
+/* ── 10 标题 ─────────────────────────────────────────────── */
+.glow{color:var(--amber);text-shadow:var(--glow)}
+.titlejp{
+  left:522px;top:123px;
+  font-size:38px;font-weight:700;line-height:52px;letter-spacing:-.04em;white-space:nowrap;
+  transform:scaleY(1.363);transform-origin:50% 50%;
+}
+.titleen{
+  left:752px;top:150.5px;
+  font-family:var(--enThin);
+  font-size:23px;line-height:28px;letter-spacing:normal;white-space:nowrap;
+}
+.titleato{left:530px;top:178px;font-size:28px;line-height:38px;font-weight:700}
+
+/* ── 11 数码管 ───────────────────────────────────────────── */
+.segwrap{left:591px;top:185px;width:618px;height:229px}
+.digit{position:absolute;overflow:visible;filter:var(--segBloom)}
+.seg{fill:var(--amber);opacity:0}
+.seg.on{opacity:1}
+.dot{position:absolute;width:13px;height:13px;background:var(--amber);box-shadow:var(--segGlow)}
+
+.segwrap.idle .dot{opacity:0}
+
+body:not(.pw) .segwrap{visibility:hidden}
+
+.clockdig{position:absolute;inset:0;display:none}
+body.clk .clockdig{display:block}
+body.clk .cd{display:none}
+
+/* ── 12 右列信息框 ───────────────────────────────────────── */
+.box{
+  position:absolute;left:1216px;width:var(--colW);
+  border:2px solid var(--amber);background:#000;
+  color:var(--amber);box-shadow:var(--glow);text-shadow:var(--glow);
+}
+#modeInternal{top:182px;height:84px}
+#modeExternal{top:328px;height:84px}
+.powerbox{top:276px;height:42px;cursor:pointer;transition:opacity .3s,filter .3s}
+
+.mode{transition:opacity .3s,filter .3s}
+.mode .jp{position:absolute;left:8px;top:0;font-size:56px;font-weight:700;line-height:62px;white-space:nowrap;transform:scaleX(1.0536);transform-origin:0 50%}
+.mode .en{
+  position:absolute;left:8px;bottom:0;
+  font-family:var(--enThin);
+  font-size:24px;line-height:26px;
+  transform-origin:0 100%;
+}
+/* 大字沿用 .mode .jp 的比例与位置；英文墨迹贴齐大字左右缘 */
+:where(#modeInternal) .en{transform:translateX(4.33px) scaleX(.9349)}
+:where(#modeExternal) .en{transform:translateX(2.27px) scaleX(.8923)}
+body.reserve :where(#modeExternal) .en{transform:translateX(2.11px) scaleX(.9077)}
+.mode .zebra{
+  position:absolute;top:0;bottom:0;right:0;width:40px;
+  background:linear-gradient(-45deg,var(--zl) 0 12.5%,var(--zl2) 12.5% 25%,var(--zl) 25% 37.5%,var(--zl2) 37.5% 50%,var(--zl) 50% 62.5%,var(--zl2) 62.5% 75%,var(--zl) 75% 87.5%,var(--zl2) 87.5%);
+  transition:opacity .3s;
+}
+.mode:not(.active) .zebra{opacity:0}
+/* 予備 选中块的白斜纹：ROE 下把 --zl 钉成白；红滤镜（.beast/.danger）不命中，回落到 19 章的红 */
+body.roe.reserve:not(.beast):not(.danger) .mode.active{--zl:#eef4ff}
+
+/* 主电源两行：左缘距按钮 8px、右缘距按钮 8px */
+.powerbox .jp{position:absolute;left:6px;top:1px;font-size:19px;font-weight:700;line-height:22px;white-space:nowrap;transform:translateX(3px) scaleX(.9412);transform-origin:0 50%}
+.powerbox .en{
+  position:absolute;left:6px;bottom:2px;
+  font-family:var(--enThin);
+  font-size:10.5px;line-height:13px;white-space:nowrap;
+  transform:translateX(6.28px) scaleX(.9344);transform-origin:0 100%;
+}
+.powerbox.off{animation:none;opacity:.42;filter:brightness(.72)}
+.powerbox:not(.off){animation:pulse 1.6s infinite}
+
+.mode.inactive{opacity:.34;cursor:pointer}
+.mode.active{cursor:pointer;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{filter:brightness(1.1)}50%{filter:brightness(1.4)}}
+
+/* 断电 / 不可用：整块消失（ROE 另清厚度；.inactive 须用 :not(.dead) 排除才不被压回可见） */
+.mode.dead,.mode.dead.inactive{
+  opacity:0;animation:none;filter:none;pointer-events:none;
+  color:#000;text-shadow:none;border-color:transparent;box-shadow:none;
+}
+body.roe .mode.dead{transform:none;background:none;--wall:0 0 0 0 rgba(0,0,0,0)}
+.mode.dead .jp,.mode.dead .en{opacity:0}
+.mode.dead .zebra{opacity:0}
+
+.sep{position:absolute;left:1216px;width:var(--colW);height:10px}
+.sep i{
+  position:absolute;top:1px;width:3px;height:8px;background:var(--sepFill);
+  box-shadow:var(--sepGlow);opacity:0;transition:opacity .14s linear;
+}
+.sep i.l{left:0}
+.sep i.r{right:0}
+.sep.sm{height:6px}
+.sep.sm i{height:5px;top:0}
+body.pw .sep i{opacity:1;transition-delay:var(--d,0ms)}
+
+/* ── 13 功能按钮 ─────────────────────────────────────────── */
+.cell{
+  position:absolute;top:428px;width:100px;height:48px;
+  border:2px solid var(--amber);
+  background:linear-gradient(180deg,rgba(70,25,95,.16),rgba(120,25,45,.12)),#030100;
+  color:var(--amber);box-shadow:var(--glow);text-shadow:var(--glow);
+  text-align:center;cursor:pointer;
+}
+.cell .txt{
+  position:relative;z-index:2;display:block;
+  font-family:var(--enFont);
+  font-size:21px;line-height:24px;
+}
+.cell .redbar{
+  position:absolute;left:0;right:0;bottom:0;height:50%;z-index:2;
+  background:linear-gradient(180deg,
+    var(--red) 0 2px,transparent 2px calc(100% - 2px),var(--red) calc(100% - 2px));
+  filter:drop-shadow(0 0 7px var(--red)) drop-shadow(0 0 16px rgba(255,30,15,.45));
+  opacity:0;transition:opacity .16s;
+}
+.cell .redbar::before{
+  content:"";position:absolute;left:0;right:0;top:3px;bottom:3.5px;
+  background:var(--red);border-radius:4px;
+}
+.cell:hover .redbar{opacity:.22}
+.cell .redbar.on{opacity:1}
+.cell.gone .txt{visibility:hidden}
+.cell:active{filter:brightness(1.15)}
+.cell::after{
+  content:"";position:absolute;left:-4px;right:-4px;top:100%;margin-top:3.5px;height:8px;
+  background:
+    linear-gradient(var(--cellTick),var(--cellTick)) left 3px top 0/3px 8px no-repeat,
+    linear-gradient(var(--cellTick),var(--cellTick)) right 3px top 0/3px 8px no-repeat;
+  filter:var(--cellTickGlow);
+}
+body:not(.pw) .cell{opacity:0;pointer-events:none}
+body.pw .cell{transition:opacity .28s}
+.box,.cell,.dangercell,.subbox{border-radius:var(--btnR)}
+
+/* ── 14 红色预警框 ───────────────────────────────────────── */
+.dangercell,.subbox{
+  position:absolute;top:428px;height:48px;
+  border:2px solid var(--red);background:#030100;
+  color:var(--red);text-align:center;
+  text-shadow:0 0 11px rgba(255,40,20,.9),0 0 31px rgba(255,20,10,.6);
+  box-shadow:0 0 16px rgba(255,30,15,.8),inset 0 0 22px rgba(255,40,20,.25);
+}
+.dangercell{
+  left:1200px;width:100px;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .3s;
+}
+.subbox{
+  left:1312px;width:var(--colSubW);
+  cursor:pointer;
+  box-shadow:0 0 16px rgba(255,30,15,.8),inset 0 0 20px rgba(255,30,15,.15);
+}
+body:not(.pw) .dangercell,body:not(.pw) .subbox{visibility:hidden}
+
+.dangercell .dstk{
+  width:calc(100% - 8px);
+  display:flex;flex-direction:column;justify-content:center;gap:1px;
+}
+.dangercell .dstk>div{
+  display:flex;justify-content:space-between;white-space:nowrap;
+  font-family:var(--enFont);font-weight:700;
+}
+.dangercell .dstk>div:nth-child(1){font-size:22px;line-height:22px;letter-spacing:-.058em}
+.dangercell .dstk>div:nth-child(2){font-size:15.8px;line-height:17px;letter-spacing:-.108em}
+.dangercell:not(.on){opacity:.22}
+.dangercell.on{animation:pulse .7s infinite}
+body.danger:where(:not(.roe)) .dangercell.on{animation:dangerblink .45s steps(1) infinite}
+@keyframes dangerblink{50%{opacity:.25}}
+
+/* 文案随主题切换：EOE = 登録する / SUBSCRIBE / Code.Villkiss · ROE = 裏コード / Mode / Change */
+.subbox .tx{display:none}
+body:not(.roe) .subbox .tx.e{display:block}
+body.roe .subbox .tx.r{display:block}
+
+.subbox .jp,.subbox .en1,.subbox .en2{
+  width:92%;margin:0 auto;
+  display:flex;justify-content:space-between;
+  font-family:var(--enFont);font-weight:700;
+}
+.subbox .e .jp{font-family:"EVA Matisse",serif;font-size:17px;line-height:20px}
+.subbox .e .en1{font-size:11px;line-height:12px}
+.subbox .e .en2{font-size:6px;line-height:8px}
+.subbox .r .jp{font-family:"EVA Matisse",serif;font-size:17px;line-height:20px}
+.subbox .r .en1,.subbox .r .en2{
+  font-size:10.5px;line-height:11px;
+  justify-content:center;letter-spacing:.18em;padding-left:.18em;
+}
+
+/* ── 15 状态动画 ─────────────────────────────────────────── */
+body.zero:not(.clk) .titlejp,
+body.zero:not(.clk) .titleen,
+body.zero:not(.clk) .titleato,
+body.zero:not(.clk) .dangercell,
+body.danger:where(:not(.roe)).zero:not(.clk) .dangercell.on{animation:zeroA .39s steps(1) infinite}
+@keyframes zeroA{0%{opacity:1}20%{opacity:1}20.01%{opacity:.1}100%{opacity:.1}}
+
+body.zero:not(.clk) .mode.active .zebra,
+body.zero:not(.clk) .cell .redbar.on{animation:zeroB .15s steps(1) infinite}
+@keyframes zeroB{0%,100%{opacity:1}50%{opacity:.08}}
+
+/* 归零时内部 / 外部的字光收一档 */
+body:not(.roe).zero:not(.clk) .mode{
+  color:var(--red);
+  text-shadow:0 0 8px rgba(255,40,18,.58),0 0 20px rgba(255,20,10,.3),0 0 42px rgba(255,8,0,.14);
+}
+
+/* 归零：裏コード那块彻底让位。visibility 已经保证不可见，opacity 只是顺手归零 */
+body.zero:not(.clk) .subbox{opacity:0;visibility:hidden;}
+
+#modeExternal.resv .zebra{animation:resvBlink .15s steps(1) infinite}
+@keyframes resvBlink{0%,100%{opacity:1}50%{opacity:.12}}
+
+body.reserve .segwrap{animation:resvFade 1.5s ease-in-out infinite}
+@keyframes resvFade{0%,22%{opacity:1}70%{opacity:0}78%{opacity:0}82%,100%{opacity:1}}
+
+.vswap{animation:vswap .24s ease-out both}
+@keyframes vswap{from{opacity:0}to{opacity:1}}
+
+/* ── 16 辅助 ─────────────────────────────────────────────── */
+.hintzone{position:fixed;left:0;right:0;bottom:0;height:20px;z-index:40;pointer-events:none}
+.hinthot{position:absolute;left:50%;bottom:0;width:min(720px,52vw);height:100%;transform:translateX(-50%);pointer-events:auto;cursor:help}
+.hint{
+  position:absolute;left:50%;bottom:38px;transform:translate(-50%,6px);
+  max-width:min(860px,90vw);margin:0;padding:9px 18px 10px;
+  text-align:center;font-family:"Microsoft YaHei",sans-serif;
+  font-size:12px;line-height:1.75;letter-spacing:.14em;
+  color:var(--hintC);text-shadow:var(--hintGlow);
+  background:var(--hintBg);border:1px solid var(--hintRim);
+  box-shadow:var(--hintTab);
+  opacity:0;pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease;
+}
+.hinthot:hover ~ .hint{opacity:1;transform:translate(-50%,0)}
+.box:focus-visible,.cell:focus-visible{outline:2px solid currentColor;outline-offset:4px}

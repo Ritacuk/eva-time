@@ -1,0 +1,177 @@
+/* ═══ 22 紫红渐变滤镜 Dusk Skin（body.roe.dusk）· 红滤镜（19 章）的改版 ═══════════
+   触发：JS duskScope() —— 仅 ROE、非獣化、非 EVA05；G 键切换。离开范围自动清零。
+   与蓝滤镜互斥：dusk 开着时 blueActive() 恒为 false，F 键被忽略。
+   告急（最后 7 秒）：不整屏变红，只让 DANGER 格弹出（.ddanger，同 EVA05 的 .edanger）。
+
+   ── 怎么理解它 ─────────────────────────────────────────────────
+   结构、材质、规则 = 19 章红滤镜（磨砂亚克力：按钮 blur(9px) / 三层弥散字光 /
+   半透明渐变底 / 暗色硬侧壁 / 停 pulse）；只把「一种红」换成「一条色相带」：
+   参考图整屏的色相随位置连续变化（实测）：
+       左墙 / 左下  ≈288°  薰衣草紫
+       数码管 5 位  298° → 314° → 328° → 343° → 351°
+       内部 336° · 主電源 347° · 外部 353° · DANGER 357°（按钮列自上而下越来越红）
+       底部功能带   332° → 343° → 352°，STOP 335° → RACING 352°
+   文字 = 所在底板同色相、亮一档（tone-on-tone），不是统一的 #ff3a4c，也不是发白的粉。 */
+
+/* ── 背景：同一块连续的色相场 ──────────────────────────────────
+   ① 主层 to top right：左墙 / 顶带 / 右框，与 ROE 充能扫的方向一致
+   ② ::before 功能带层：向右 粉 → 红；横向、纵向都做了羽化，
+      左端淡入左墙的薰衣草、上沿淡入板底、一直铺到底（含斜腿右侧那一块），
+      所以墙和功能带之间没有硬边。坐标是 .inner 坐标（与装甲 SVG 同一套 1500×600） */
+body.roe.dusk{
+  --rbDusk:
+    linear-gradient(180deg,#0b0409 0 48px,transparent 48px) var(--rbStrip),
+    linear-gradient(90deg,rgba(26,2,8,.35),rgba(20,2,8,.88)) 1400px 0/100px 600px no-repeat,
+    linear-gradient(180deg,rgba(10,2,10,.42) 0,transparent 26%) var(--rbMain),
+    radial-gradient(ellipse 52% 85% at 100% 0,rgba(16,2,10,.92),transparent) var(--rbMain),
+    linear-gradient(to top right,#995da8 0,#9d5da8 15%,#a15ba8 30%,#a851a0 45%,#a84385 62%,#a33468 75%,#802141 85%,#571120 93%,#33080e 100%) var(--rbMain);
+}
+.charge.dusk{background:var(--rbDusk);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .4s ease}
+.charge.dusk::before{
+  content:"";position:absolute;inset:0;
+  /* 横向 x 240–1405：332° 粉 → 343° → 348° → 右端压暗（对应 x 380 / 705 / 1055 / 1195） */
+  background:linear-gradient(90deg,#a9427f 0,#b83d76 12%,#ad234a 40%,#a81a36 70%,#7a0f20 82%,#4e0914 100%) 240px 0/1165px 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 240px,#000 480px,#000 1370px,transparent 1415px),
+                     linear-gradient(180deg,transparent 350px,#000 440px);
+  mask-image:linear-gradient(90deg,transparent 240px,#000 480px,#000 1370px,transparent 1415px),
+             linear-gradient(180deg,transparent 350px,#000 440px);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+body.roe.dusk .charge.dusk{opacity:1}
+body.roe.dusk .charge:not(.dusk){opacity:0}
+body.roe.dusk :is(.inner,.leftbezel,.leftbar){background:#0b0409}
+
+/* ── 配色槽位：只赋值，规则在 17 / 18 章共用（与 19 章同一份清单）────── */
+body.roe.dusk{
+  /* 文字两档（按底板色相取）：--duTx 主 / --duTxDim 亮一档 / --duSh 字光 */
+  --duTx:#e0558a; --duTxDim:#ec78a4; --duSh:0 0 8px rgba(240,70,130,.6);
+  --txC:var(--duTx); --txSh:var(--duSh);
+  --cyan:#f4dcf0;
+  --tkC:var(--cyan);
+  --tkG:drop-shadow(0 0 3px rgba(236,140,214,.85));
+  --glassV:rgba(128,18,62,.5);
+  --rimW:rgba(255,170,210,.2);
+  --btnRim:rgba(240,150,200,.34);
+  --segGlow:0 0 7px rgba(255,170,226,.7),2px 3px 0 rgba(26,0,16,.75);
+  --segBloom:drop-shadow(2px 3px 1px rgba(26,0,16,.72)) drop-shadow(0 0 5px rgba(236,130,210,.5)) drop-shadow(0 0 16px rgba(200,70,160,.3));
+  --tickC:#f0b4d8; --tkT2:#f0b4d8; --cyFill:#f4dcf0;
+  --cyGlow:drop-shadow(0 0 3px rgba(240,150,214,.85));
+  --yeFill:#e69ac6; --yeGlow:var(--tkG);
+  --cellTick:#f0b4d8; --bkFill:#f0b4d8;
+  --sepFill:#ffa4bc; --sepGlow:0 0 6px rgba(255,110,150,.65);
+  --zl:#f02a4c; --zl2:transparent;
+  /* 按钮底色：磨砂半透明（形制同 19 章，红 → 随位置变色相的洋红 / 玫红 / 暗红） */
+  --btnOnBg:linear-gradient(168deg,rgba(226,76,138,.58),rgba(164,28,88,.66));
+  --powerOnBg:linear-gradient(168deg,rgba(222,56,96,.5),rgba(146,18,50,.62));
+  --btnOffBg:linear-gradient(180deg,rgba(204,24,40,.42),rgba(116,8,20,.52));
+  --boxBg:linear-gradient(180deg,rgba(176,56,112,.46),rgba(116,24,66,.54));
+  --panelBlue:linear-gradient(180deg,rgba(178,60,112,.7),rgba(122,26,68,.8));
+  --subBg:#b00e1c;
+  --dstkGlow:0 0 6px rgba(255,40,50,.95),0 0 18px rgba(255,20,40,.65),0 0 40px rgba(230,10,30,.4);
+  /* 抬起侧壁：同 19 章的暗色硬侧壁，换成洋红 / 玫红两档 */
+  --wallMag:2px 3px 0 0 rgba(128,26,70,.86),3px 5px 0 -1px rgba(70,10,38,.74);
+  --wallRose:2px 3px 0 0 rgba(120,18,48,.86),3px 5px 0 -1px rgba(64,8,28,.74);
+  --wallUp:var(--wallMag);
+  /* 黑色装甲：暖紫黑 → 红黑 */
+  --plateTop:#0e0408; --plateMid:#1b0a16; --plateBot:#33183a;
+  --plateD0:#0c0409;
+  --plateCast:#14000c;
+  --plateRim:rgba(255,170,222,.26);
+  --glineBg:linear-gradient(90deg,#e6a6ea,#ff6aa8 55%,#ff3a4c);
+  --glineSh:0 0 7px rgba(255,90,150,.55);
+  --titleC:#f6e8f4; --titleEnC:#ead4ea;
+  --titleSh:0 0 6px rgba(240,150,220,.5),2px 3px 1px rgba(0,0,0,.95);
+  --titleEnSh:0 0 5px rgba(240,150,220,.35);
+  --hintC:#f2b4da; --hintGlow:0 0 8px rgba(236,110,190,.5);
+  --hintBg:rgba(26,6,22,.92); --hintRim:rgba(240,140,200,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(220,70,160,.24);
+}
+body.roe.dusk #gPanel .gp0{stop-opacity:.96}
+body.roe.dusk #gPanel .gp1{stop-opacity:.94}
+body.roe.dusk #gPanel .gp2{stop-opacity:.9}
+body.roe.dusk .deco polygon.floorPlate{fill:#0c0409}
+
+/* ── 数码管：每位一条对角渐变（#duskG0~5 在 HTML 的 defs 里），冒号点同理 ── */
+/* 填色走 JS 给每位挂的 --duskFill（整块共用一条对角渐变，见 HTML 里 DUSK_DIGIT_STOPS）；
+   光晕按位置取近似色（左紫 → 右红） */
+body.roe.dusk .segwrap .digit[data-g="0"]{--gc:166,90,168}
+body.roe.dusk .segwrap .digit[data-g="1"]{--gc:172,76,150}
+body.roe.dusk .segwrap .digit[data-g="2"]{--gc:184,56,110}
+body.roe.dusk .segwrap .digit[data-g="3"]{--gc:190,44,88}
+body.roe.dusk .segwrap .digit[data-g="4"]{--gc:196,34,66}
+body.roe.dusk .segwrap .digit[data-g="5"]{--gc:214,21,46}
+body.roe.dusk .segwrap .digit[data-g] .seg{fill:var(--duskFill);stroke:rgba(255,206,230,.4);stroke-width:.8;stroke-linejoin:round}
+body.roe.dusk .segwrap .digit[data-g]{
+  filter:drop-shadow(2px 3px 1px rgba(26,0,16,.72)) drop-shadow(0 0 5px rgba(var(--gc),.6)) drop-shadow(0 0 16px rgba(var(--gc),.32));
+}
+body.roe.dusk .segwrap .dot,
+body.roe.dusk .segwrap .dot.cd{background:#efc6ee}
+body.roe.dusk .segwrap .dot:nth-of-type(n+3),
+body.roe.dusk .segwrap .dot.cd:nth-of-type(n+3){background:#ffc4d2}
+
+/* ── 文字：同 19 章的写法，但颜色跟着所在底板的色相走 ─────────────
+   参考图：内部 336° 粉 / 主電源 347° 玫红 / 外部 353° 暗红 / 功能格 335° → 352° / DANGER 357° 纯红。
+   字光 = 19 章「磨砂亚克力」三层弥散，光晕 rgb 取 --tg。 */
+body.roe.dusk :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+body.roe.dusk .dstk{color:var(--txC);text-shadow:var(--txSh)}
+/* 内部 / 外部（选中那块）：粉，比底板亮一档 */
+body.roe.dusk .mode.active{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk:not(.beast) #modeExternal.active{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk .powerbox:not(.off){--txC:#dc4a6c;--tg:236,60,100}
+body.roe.dusk .mode.inactive:not(.dead){--txC:#a01a30;--tg:230,40,70}
+body.roe.dusk .subbox,
+body.roe.dusk .dangercell{--txC:#e0558a;--tg:240,80,140}
+body.roe.dusk :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2),
+body.roe.dusk .dstk{
+  text-shadow:0 0 4px rgba(var(--tg,240,80,140),.34),0 0 14px rgba(var(--tg,240,80,140),.22),0 0 34px rgba(var(--tg,240,80,140),.1)!important;
+}
+/* 按钮容器本身的 color 也跟（ROE 的 .box 有一条冰蓝字光） */
+body.roe.dusk .box{color:var(--txC);text-shadow:none}
+
+/* ── 按钮：磨砂亚克力（同 19 章）+ 暗色硬侧壁，颜色取洋红 / 玫红 / 暗红 ──
+   停 pulse：brightness(1.1↔1.4) 会把字光一起提亮，粉底上糊成一团。 */
+body.roe.dusk .box{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+body.roe.dusk .mode.active,
+body.roe.dusk .powerbox:not(.off){
+  --wall:var(--wallMag);
+  border-color:rgba(255,170,210,.32);
+  box-shadow:var(--wall);
+  animation:none;
+}
+body.roe.dusk .powerbox:not(.off){--wall:var(--wallRose)}
+body.roe.dusk .mode.inactive{
+  border-color:rgba(255,120,140,.28);
+}
+body.roe.dusk.reserve:not(.beast):not(.danger) .mode.active{--zl:#ffd2e6}
+
+/* ── 功能格：玻璃随位置变色相（STOP 335° → RACING 352°），字同色相亮一档 ── */
+body.roe.dusk .cell{--rimW:rgba(255,170,210,.16)}
+body.roe.dusk .cell[data-bar="0"]{--glassV:rgba(150,38,94,.5);color:#c2487c}
+body.roe.dusk .cell[data-bar="1"]{--glassV:rgba(146,28,76,.5);color:#c44274}
+body.roe.dusk .cell[data-bar="2"]{--glassV:rgba(134,18,56,.52);color:#c83a60}
+body.roe.dusk .cell[data-bar="3"]{--glassV:rgba(108,10,32,.56);color:#d0304e}
+body.roe.dusk .cell .txt{color:inherit;opacity:.78}
+body.roe.dusk .cell.sel .txt{color:#ff6a84;opacity:1}
+body.roe.dusk .cell .redbar.on{opacity:.62}
+
+/* ── 告急（最后 7 秒）：只让 DANGER 格弹出变红（规则照抄 ROE 的 .danger，改挂 .ddanger）── */
+body.roe.dusk.ddanger .dangercell .dstk{opacity:1}
+body.roe.dusk.ddanger .dangercell.on{
+  --txC:#ff3a4c;color:#ff3a4c;
+  transform:var(--lift);--wall:var(--wallRedUp);
+  animation:dangerblink .45s steps(1) infinite;
+}
+body.roe.dusk.ddanger .dangercell.on .dstk{--txC:#ff3a4c;--tg:255,40,60;text-shadow:var(--dstkGlow)!important}
+body.roe.dusk.ddanger .dangercell.on::before{
+  border-color:rgba(255,120,135,.62);
+  background:#5a0814;
+  animation:dPulse .45s steps(1) infinite;
+}
+body.roe.dusk.ddanger.zero:not(.clk) .dangercell.on{animation:none}
+body.roe.dusk.ddanger.zero:not(.clk) .dangercell.on::before{
+  animation:none;background:var(--subBg);border-color:rgba(230,140,158,.62);
+}

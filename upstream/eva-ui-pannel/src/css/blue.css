@@ -1,0 +1,85 @@
+/* ═══ 20 蓝滤镜 Blue Skin（body.roe.blue） ══════════════════════
+   触发：JS blueScope()（予備默认开 / 内部归零默认关 / F 键切）。
+   主体是背景层 .charge.blue + 配色槽位；数码管、按钮、功能格、裏コード另有直接改写的规则。
+   本节不需要让位规则：19 章每条配色规则都自带 :not(.blue)，蓝滤镜在场时那节整体不生效。
+   所以本章放在 19 章前或后都一样，改位置不会改画面。 */
+body.roe.blue{
+  --rb4:linear-gradient(180deg,#02021c 0 48px,transparent 48px) var(--rbStrip),
+        linear-gradient(to top right,#5a46ff 0,#4a3eff 24%,#3b3cff 46%,#2c30f0 64%,#1d22c8 82%,#10127a 100%) var(--rbMain);
+}
+.charge.blue{background:var(--rb4);opacity:0;transition:mask-position .5s cubic-bezier(.35,.1,.25,1),opacity .35s ease}
+body.roe.blue .charge.blue{opacity:1}
+
+body.roe.blue{
+  /* 原色：亮 / 浅 / 字 / 中；光晕 rgb */
+  --blueHi:#b8c8ff; --blueLt:#9db2ff; --blueTx:#86a0ff; --blueMd:#5d78ff;
+  --blueD0:#05052a;
+  --blueG:70,100,255;
+  /* 复用的组合 */
+  --blueBloom:drop-shadow(2px 3px 1px rgba(0,0,40,.6)) drop-shadow(0 0 5px rgba(var(--blueG),.55)) drop-shadow(0 0 14px rgba(50,70,255,.28));
+  --blueGlow:0 0 7px rgba(70,90,255,.7),2px 3px 0 rgba(0,0,40,.6);
+  --blueBtn:linear-gradient(168deg,#4f72ff,#2f46ea);
+  --bluePanel:linear-gradient(168deg,rgba(60,84,245,.72),rgba(34,46,200,.8));
+  --txC:var(--blueTx); --txSh:0 0 8px rgba(var(--blueG),.7);
+  /* 按钮底色（规则在 18 章）：三档各不相同 */
+  --btnOnBg:var(--blueBtn);
+  --powerOnBg:linear-gradient(168deg,rgba(78,104,255,.85),rgba(40,56,215,.88));
+  --btnOffBg:linear-gradient(180deg,rgba(70,92,235,.7),rgba(40,52,200,.78));
+
+  /* 配色槽位（红滤镜 / ROE 同名变量） */
+  --cyan:var(--blueLt); --tkC:var(--cyan); --hintC:var(--blueLt);
+  --tickC:var(--blueTx); --tkT2:var(--blueTx); --cyFill:var(--blueTx); --cellTick:var(--blueTx); --bkFill:var(--blueTx);
+  --sepFill:var(--blueLt); --zl:var(--blueLt); --zl2:transparent;
+  --yeFill:var(--blueMd);
+  --tkG:drop-shadow(0 0 3px rgba(90,120,255,.85)); --yeGlow:var(--tkG);
+  --cyGlow:drop-shadow(0 0 3px rgba(110,140,255,.85));
+  --sepGlow:0 0 6px rgba(90,120,255,.65);
+  --segGlow:var(--blueGlow); --segBloom:var(--blueBloom);
+  --cdGlow:var(--blueGlow); --cdBloom:var(--blueBloom); --cdDot:#2a30e8;
+  --glassV:rgba(40,52,215,.5); --rimW:rgba(140,165,255,.3); --btnRim:rgba(130,160,255,.4);
+  --hintGlow:0 0 8px rgba(var(--blueG),.5); --hintBg:rgba(4,6,44,.9); --hintRim:rgba(120,150,255,.45);
+  --hintTab:0 8px 24px rgba(0,0,0,.65),0 0 16px rgba(60,90,255,.22);
+  /* 装甲板槽位与分界彩条（消费规则在 17 章） */
+  --plateTop:#0c0c52; --plateMid:#13136a; --plateBot:#1c1c8a;
+  --plateD0:var(--blueD0);
+  --plateRim:rgba(140,165,255,.28);
+  --glineBg:linear-gradient(90deg,var(--blueTx),#3a4cff);
+  --glineSh:0 0 7px rgba(60,90,255,.6);
+  --titleC:var(--blueLt); --titleEnC:var(--blueLt);
+  --titleSh:2px 3px 1px rgba(0,0,40,.9),0 0 8px rgba(var(--blueG),.55),0 0 22px rgba(50,80,255,.25);
+  --titleEnSh:var(--titleSh);
+}
+body.roe.blue :is(.inner,.leftbezel,.leftbar){background:#03032a}
+body.roe.blue :is(.mode .jp,.mode .en,.powerbox .jp,.powerbox .en,.cell .txt,.subbox .jp,.subbox .en1,.subbox .en2){
+  color:var(--txC);
+  text-shadow:var(--txSh);
+}
+
+/* 数码管：蓝黑半透明（予備本来就有 resvFade 明灭）。发光 / 点色走 --cd* 槽位（17 章） */
+body.roe.blue :is(.seg,.segwrap.live .cd .seg){fill:#2326d8;stroke:rgba(130,155,255,.4)}
+body.roe.blue .dot{background:#2a30e8}
+
+/* 按钮：当前选中的（予備 / 内部）最亮；其余压暗一档 */
+body.roe.blue :is(#modeExternal,#modeInternal).active{
+  border-color:rgba(160,185,255,.5);
+  animation:none;
+}
+body.roe.blue .mode.inactive:not(.dead){
+  color:var(--blueTx);
+  border-color:rgba(130,160,255,.34);
+  text-shadow:0 0 9px rgba(var(--blueG),.5),0 0 24px rgba(50,80,255,.28);
+}
+body.roe.blue .powerbox:not(.off){
+  color:var(--blueLt);
+  animation:none;
+}
+/* 右下角两格、STOP/SLOW… 功能格与亮条 */
+body.roe.blue .dangercell::before{background:var(--bluePanel)}
+body.roe.blue .subbox{background:var(--bluePanel);border-color:rgba(130,160,255,.4);box-shadow:none}
+body.roe.blue .cell{color:var(--blueTx)}
+body.roe.blue .cell.sel .txt{color:var(--blueHi)}
+body.roe.blue .cell .redbar{
+  background:linear-gradient(180deg,var(--blueLt) 0 2px,transparent 2px calc(100% - 2px),var(--blueLt) calc(100% - 2px));
+  filter:drop-shadow(0 0 7px #5a78ff) drop-shadow(0 0 16px rgba(var(--blueG),.5));
+}
+body.roe.blue .cell .redbar::before{background:var(--blueTx)}

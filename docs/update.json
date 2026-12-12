@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "version": "0.0.2",
+  "tag": "v0.0.2",
+  "channel": "stable",
+  "publishedAt": "2026-12-12T08:26:46.884Z",
+  "sourceCommit": "3528681253108bf4635cd81b4a432d8c17528d15",
+  "releaseUrl": "https://github.com/RiSASic/eva-time/releases/tag/v0.0.2",
+  "notes": "## EVA-Time v0.0.2\n\n正式版 `v0.0.2` 同步原型项目 **EVA-UI-Pannel 1.8** 全部视觉与状态机更新，并新增**零服务器跨平台软件更新检查系统**与 **GitHub Pages / Releases 完整分发体系**。\n\n### 核心亮点\n\n- **跨平台软件更新检查（零服务器）**：\n  - 设置抽屉新增「关于与更新」，默认关闭自动检查（保持 100% 离线原则）；手动检查或开启 24 小时延迟自动检查后，直接读取 GitHub Releases 官方 API 与 `update.json` 清单。\n  - 精准匹配操作系统与 CPU 架构，提供 SHA-256 校验元数据与纯文本安全渲染的发布说明；网络异常绝不误报「已是最新版本」。\n- **同步上游 EVA-UI-Pannel 1.8（+ `0687fec` 宽档显示修复）**：\n  - 新增第三主题 **ROE EVA-05（暂设 5 号机）**（`EOE → ROE → ROE EVA-05` 循环）。\n  - 新增 **予备蓝滤镜（`F` 键）** 与 **A.T. Field 紫红渐变滤镜（`G` 键）**。\n  - 新增 **1 秒～24 小时宽档倒计时**（10 分钟以上自动切换 6 位数码管，EVA 与图片相册时钟毫秒级同步）与 **定时触发规则**（内部剩余 / 当前时刻触发红/予备/AT/獣化）。\n  - 完整同步 1.5–1.7 视觉还原：左下角遮罩漏光修复、ROE 玻璃板拼缝修复、獣化 DANGER 21 帧 880ms 动效、`cdrun` 驱动 RACING 循环、暗红亚克力侧壁与 ROE 蓝/红开机瞬闪。\n- **性能优化与独有功能保留**：\n  - 保留 `TimeEngine` 为唯一计时源；为非激活皮肤图层增加 `display: none` 门控，4x CPU 限速下 `countdown` 帧率提升至 54.3fps（0 长任务），堆内存 2.66–2.89 MB 无泄漏。\n  - 完整保留图片相册时钟、横竖屏独立布局、本地字体导入、OLED 防烧屏、`.evabackup` 本地备份与标准键盘 `Tab` 无障碍焦点导航。\n\n### 平台安装包与签名说明\n\n- **Windows (x64)**：`EVA-Time-v0.0.2-windows-x64-setup.exe`（NSIS 安装版）/ `EVA-Time-v0.0.2-windows-x64-portable.zip`（便携版）— 未签名，SmartScreen 首次运行可能提示确认。\n- **macOS (Apple Silicon arm64)**：`EVA-Time-v0.0.2-macos-arm64.dmg` — ad-hoc 签名 / 未公证，首次打开可能需在访达右键“打开”。\n- **Linux (x86_64)**：`EVA-Time-v0.0.2-linux-x86_64.deb` / `EVA-Time-v0.0.2-linux-x86_64.AppImage` — 未签名，附 SHA-256 校验。\n- **Android (Universal)**：`EVA-Time-v0.0.2-android-universal.apk` — 已使用项目正式发布证书签名（`versionCode 13002`），支持从 `v0.0.1` 同签名覆盖升级。\n- **Web / PWA 离线包**：`EVA-Time-v0.0.2-web-pwa.zip`（含原子更新 Service Worker）。\n\n### 升级与数据迁移说明\n\n- **v0.0.1 → v0.0.2**：所有平台均保留原有包名 / Bundle ID / 签名身份 / 本地存储命名空间，可直接覆盖升级并自动迁移旧版主题配置（`eva` → `eva05`、`eva2` → `roe`）。\n- **网页版域名变更**：仓库与 GitHub Pages 已统一迁移至 `RiSASic/eva-time`（`https://risasic.github.io/eva-time/`）；如旧域名存有本地图片与配置，请先在旧站点导出 `.evabackup` 后在新站点一键导入。",
+  "upstream": {
+    "version": "1.8",
+    "commit": "4019b7f61aabe14908f2cc0d7b8b5c0657d932ba"
+  },
+  "assets": {
+    "windows-x64": [
+      {
+        "name": "EVA-Time-v0.0.2-windows-x64-portable.zip",
+        "os": "windows",
+        "arch": "x64",
+        "kind": "便携版 (ZIP)",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-windows-x64-portable.zip",
+        "size": 2710184,
+        "sha256": "2ce6f78e7ad5affa0950aa0e4c29abb19c90a8d25ea02db155eb3cedfa7f978e",
+        "signed": false,
+        "signatureNote": "未签名（无商业 Authenticode 证书，Windows SmartScreen 首次运行可能提示确认）",
+        "minOs": "Windows 10/11 (x64) + WebView2 Runtime"
+      },
+      {
+        "name": "EVA-Time-v0.0.2-windows-x64-setup.exe",
+        "os": "windows",
+        "arch": "x64",
+        "kind": "安装版 (NSIS EXE)",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-windows-x64-setup.exe",
+        "size": 2244240,
+        "sha256": "0ac6763698eede8380054524aca0e41e2aa132e4405ccc3a1b27774363d30dfc",
+        "signed": false,
+        "signatureNote": "未签名（无商业 Authenticode 证书，Windows SmartScreen 首次运行可能提示确认）",
+        "minOs": "Windows 10/11 (x64) + WebView2 Runtime"
+      }
+    ],
+    "macos-arm64": [
+      {
+        "name": "EVA-Time-v0.0.2-macos-arm64.dmg",
+        "os": "macos",
+        "arch": "arm64",
+        "kind": "DMG 安装镜像",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-macos-arm64.dmg",
+        "size": 2581660,
+        "sha256": "b9d614b4bd4bf75e76d03fae119404db0b8d6060efe769fe161c96cbe9b21c5e",
+        "signed": false,
+        "signatureNote": "ad-hoc 签名 / 未公证（首次打开可能需在访达右键“打开”或系统设置放行）",
+        "minOs": "macOS 14+ (Apple Silicon)"
+      }
+    ],
+    "macos-x64": [],
+    "linux-x64": [
+      {
+        "name": "EVA-Time-v0.0.2-linux-x86_64.AppImage",
+        "os": "linux",
+        "arch": "x64",
+        "kind": "AppImage 便携包",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-linux-x86_64.AppImage",
+        "size": 84093432,
+        "sha256": "7eed8ab5543df9a5881050f164958b9f77bbfc664bac6727e432b0a730f36906",
+        "signed": false,
+        "signatureNote": "未签名（请核对 SHA-256 校验值）",
+        "minOs": "Linux x86_64 (glibc 2.39+, FUSE 或 APPIMAGE_EXTRACT_AND_RUN=1)"
+      },
+      {
+        "name": "EVA-Time-v0.0.2-linux-x86_64.deb",
+        "os": "linux",
+        "arch": "x64",
+        "kind": "DEB 安装包",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-linux-x86_64.deb",
+        "size": 2541898,
+        "sha256": "14ec292510ef9fbb98b6e3e19642304ff469903439cab517bb288e54a64938d0",
+        "signed": false,
+        "signatureNote": "未签名（请核对 SHA-256 校验值）",
+        "minOs": "Ubuntu 24.04 / Linux Mint 22+ (glibc 2.39+, WebKitGTK 4.1)"
+      }
+    ],
+    "android": [
+      {
+        "name": "EVA-Time-v0.0.2-android-universal.apk",
+        "os": "android",
+        "arch": "universal",
+        "kind": "Android APK",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-android-universal.apk",
+        "size": 5248274,
+        "sha256": "d3e514ca1ebf1802177e339418a22dfbdeef4014eac2e55e433ec6d9606b718c",
+        "signed": true,
+        "signatureNote": "已使用项目正式发布证书签名（versionCode 13002，保留同签名覆盖升级路径）",
+        "minOs": "Android 6.0 (API 23) + WebView 89+ (targetSdk 35)"
+      }
+    ],
+    "web": [
+      {
+        "name": "EVA-Time-v0.0.2-web-pwa.zip",
+        "os": "web",
+        "arch": "browser",
+        "kind": "Web / PWA 离线包 (ZIP)",
+        "url": "https://github.com/RiSASic/eva-time/releases/download/v0.0.2/EVA-Time-v0.0.2-web-pwa.zip",
+        "size": 42594015,
+        "sha256": "f770135b384772572015d2cbaeeac42ed7e2e6f2bae59a1c09fc7299d44cc645",
+        "signed": false,
+        "signatureNote": "静态离线包（附 SHA-256 校验）",
+        "minOs": "Chromium/WebView 89+ 或现代 Safari/Firefox"
+      }
+    ]
+  }
+}

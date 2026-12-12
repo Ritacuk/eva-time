@@ -1,5 +1,60 @@
 import { readLocal, writeLocal } from "../storage.js";
 // State and deadline calculations have no dependency on EVA markup or CSS.
+export const MAX_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours (1440 min, aligned with upstream 1.8)
+
+export function countdownTier(durationMs) {
+  if (durationMs < 10 * 60000) return "short";
+  if (durationMs < 60 * 60000) return "mid";
+  return "long";
+}
+
+export function formatCountdownDigits(ms, durationMs = 300000) {
+  const t = countdownTier(durationMs);
+  const v = Math.max(0, ms);
+  const d = [0, 0, 0, 0, 0, 0];
+  if (t === "short") {
+    const centis = Math.floor(v / 10);
+    const sec = Math.floor(centis / 100) % 60;
+    d[0] = Math.min(Math.floor(centis / 6000), 9);
+    d[1] = (sec / 10) | 0;
+    d[2] = sec % 10;
+    d[3] = Math.floor(centis / 10) % 10;
+    d[4] = centis % 10;
+    return { tier: t, count: 5, digits: d };
+  }
+  if (t === "mid") {
+    const centis = Math.floor(v / 10);
+    const sec = Math.floor(centis / 100) % 60;
+    const min = Math.min(Math.floor(centis / 6000), 99);
+    d[0] = (min / 10) | 0;
+    d[1] = min % 10;
+    d[2] = (sec / 10) | 0;
+    d[3] = sec % 10;
+    d[4] = Math.floor(centis / 10) % 10;
+    d[5] = centis % 10;
+    return { tier: t, count: 6, digits: d };
+  }
+  const total = Math.floor(v / 1000);
+  const sec = total % 60;
+  const min = Math.floor(total / 60) % 60;
+  const hr = Math.min(Math.floor(total / 3600), 99);
+  d[0] = (hr / 10) | 0;
+  d[1] = hr % 10;
+  d[2] = (min / 10) | 0;
+  d[3] = min % 10;
+  d[4] = (sec / 10) | 0;
+  d[5] = sec % 10;
+  return { tier: t, count: 6, digits: d };
+}
+
+export function formatCountdownText(ms, durationMs = 300000) {
+  const f = formatCountdownDigits(ms, durationMs);
+  const d = f.digits;
+  if (f.tier === "short") return `${d[0]}:${d[1]}${d[2]}.${d[3]}${d[4]}`;
+  if (f.tier === "mid") return `${d[0]}${d[1]}:${d[2]}${d[3]}.${d[4]}${d[5]}`;
+  return `${d[0]}${d[1]}:${d[2]}${d[3]}:${d[4]}${d[5]}`;
+}
+
 export class TimeEngine {
   constructor(saved = null, options = {}) {
     this.now = options.now || (() => Date.now());
@@ -38,10 +93,17 @@ export class TimeEngine {
         : now < s.readyAt
           ? "hold"
           : "running";
+    const scrambleElapsedMs =
+      phase === "scramble" ? Math.max(0, now - (s.readyAt - 1100)) : 0;
     return {
       ...s,
       remainingMs,
       phase,
+      scrambleElapsedMs,
+      racingLive: s.isRunning && phase === "running" && s.viewMode === 0,
+      tier: countdownTier(
+        s.isRunning || s.isFrozen ? s.runDurationMs : s.duration,
+      ),
       isDanger:
         (phase === "running" || s.isFrozen || s.zero) && remainingMs <= 7000,
     };
@@ -169,6 +231,66 @@ export class TimeEngine {
     }
     this.publish();
   }
+  exitReserve() {
+    const s = this.state;
+    if (!s.reserve) return;
+    s.reserve = false;
+    s.zero = false;
+    this.stop(false);
+    s.remainingMs = s.duration;
+    this.publish();
+  }
+  setModeDirect(modeName) {
+    const s = this.state;
+    if (modeName === "off") {
+      this.stop();
+      Object.assign(s, {
+        powered: false,
+        internal: false,
+        zero: false,
+        reserve: false,
+      });
+    } else if (modeName === "external") {
+      this.stop();
+      Object.assign(s, {
+        powered: true,
+        internal: false,
+        zero: false,
+        reserve: false,
+      });
+    } else if (modeName === "reserve") {
+      this.stop(false);
+      Object.assign(s, {
+        powered: true,
+        internal: false,
+        zero: false,
+        reserve: true,
+        remainingMs: 0,
+      });
+    } else if (modeName === "internal") {
+      this.stop();
+      Object.assign(s, {
+        powered: true,
+        internal: true,
+        zero: false,
+        reserve: false,
+      });
+      if (s.viewMode === 0) this.start();
+    } else if (modeName === "zero") {
+      this.stop(false);
+      Object.assign(s, {
+        powered: true,
+        internal: true,
+        zero: true,
+        reserve: false,
+        remainingMs: 0,
+      });
+    } else {
+      return false;
+    }
+    this.publish();
+    return true;
+  }
   restart() {
     this.stop();
     Object.assign(this.state, {
@@ -201,7 +323,7 @@ export class TimeEngine {
   }
   setDuration(ms) {
     const s = this.state;
-    s.duration = Math.max(1000, Math.min(599990, Number(ms) || 300000));
+    s.duration = Math.max(1000, Math.min(MAX_DURATION_MS, Number(ms) || 300000));
     if (!s.isRunning && !s.isFrozen && !s.zero && !s.reserve) {
       s.remainingMs = s.duration;
       s.runDurationMs = s.duration;
@@ -235,11 +357,11 @@ export class TimeEngine {
     s.viewMode = [0, 1, 2].includes(saved.viewMode) ? saved.viewMode : 0;
     s.duration = Math.max(
       1000,
-      Math.min(599990, Number(saved.duration) || 300000),
+      Math.min(MAX_DURATION_MS, Number(saved.duration) || 300000),
     );
     s.runDurationMs = Math.max(
       1000,
-      Math.min(599990, Number(saved.runDurationMs) || s.duration),
+      Math.min(MAX_DURATION_MS, Number(saved.runDurationMs) || s.duration),
     );
     s.remainingMs = Math.max(
       0,
