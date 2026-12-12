@@ -1,0 +1,95 @@
+name: Upstream EVA-UI-Pannel Monitor
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run read-only upstream check
+        id: check
+        run: |
+          node scripts/upstream/check.mjs --fetch > /tmp/upstream-check.json
+          cat /tmp/upstream-check.json
+
+      - name: Create or update upstream tracking issue if meaningful update found
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const report = JSON.parse(fs.readFileSync("/tmp/upstream-check.json", "utf8"));
+            const remote = report.remote;
+            if (!remote) return;
+            const hasNewStable = !remote.stableUpToDate && !!remote.latestStableTag;
+            const hasImpact =
+              remote.impactFlags &&
+              (remote.impactFlags.stateMachine ||
+                remote.impactFlags.configFormat ||
+                remote.impactFlags.visuals ||
+                remote.impactFlags.compatibility);
+            const hasNewMain = !remote.mainUpToDate && remote.newCommitsCount > 0 && hasImpact;
+            if (!hasNewStable && !hasNewMain) {
+              core.info("No actionable upstream update detected.");
+              return;
+            }
+            const marker = hasNewStable
+              ? `upstream-tag:${remote.latestStableTag}:${remote.latestStableCommit}`
+              : `upstream-main:${remote.mainHead}`;
+            const title = hasNewStable
+              ? `[Upstream] EVA-UI-Pannel ${remote.latestStableTag} 发布待审计`
+              : `[Upstream] EVA-UI-Pannel main 新提交待评估 (${remote.mainHead.slice(0, 7)})`;
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 50,
+            });
+            const dup = existing.data.find((i) => (i.body || "").includes(marker));
+            if (dup) {
+              core.info(`Tracking issue #${dup.number} already exists for ${marker}.`);
+              return;
+            }
+            const body = [
+              `<!-- ${marker} -->`,
+              `检测到原型项目 **EVA-UI-Pannel** 存在可审计的上游更新（本工作流仅只读检测，不会自动合并或发布）：`,
+              ``,
+              `- **当前锁定正式版**：\`${report.lockedVersion}\` (\`${report.lockedCommit}\`)`,
+              `- **上游最新正式 Tag**：\`${remote.latestStableTag}\` (\`${remote.latestStableCommit}\`)`,
+              `- **上游 main HEAD**：\`${remote.mainHead}\`（领先 ${remote.newCommitsCount} 个提交）`,
+              `- **影响标记**：\`${JSON.stringify(remote.impactFlags)}\``,
+              ``,
+              `### 新增提交`,
+              "```text",
+              ...(remote.newCommits || []),
+              "```",
+              ``,
+              `### 变更文件`,
+              "```text",
+              ...(remote.changedFiles || []),
+              "```",
+              ``,
+              `请按 \`UPSTREAM-SYNC.md\` 执行三方差异审计与回归验证。`,
+            ].join("\n");
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+            });

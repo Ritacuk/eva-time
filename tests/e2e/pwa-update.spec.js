@@ -66,7 +66,13 @@ test("PWA waits for approval, saves edits and atomically switches complete immut
         const [, id, f] = match;
         body =
           f === "app/version.js"
-            ? `export const APP_VERSION='1.1.0';export const RELEASE_ID='test-${id}';`
+            ? runtime
+                .get(f)
+                .toString()
+                .replace(
+                  /export const RELEASE_ID\s*=\s*"[^"]*";/,
+                  `export const RELEASE_ID = "test-${id}";`,
+                )
             : runtime.get(f);
         type = mime(f);
       }

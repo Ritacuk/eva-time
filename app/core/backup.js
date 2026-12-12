@@ -2,6 +2,7 @@ import * as db from "./db.js";
 import { normalize, capture, activate } from "./scenes.js";
 import { writeLocal } from "../storage.js";
 import { validPattern } from "./format.js";
+import { APP_VERSION } from "../version.js";
 const MAGIC = new TextEncoder().encode("EVACHRONOBACKUP2\n");
 const LIMIT = 512 * 1024 * 1024,
   HEADER_LIMIT = 1024 * 1024;
@@ -40,7 +41,7 @@ export async function exportBackup(settings, timer) {
     JSON.stringify({
       format: "EVA Chrono",
       version: 2,
-      appVersion: "1.3.0",
+      appVersion: APP_VERSION,
       settings,
       timer,
       files,

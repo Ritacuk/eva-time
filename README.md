@@ -6,11 +6,11 @@
 
 *免费开源 · 纯本地离线运行 · 无账号无云端无广告 · Windows / macOS / Linux / Android / 网页全平台支持*
 
-[![Release](https://img.shields.io/github/v/release/Ritacuk/eva-time?include_prereleases&label=Release&color=EA580C)](https://github.com/Ritacuk/eva-time/releases)
+[![Release](https://img.shields.io/github/v/release/RiSASic/eva-time?include_prereleases&label=Release&color=EA580C)](https://github.com/RiSASic/eva-time/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%203.0-10B981.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20Web-2563EB)](#下载与安装)
 
-**简体中文** | [English](./README.en.md) | [🌐 项目介绍页](https://ritacuk.github.io/eva-time/)
+**简体中文** | [English](./README.en.md) | [🌐 项目介绍页](https://risasic.github.io/eva-time/)
 
 </div>
 
@@ -51,19 +51,25 @@
 ### 5. 🖥️ 桌面端贴心小挂件模式（Windows / macOS / Linux）
 - 支持普通窗口 / 无边框贴片 / 全屏展示、窗口置顶、任意拖动窗口、最小化；右键菜单随时呼出设置。
 
+### 6. 🔄 零服务器跨平台版本更新检查
+- 在「设置 → 关于与更新」中可手动检查更新或开启每 24 小时自动检查（默认关闭，保持完全离线原则）；
+- 直接查询 GitHub Releases 官方接口与 `update.json` 清单，按操作系统和 CPU 架构精准匹配官方安装包并提供 SHA-256 校验与发布说明。
+
 ---
 
 ## 下载与安装
 
-直接前往 [**Releases 页面 (`v0.0.1`)**](https://github.com/Ritacuk/eva-time/releases/tag/v0.0.1) 下载对应平台的安装包：
+直接前往 [**Releases 页面 (`v0.0.2`)**](https://github.com/RiSASic/eva-time/releases/tag/v0.0.2)（或 [最新正式版入口](https://github.com/RiSASic/eva-time/releases/latest)）下载对应平台的安装包：
 
-| 平台 | 下载文件 | 使用方式 |
+| 平台 | 下载文件 | 签名状态与使用方式 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (x64)** | `eva-chrono-windows-x64-setup.exe`（安装版）<br>`eva-chrono-windows-x64-portable.exe`（绿色便携版） | 双击安装，或直接双击便携版即开即用 |
-| **macOS (Apple Silicon)** | `eva-chrono-macos-aarch64.dmg` | 打开 DMG，拖入 `Applications` 即可 |
-| **Android 手机 / 平板** | `eva-chrono-android-universal.apk` | 传到手机或平板直接安装 |
-| **Linux (x86_64)** | `eva-chrono-linux-x86_64.AppImage` / `.deb` | 赋予执行权限运行 AppImage，或 `dpkg -i` 安装 `.deb` |
-| **网页 / PWA 离线版** | `eva-chrono-web-pwa.zip` | 解压后运行 `python3 -m http.server 8080` 并浏览器打开 |
+| **Windows 10 / 11 (x64)** | `EVA-Time-v0.0.2-windows-x64-setup.exe`（安装版）<br>`EVA-Time-v0.0.2-windows-x64-portable.zip`（绿色便携版） | 未签名（SmartScreen 首次运行可能提示确认）；安装版双击安装，便携版解压即用 |
+| **macOS (Apple Silicon arm64)** | `EVA-Time-v0.0.2-macos-arm64.dmg` | ad-hoc 签名 / 未公证（首次打开可能需在访达右键“打开”）；拖入 `Applications` 即可 |
+| **Android 手机 / 平板** | `EVA-Time-v0.0.2-android-universal.apk` | 已使用项目正式发布证书签名，支持与 `v0.0.1` 同签名覆盖升级 |
+| **Linux (x86_64)** | `EVA-Time-v0.0.2-linux-x86_64.AppImage` / `.deb` | 未签名；`chmod +x` 运行 AppImage，或 `dpkg -i` 安装 `.deb` |
+| **网页 / PWA 离线版** | `EVA-Time-v0.0.2-web-pwa.zip` | 解压后运行 `python3 -m http.server 8080` 并浏览器打开 |
+
+> **旧仓库 / 旧域名迁移说明**：本仓库已统一迁移至 `RiSASic/eva-time`（GitHub Pages：`https://risasic.github.io/eva-time/`）。若您曾在旧域名网页版保存过图片与设置，由于浏览器按 Origin 隔离本地存储，请先在旧站点「设置 → 本地备份与恢复」导出 `.evabackup`，再于新站点一键导入即可无损迁移。
 
 ---
 
@@ -71,7 +77,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/Ritacuk/eva-time.git
+git clone https://github.com/RiSASic/eva-time.git
 cd eva-time
 
 # 2. 安装依赖并启动本地开发预览（需 Node.js 20+）

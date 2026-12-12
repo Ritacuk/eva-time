@@ -1,4 +1,10 @@
-import { APP_VERSION } from "./version.js";
+import {
+  APP_VERSION,
+  APP_TAG,
+  REPO_URL,
+  UPSTREAM_VERSION,
+} from "./version.js";
+import * as updater from "./core/updater.js";
 import * as platform from "./platform/runtime.js";
 import { registerPwa } from "./platform/pwa.js";
 import { defaults, pendingWarning } from "./storage.js";
@@ -995,6 +1001,7 @@ function openDrawer(kind) {
         powerControls() +
         desktopControls() +
         backupControls() +
+        aboutUpdateControls() +
         `<details><summary>本地设置</summary><button id="resetSettings">恢复默认设置</button><p>将清除本设备的时钟设置与背景图片。</p></details>`;
   $("#drawerBody").scrollTop = 0;
   $("#drawerBody")
@@ -1324,8 +1331,32 @@ async function bootstrap() {
   document
     .querySelectorAll("#controls button")
     .forEach((b) => (b.disabled = false));
+  window.EVA_UPDATER = updater;
   window.chronoReady = true;
   platform.nativeReady().catch(() => {});
+  if (settings.updater?.autoCheck) {
+    updater.setAutoCheckEnabled(true);
+    if (settings.updater.dismissedVersion)
+      updater.dismissVersion(settings.updater.dismissedVersion);
+  }
+  if (updater.shouldAutoCheck()) {
+    setTimeout(() => {
+      const s = engine.snapshot();
+      if (document.hidden || (s.isRunning && s.viewMode === 0)) return;
+      updater
+        .checkForUpdates()
+        .then((res) => {
+          lastUpdateView = res;
+          if (
+            res.status === "update-available" &&
+            res.latestVersion !== updater.getDismissedVersion()
+          ) {
+            $("#settingsButton").classList.add("has-update");
+          }
+        })
+        .catch(() => {});
+    }, 8000);
+  }
 }
 bootstrap().catch(() => {
   applyTheme();
@@ -1416,6 +1447,154 @@ function desktopControls() {
 }
 function backupControls() {
   return `<details><summary>本地备份与恢复</summary><div class="actions"><button id="exportBackup">导出完整备份</button><button id="importBackup">导入备份</button></div><input id="backupInput" type="file" accept=".evabackup,application/x-eva-chrono-backup" hidden><p>包含场景、原图片、字体、样式与计时状态。导入成功后替换当前数据；结构、文件和校验失败时保持原数据。不同平台需手动导入，不能自动同步。</p></details>`;
+}
+let lastUpdateView = null;
+function formatCheckedTime(ts) {
+  if (!ts) return "尚未检查";
+  try {
+    return new Date(ts).toLocaleString("zh-CN", { hour12: false });
+  } catch {
+    return new Date(ts).toISOString();
+  }
+}
+function aboutUpdateControls() {
+  const plat = updater.getPlatformInfo();
+  const cached = lastUpdateView || updater.getLastCheckResult();
+  const autoOn = updater.getAutoCheckEnabled();
+  return `<details id="aboutUpdateSection"><summary>关于与更新</summary><dl class="about-meta"><dt>应用名称</dt><dd>EVA-Time</dd><dt>当前版本</dt><dd>${escapeHTML(APP_TAG)} (${escapeHTML(APP_VERSION)})</dd><dt>上游原型</dt><dd>EVA-UI-Pannel ${escapeHTML(UPSTREAM_VERSION)}</dd><dt>运行平台</dt><dd>${escapeHTML(plat.label)}</dd><dt>上次检查</dt><dd id="updateLastChecked">${escapeHTML(formatCheckedTime(cached?.checkedAt))}</dd></dl><div class="actions"><button type="button" id="checkUpdateBtn">检查更新</button><button type="button" id="openReleasePageBtn">更新日志</button></div><label class="field"><span>自动检查更新（每 24 小时）</span><input type="checkbox" id="autoUpdateCheck" aria-label="自动检查更新" ${autoOn ? "checked" : ""}></label><div id="updateStatusBox" class="update-card" hidden></div><div class="actions"><button type="button" id="openRepoBtn">GitHub 主页</button></div><p>仅在您主动检查或开启自动检查时访问 GitHub Releases 官方接口；默认保持完全离线。许可证：AGPL-3.0 · 原型项目 EVA-UI-Pannel (AmadeusC204)。</p></details>`;
+}
+function renderUpdateStatus(result) {
+  const box = $("#updateStatusBox");
+  const lastEl = $("#updateLastChecked");
+  if (lastEl && result?.checkedAt) {
+    lastEl.textContent =
+      formatCheckedTime(result.checkedAt) + (result.cached ? "（缓存）" : "");
+  }
+  if (!box || !result) return;
+  box.hidden = false;
+  box.replaceChildren();
+  const addLine = (text, strong = false) => {
+    const div = document.createElement("div");
+    if (strong) {
+      const s = document.createElement("strong");
+      s.textContent = text;
+      div.append(s);
+    } else {
+      div.textContent = text;
+    }
+    box.append(div);
+  };
+  if (result.status === "checking") {
+    addLine("正在检查更新…");
+    return;
+  }
+  if (result.status === "up-to-date") {
+    addLine(`当前版本：v${result.currentVersion}`);
+    addLine(`最新版本：v${result.latestVersion}`);
+    addLine("当前已是最新版本。", true);
+    if (result.cached) addLine("（上次缓存检查结果，点击「检查更新」可重新获取）");
+    return;
+  }
+  if (result.status === "local-version-newer") {
+    addLine(`当前版本：v${result.currentVersion}`);
+    addLine(`公开稳定版：v${result.latestVersion}`);
+    addLine("当前本地版本高于已公开稳定版。", true);
+    return;
+  }
+  if (result.status === "update-available") {
+    addLine(`发现新版本 v${result.latestVersion}`, true);
+    addLine(`当前版本：v${result.currentVersion}`);
+    if (result.publishedAt)
+      addLine(`发布日期：${formatCheckedTime(Date.parse(result.publishedAt))}`);
+    const assets = Array.isArray(result.assets) ? result.assets : [];
+    if (assets.length) {
+      addLine(
+        `安装包大小：${assets.map((a) => `${a.kind || a.name} (${updater.formatBytes(a.size)})`).join(" / ")}`,
+      );
+    }
+    if (result.notes) {
+      const pre = document.createElement("pre");
+      pre.className = "update-notes";
+      pre.textContent = result.notes.slice(0, 2000);
+      box.append(pre);
+    }
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    if (assets.length) {
+      assets.forEach((asset, idx) => {
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.textContent =
+          assets.length === 1
+            ? "下载更新"
+            : `下载 ${asset.kind || `安装包 ${idx + 1}`}`;
+        dl.onclick = () => {
+          try {
+            updater.downloadUpdate(asset);
+            toast("已通过浏览器打开官方下载链接；请在安装前核对校验值。");
+          } catch (err) {
+            toast(err.message || "下载链接未通过安全校验");
+          }
+        };
+        actions.append(dl);
+      });
+    } else {
+      const dl = document.createElement("button");
+      dl.type = "button";
+      dl.textContent = "前往下载";
+      dl.onclick = () => updater.openReleasePage(result.releaseUrl);
+      actions.append(dl);
+    }
+    const detail = document.createElement("button");
+    detail.type = "button";
+    detail.textContent = "查看发布详情";
+    detail.onclick = () => updater.openReleasePage(result.releaseUrl);
+    const later = document.createElement("button");
+    later.type = "button";
+    later.textContent = "稍后提醒";
+    later.onclick = () => {
+      updater.dismissVersion(result.latestVersion);
+      settings.updater = {
+        autoCheck: updater.getAutoCheckEnabled(),
+        dismissedVersion: result.latestVersion,
+      };
+      save();
+      $("#settingsButton").classList.remove("has-update");
+      box.hidden = true;
+    };
+    actions.append(detail, later);
+    box.append(actions);
+    return;
+  }
+  // offline / rate-limited / unsupported-platform / invalid-response / error
+  addLine("暂时无法连接更新服务器。", true);
+  addLine("本地功能不受影响。");
+  if (result.message) addLine(`原因：${result.message}`);
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "重试";
+  retry.onclick = () => runManualUpdateCheck();
+  actions.append(retry);
+  box.append(actions);
+}
+async function runManualUpdateCheck() {
+  const btn = $("#checkUpdateBtn");
+  if (btn) btn.disabled = true;
+  renderUpdateStatus({ status: "checking" });
+  try {
+    const res = await updater.checkForUpdates();
+    lastUpdateView = res;
+    renderUpdateStatus(res);
+    const hasNew =
+      res.status === "update-available" &&
+      res.latestVersion !== updater.getDismissedVersion();
+    $("#settingsButton").classList.toggle("has-update", hasNew);
+    return res;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 function bindExtraControls(kind) {
   document
@@ -1599,6 +1778,20 @@ function bindExtraControls(kind) {
     };
     renderEvaRules();
     syncEvaDrawerControls();
+    const cachedUpdate = lastUpdateView || updater.getLastCheckResult();
+    if (cachedUpdate) renderUpdateStatus(cachedUpdate);
+    $("#checkUpdateBtn").onclick = () => runManualUpdateCheck();
+    $("#openReleasePageBtn").onclick = () =>
+      updater.openReleasePage(lastUpdateView?.releaseUrl);
+    $("#openRepoBtn").onclick = () => updater.openReleasePage(REPO_URL);
+    $("#autoUpdateCheck").onchange = (e) => {
+      updater.setAutoCheckEnabled(e.target.checked);
+      settings.updater = {
+        autoCheck: e.target.checked,
+        dismissedVersion: updater.getDismissedVersion(),
+      };
+      save();
+    };
     $("#exportBackup").onclick = async () => {
       try {
         toast("正在生成本地备份…");
@@ -1628,6 +1821,10 @@ function bindExtraControls(kind) {
           ? engine.restore(result.timer)
           : engine.setDuration(result.timer?.duration || 300000);
         if (settings.eva) eva.setEvaConfig(settings.eva);
+        if (settings.updater) {
+          updater.setAutoCheckEnabled(!!settings.updater.autoCheck);
+          updater.dismissVersion(settings.updater.dismissedVersion || "");
+        }
         await refreshFonts();
         await refreshImages();
         setPowerMode(settings.performance.mode);

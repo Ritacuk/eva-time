@@ -1,6 +1,6 @@
 [package]
 name = "eva-chrono"
-version = "1.3.0-rc.1"
+version = "0.0.2"
 description = "Local EVA and photo clock"
 edition = "2021"
 [build-dependencies]

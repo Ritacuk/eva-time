@@ -165,7 +165,7 @@ platforms/desktop/gen/
 
 # Open-source distribution hygiene (large release binaries & local font archives)
 EVA字体汇总/
-release/
+/release/
 INDEX.md
 WORKLOG.md
 *.apk

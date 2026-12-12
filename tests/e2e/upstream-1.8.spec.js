@@ -26,7 +26,7 @@ test("upstream 1.8 themes: EOE -> ROE -> EVA-05 cycle, English labels, no reserv
   expect(await page.locator("#modeExternal .jp").textContent()).toBe("EXTERNAL");
 
   // EVA-05 ignores reserve click
-  await page.locator("#modeExternal").click();
+  await page.locator("#modeExternal").press("Enter");
   expect((await page.evaluate(() => EVA.snapshot())).reserve).toBe(false);
 
   // EVA-05 edanger on last 7s (no full-screen red danger class)

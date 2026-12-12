@@ -206,6 +206,13 @@ export function normalize(input = loadLegacy()) {
         : "auto",
     },
     eva: normalizeEva(input.eva),
+    updater: {
+      autoCheck: !!input.updater?.autoCheck,
+      dismissedVersion:
+        typeof input.updater?.dismissedVersion === "string"
+          ? input.updater.dismissedVersion.slice(0, 64)
+          : "",
+    },
   };
   s.playback = shape(
     {
