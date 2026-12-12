@@ -6,12 +6,10 @@
   ],
   "lockedHashValid": true,
   "filesVerified": 10,
-  "candidate": ".toolchain/contracts/bad.html",
-  "missingIds": [
-    "clockHot"
-  ],
-  "compatibleShape": false,
-  "changed": true,
+  "candidate": "locked source",
+  "missingIds": [],
+  "compatibleShape": true,
+  "changed": false,
   "automaticMerge": false,
   "requires": [
     "contract tests",
