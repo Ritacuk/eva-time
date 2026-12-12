@@ -8,4 +8,9 @@ fi
 node scripts/upstream/check.mjs
 node scripts/build-native-web.mjs
 cd platforms/desktop
-../../node_modules/.bin/tauri build --bundles app,dmg "$@"
+../../node_modules/.bin/tauri build --bundles app "$@"
+APP="target/release/bundle/macos/EVA Chrono.app"
+xattr -cr "$APP"
+codesign --force --deep --sign - "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
+../../node_modules/.bin/tauri bundle --bundles dmg
